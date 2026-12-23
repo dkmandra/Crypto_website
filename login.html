@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sign In — CoinGrow365</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        appbg: '#040812',
+                        cardbg: '#0a1222',
+                        cyanaccent: '#06b6d4',
+                        goldaccent: '#f59e0b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes spin360 {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animate-logo-spin { animation: spin360 4s linear infinite; }
+        .cyber-card {
+            background: linear-gradient(145deg, rgba(11, 21, 40, 0.96), rgba(5, 11, 24, 0.98));
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.85);
+        }
+        * { box-sizing: border-box; }
+        html, body { background-color: #040812; margin: 0; padding: 0; overflow-x: hidden; }
+    </style>
+</head>
+<body class="text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-center bg-appbg">
+
+    <div id="toast-box" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-xs pointer-events-none flex flex-col gap-2"></div>
+
+    <div class="w-full max-w-md mx-auto px-4 py-8 space-y-6">
+        <!-- Top Brand Header -->
+        <div class="text-center space-y-2">
+            <a href="index.html" class="inline-flex items-center gap-2.5 justify-center">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-yellow-600 p-0.5 shadow-lg shadow-amber-500/30 animate-logo-spin flex items-center justify-center">
+                    <div class="w-full h-full rounded-full bg-appbg flex items-center justify-center text-amber-400 font-black text-base">C</div>
+                </div>
+                <span class="text-2xl font-black text-white tracking-tight">CoinGrow<span class="text-amber-400">365</span></span>
+            </a>
+            <h1 class="text-xl font-extrabold text-white pt-1">Welcome Back</h1>
+            <p class="text-xs text-slate-400">Sign in to access your digital asset dashboard</p>
+        </div>
+
+        <!-- Login Form Card -->
+        <form id="login-form" class="cyber-card rounded-3xl p-5 space-y-4">
+            <!-- Email -->
+            <div class="space-y-1">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Email Address</label>
+                <input type="email" id="login-email" required placeholder="you@gmail.com" class="w-full bg-appbg border border-slate-700/90 rounded-xl px-3.5 py-3 text-xs text-white focus:border-cyan-400 focus:outline-none">
+            </div>
+
+            <!-- Password -->
+            <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                    <label class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Password</label>
+                    <button type="button" id="forgot-btn" class="text-[11px] text-amber-400 font-semibold hover:underline">Forgot Password?</button>
+                </div>
+                <input type="password" id="login-pass" required placeholder="Enter your password" class="w-full bg-appbg border border-slate-700/90 rounded-xl px-3.5 py-3 text-xs text-white focus:border-cyan-400 focus:outline-none">
+            </div>
+
+            <!-- Security Note -->
+            <div class="bg-cyan-500/10 border border-cyan-500/25 rounded-xl px-3 py-2 text-[11px] text-cyan-200 flex items-center gap-2">
+                <span>🛡️</span>
+                <span>Protected by 256-bit SSL & Firebase Auth Security</span>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="login-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-500/25 active:scale-[0.99] transition">
+                Sign In to Dashboard →
+            </button>
+        </form>
+
+        <!-- Bottom Links -->
+        <p class="text-center text-xs text-slate-400">
+            New to CoinGrow365? <a href="register.html" class="text-amber-400 font-extrabold hover:underline">Create Account</a>
+        </p>
+        <p class="text-center">
+            <a href="index.html" class="text-[11px] text-slate-500 hover:text-slate-300">← Back to Home</a>
+        </p>
+    </div>
+
+    <!-- Real Firebase SDK Integration -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDjDNiANTLiKC3-YflHTbauZbq-y0wQg0Q",
+            authDomain: "cryptowebsite-ded99.firebaseapp.com",
+            projectId: "cryptowebsite-ded99",
+            storageBucket: "cryptowebsite-ded99.firebasestorage.app",
+            messagingSenderId: "79436927362",
+            appId: "1:79436927362:web:15422057b227e9ace4bf9b",
+            measurementId: "G-5X0S9LNZFX"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        function showToast(msg, isError = false) {
+            const box = document.getElementById('toast-box');
+            const toast = document.createElement('div');
+            toast.className = `bg-cardbg/95 backdrop-blur border ${isError ? 'border-rose-500 text-rose-300' : 'border-cyan-400 text-cyan-200'} px-4 py-2.5 rounded-2xl shadow-xl text-xs font-semibold text-center`;
+            toast.innerText = msg;
+            box.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+
+        // Login Handler
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const pass = document.getElementById('login-pass').value;
+            const btn = document.getElementById('login-btn');
+
+            try {
+                btn.disabled = true;
+                btn.innerText = 'Signing In...';
+                await signInWithEmailAndPassword(auth, email, pass);
+                showToast('Login successful! Redirecting...');
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 800);
+            } catch (err) {
+                btn.disabled = false;
+                btn.innerText = 'Sign In to Dashboard →';
+                showToast('Invalid email or password. Please try again.', true);
+            }
+        });
+
+        // Password Reset Handler
+        document.getElementById('forgot-btn').addEventListener('click', async () => {
+            const email = document.getElementById('login-email').value.trim();
+            if (!email) {
+                showToast('Enter your email address first to reset password', true);
+                return;
+            }
+            try {
+                await sendPasswordResetEmail(auth, email);
+                showToast('Password reset link sent to your Gmail!');
+            } catch (err) {
+                showToast(err.message.replace('Firebase:', '').trim(), true);
+            }
+        });
+    </script>
+</body>
+</html>
