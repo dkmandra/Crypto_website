@@ -10,9 +10,10 @@
   <style>
     :root {
       --bg-base: #04070f;
-      --card-bg: rgba(10, 18, 34, 0.86);
+      --card-bg: rgba(10, 18, 34, 0.88);
       --gold: #f59e0b;
       --gold-light: #fbbf24;
+      --gold-soft: rgba(245, 158, 11, 0.14);
       --teal: #14b8a6;
       --teal-light: #2dd4bf;
       --teal-soft: rgba(20, 184, 166, 0.14);
@@ -22,38 +23,43 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { min-height: 100vh; font-family: 'Inter', sans-serif; background: var(--bg-base); color: var(--text-main); overflow-x: hidden; }
     #bg-stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at 50% 15%, #0c1a32 0%, #050914 68%, #03050a 100%); }
-    header { position: sticky; top: 0; z-index: 20; background: rgba(4, 7, 15, 0.9); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(4, 7, 15, 0.92); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.08); }
     .header-inner { max-width: 980px; margin: 0 auto; padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--text-main); font-weight: 800; font-size: 16px; }
     .brand span { color: var(--gold); }
     .back-link { text-decoration: none; color: var(--teal-light); font-size: 12.5px; font-weight: 700; padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(45,212,191,0.35); background: rgba(20,184,166,0.1); }
-    main { position: relative; z-index: 10; min-height: calc(100vh - 60px); display: grid; place-items: center; padding: 20px 14px; }
-    .auth-card { width: 100%; max-width: 450px; background: var(--card-bg); border: 1px solid rgba(45,212,191,0.25); border-radius: 18px; padding: 22px 18px; }
-    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(4,7,15,0.75); padding: 5px; border-radius: 12px; margin-bottom: 18px; }
+    main { position: relative; z-index: 10; min-height: calc(100vh - 60px); display: grid; place-items: center; padding: 18px 14px; }
+    .auth-card { width: 100%; max-width: 460px; background: var(--card-bg); border: 1px solid rgba(45,212,191,0.25); border-radius: 18px; padding: 20px 18px; box-shadow: 0 18px 46px rgba(0,0,0,0.55); }
+    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(4,7,15,0.75); padding: 5px; border-radius: 12px; margin-bottom: 16px; }
     .mode-tab { padding: 10px; border: none; border-radius: 9px; background: transparent; color: var(--text-muted); font-size: 13.5px; font-weight: 700; cursor: pointer; }
     .mode-tab.active { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #04070f; }
-    h1 { font-size: 22px; font-weight: 800; margin-bottom: 5px; }
-    .sub { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
-    .field { margin-bottom: 13px; }
-    label { display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
-    .input, .select-code { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: rgba(5,10,22,0.88); color: var(--text-main); font-size: 14px; outline: none; }
+    h1 { font-size: 21px; font-weight: 800; margin-bottom: 4px; }
+    .sub { font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 5px; }
+    .input, .select-code { width: 100%; padding: 10.5px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: rgba(5,10,22,0.9); color: var(--text-main); font-size: 14px; outline: none; }
+    .input:focus, .select-code:focus { border-color: var(--teal-light); }
     .phone-row { display: grid; grid-template-columns: 116px 1fr; gap: 8px; }
+    .inline-row { display: flex; gap: 8px; align-items: center; }
+    .inline-row .input[readonly] { color: var(--gold-light); font-weight: 700; background: rgba(15, 25, 46, 0.9); }
     .pw-wrap { position: relative; display: flex; align-items: center; }
     .pw-wrap .input { padding-right: 54px; }
     .pw-toggle { position: absolute; right: 10px; background: none; border: none; color: var(--teal-light); font-size: 11.5px; font-weight: 700; cursor: pointer; }
-    .method-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .method-chip { padding: 9px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: var(--text-muted); font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
-    .method-chip.active { border-color: var(--teal-light); background: var(--teal-soft); color: var(--teal-light); }
+    .setup-box { border: 1px solid rgba(245,158,11,0.3); background: rgba(245,158,11,0.06); border-radius: 12px; padding: 11px 12px; margin-bottom: 12px; }
+    .setup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-size: 12px; color: var(--gold-light); font-weight: 700; }
     .otp-bar { display: flex; gap: 8px; }
     .otp-bar .input { letter-spacing: 3px; font-weight: 700; text-align: center; }
+    .check-row { display: flex; gap: 9px; align-items: flex-start; font-size: 12px; color: #cbd5e1; margin-bottom: 12px; line-height: 1.4; }
+    .check-row input { margin-top: 2px; accent-color: var(--gold); flex-shrink: 0; }
+    .check-row a { color: var(--gold-light); text-decoration: none; }
     .btn { width: 100%; padding: 12px 14px; border-radius: 11px; border: none; font-size: 14px; font-weight: 800; cursor: pointer; }
     .btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #04070f; }
-    .btn-teal { width: auto; padding: 11px 12px; font-size: 12px; background: var(--teal-soft); border: 1px solid rgba(45,212,191,0.42); color: var(--teal-light); white-space: nowrap; }
+    .btn-teal { width: auto; padding: 10px 12px; font-size: 12px; border-radius: 9px; background: var(--teal-soft); border: 1px solid rgba(45,212,191,0.42); color: var(--teal-light); white-space: nowrap; font-weight: 700; cursor: pointer; }
     .status-msg { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; display: none; }
     .status-msg.show { display: block; }
-    .status-msg.err { background: rgba(244,63,94,0.12); color: #fda4af; }
-    .status-msg.ok { background: rgba(16,185,129,0.12); color: #6ee7b7; }
-    .meta-row { margin-top: 14px; display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
+    .status-msg.err { background: rgba(244,63,94,0.12); color: #fda4af; border: 1px solid rgba(244,63,94,0.35); }
+    .status-msg.ok { background: rgba(16,185,129,0.12); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
+    .meta-row { margin-top: 13px; display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
     .meta-row a { color: var(--gold-light); text-decoration: none; }
     .hidden { display: none !important; }
   </style>
@@ -68,70 +74,117 @@
       <a href="index.html" class="back-link" data-admin-link="landing">← Landing Page</a>
     </div>
   </header>
+
   <main>
     <section class="auth-card">
       <div class="mode-tabs">
         <button type="button" class="mode-tab active" id="tabLogin" onclick="switchMode('login')">Login</button>
         <button type="button" class="mode-tab" id="tabRegister" onclick="switchMode('register')">Create Account</button>
       </div>
-      <h1 id="authHeading">Sign In to Your Account</h1>
-      <p class="sub" id="authSub">Separate contact verification with OTP / 2FA protection.</p>
+
+      <h1 id="authHeading">Sign In</h1>
+      <p class="sub" id="authSub">Email, Password &amp; 2FA (first-time email OTP option for 2FA setup).</p>
+
       <form id="authForm" novalidate>
+        <!-- REGISTER ONLY: Full Name -->
         <div class="field hidden" id="nameField">
           <label for="fullName">Full Name</label>
-          <input type="text" id="fullName" class="input" placeholder="Enter your full name" />
+          <input type="text" id="fullName" class="input" placeholder="Enter your full name" autocomplete="name" />
         </div>
-        <div class="field">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" class="input" placeholder="name@example.com" required />
-        </div>
-        <div class="field">
-          <label for="mobile">Mobile Number</label>
-          <div class="phone-row">
-            <select id="countryCode" class="select-code" aria-label="Country Flag and Dial Code"></select>
-            <input type="tel" id="mobile" class="input" placeholder="10-digit mobile number" required />
+
+        <!-- REGISTER ONLY: Auto-Generated Random Username (editable later in My Profile) -->
+        <div class="field hidden" id="usernameField">
+          <label for="autoUsername">Username (Auto-Generated • Editable in My Profile after login)</label>
+          <div class="inline-row">
+            <input type="text" id="autoUsername" class="input" readonly />
+            <button type="button" class="btn-teal" onclick="regenerateUsername()">Regenerate</button>
           </div>
         </div>
+
+        <!-- COMMON: Email -->
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" class="input" placeholder="name@example.com" autocomplete="email" required />
+        </div>
+
+        <!-- REGISTER ONLY: Separate Mobile + Global Flag Code Selector -->
+        <div class="field hidden" id="mobileField">
+          <label for="mobile">Mobile Number (Separate from Email)</label>
+          <div class="phone-row">
+            <select id="countryCode" class="select-code" aria-label="Country Flag and Dial Code"></select>
+            <input type="tel" id="mobile" class="input" placeholder="10-digit mobile number" autocomplete="tel-national" />
+          </div>
+        </div>
+
+        <!-- COMMON: Password -->
         <div class="field">
           <label for="password">Password</label>
           <div class="pw-wrap">
-            <input type="password" id="password" class="input" placeholder="Minimum 8 characters" required />
+            <input type="password" id="password" class="input" placeholder="Minimum 8 characters" autocomplete="current-password" required />
             <button type="button" class="pw-toggle" onclick="togglePw('password', this)">Show</button>
           </div>
         </div>
+
+        <!-- REGISTER ONLY: Confirm Password -->
         <div class="field hidden" id="confirmField">
           <label for="confirmPassword">Confirm Password</label>
           <div class="pw-wrap">
-            <input type="password" id="confirmPassword" class="input" placeholder="Re-enter password" />
+            <input type="password" id="confirmPassword" class="input" placeholder="Re-enter password" autocomplete="new-password" />
             <button type="button" class="pw-toggle" onclick="togglePw('confirmPassword', this)">Show</button>
           </div>
         </div>
-        <div class="field">
-          <label>Verification Method</label>
-          <div class="method-row">
-            <button type="button" class="method-chip active" onclick="selectMethod('otp', this)">Email / SMS OTP</button>
-            <button type="button" class="method-chip" onclick="selectMethod('2fa', this)">Authenticator 2FA</button>
+
+        <!-- REGISTER ONLY: Optional Referral Code -->
+        <div class="field hidden" id="referralField">
+          <label for="referralCode">Referral Code (Optional)</label>
+          <input type="text" id="referralCode" class="input" placeholder="Enter referral code if any" />
+        </div>
+
+        <!-- LOGIN ONLY: 2FA + First-Time Email OTP Setup Option -->
+        <div class="setup-box" id="login2faBox">
+          <div class="setup-head">
+            <span>2FA Verification</span>
+            <button type="button" class="btn-teal" id="firstOtpBtn" onclick="sendFirstTimeOtp()">First-Time: Email OTP for 2FA</button>
           </div>
           <div class="otp-bar">
-            <input type="text" id="otpCode" class="input" maxlength="6" inputmode="numeric" placeholder="6-digit code" required />
-            <button type="button" class="btn-teal" id="sendOtpBtn" onclick="sendCode()">Send OTP</button>
+            <input type="text" id="twoFaCode" class="input" maxlength="6" inputmode="numeric" placeholder="6-digit 2FA / Setup OTP" required />
           </div>
         </div>
-        <button type="submit" class="btn btn-gold" id="submitBtn">Verify &amp; Login</button>
-        <div class="status-msg" id="statusMsg"></div>
+
+        <!-- REGISTER ONLY: Email Verification + Terms & Privacy Checkbox -->
+        <div class="setup-box hidden" id="registerVerifyBox">
+          <div class="setup-head">
+            <span>Email Verification</span>
+            <button type="button" class="btn-teal" id="verifyEmailBtn" onclick="sendRegisterVerify()">Send Verification Mail</button>
+          </div>
+          <div class="otp-bar">
+            <input type="text" id="emailVerifyCode" class="input" maxlength="6" inputmode="numeric" placeholder="Enter email verification code" />
+          </div>
+        </div>
+
+        <label class="check-row hidden" id="termsRow">
+          <input type="checkbox" id="termsCheck" />
+          <span>I agree to the <a href="index.html#sec-08" onclick="return true;">Terms &amp; Conditions</a> and <a href="index.html#sec-08">Privacy Policy</a>.</span>
+        </label>
+
+        <button type="submit" class="btn btn-gold" id="submitBtn">Login with 2FA</button>
+        <div class="status-msg" id="statusMsg" role="status"></div>
       </form>
+
       <div class="meta-row">
         <span data-admin-key="support.emailText">support@yourdomain.com</span>
         <a href="index.html#sec-08">Need Help? FAQ</a>
       </div>
     </section>
   </main>
+
   <script>
     window.SITE_CONFIG = Object.assign({
       brand: { nameHtml: 'BRAND<span>365</span>', homeUrl: 'index.html' },
       support: { email: 'support@yourdomain.com' },
-      auth: { landingUrl: 'index.html', dashboardUrl: 'dashboard.html', otpEndpoint: '' }
+      auth: { landingUrl: 'index.html', dashboardUrl: 'dashboard.html', profileUrl: 'dashboard.html#profile' }
     }, window.SITE_CONFIG || {});
+
     (function(cfg){
       document.querySelectorAll('[data-admin-key="brand.name"]').forEach(el => el.innerHTML = cfg.brand.nameHtml);
       document.querySelectorAll('[data-admin-key="brand.homeUrl"]').forEach(el => el.href = cfg.brand.homeUrl);
@@ -207,63 +260,110 @@
       sel.addEventListener('change', () => { setCompact(); sel.blur(); });
     })();
 
-    let mode = 'login', method = 'otp', cooldown = 0;
+    let mode = 'login';
+    let otpCooldown = 0;
+
+    function regenerateUsername() {
+      const rand = Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('autoUsername').value = `user_${rand}`;
+    }
+    regenerateUsername();
+
     function switchMode(next) {
       mode = next;
       const isReg = mode === 'register';
       document.getElementById('tabLogin').classList.toggle('active', !isReg);
       document.getElementById('tabRegister').classList.toggle('active', isReg);
-      document.getElementById('nameField').classList.toggle('hidden', !isReg);
-      document.getElementById('confirmField').classList.toggle('hidden', !isReg);
-      document.getElementById('authHeading').textContent = isReg ? 'Create Your Account' : 'Sign In to Your Account';
-      document.getElementById('submitBtn').textContent = isReg ? 'Verify & Create Account' : 'Verify & Login';
+
+      ['nameField', 'usernameField', 'mobileField', 'confirmField', 'referralField', 'registerVerifyBox', 'termsRow']
+        .forEach(id => document.getElementById(id).classList.toggle('hidden', !isReg));
+
+      document.getElementById('login2faBox').classList.toggle('hidden', isReg);
+      document.getElementById('authHeading').textContent = isReg ? 'Create Account' : 'Sign In';
+      document.getElementById('authSub').textContent = isReg
+        ? 'Full Name, auto Username, separate Email & Mobile, Referral, Terms & Email verification.'
+        : 'Email, Password & 2FA (first-time email OTP option for 2FA setup).';
+      document.getElementById('submitBtn').textContent = isReg ? 'Verify & Create Account' : 'Login with 2FA';
       clearStatus();
     }
-    function selectMethod(next, el) {
-      method = next;
-      document.querySelectorAll('.method-chip').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
-      document.getElementById('sendOtpBtn').textContent = method === '2fa' ? 'App 2FA' : 'Send OTP';
-    }
+
     function togglePw(id, btn) {
       const inp = document.getElementById(id);
       const show = inp.type === 'password';
       inp.type = show ? 'text' : 'password';
       btn.textContent = show ? 'Hide' : 'Show';
     }
+
     function showStatus(type, text) {
       const b = document.getElementById('statusMsg');
       b.className = `status-msg show ${type}`;
       b.textContent = text;
     }
-    function clearStatus() { const b = document.getElementById('statusMsg'); b.className = 'status-msg'; b.textContent = ''; }
-    function sendCode() {
-      if (cooldown > 0) return;
-      const email = document.getElementById('email').value.trim();
-      const mobile = document.getElementById('mobile').value.trim();
-      if (!email || mobile.replace(/\D/g,'').length < 7) return showStatus('err', 'Enter both email and mobile number first.');
-      if (method === '2fa') return showStatus('ok', 'Enter the 6-digit code from your authenticator app.');
-      showStatus('ok', `OTP sent to ${email} and ${document.getElementById('countryCode').value} ${mobile}.`);
-      cooldown = 30;
-      const btn = document.getElementById('sendOtpBtn');
-      const t = setInterval(() => { cooldown--; btn.textContent = cooldown > 0 ? `${cooldown}s` : 'Send OTP'; if (cooldown <= 0) clearInterval(t); }, 1000);
+
+    function clearStatus() {
+      const b = document.getElementById('statusMsg');
+      b.className = 'status-msg';
+      b.textContent = '';
     }
+
+    function startCooldown(btnId, defaultLabel) {
+      if (otpCooldown > 0) return false;
+      otpCooldown = 30;
+      const btn = document.getElementById(btnId);
+      const timer = setInterval(() => {
+        otpCooldown -= 1;
+        btn.textContent = otpCooldown > 0 ? `${otpCooldown}s` : defaultLabel;
+        if (otpCooldown <= 0) clearInterval(timer);
+      }, 1000);
+      return true;
+    }
+
+    function sendFirstTimeOtp() {
+      const email = document.getElementById('email').value.trim();
+      if (!email.includes('@')) return showStatus('err', 'Enter your email first to receive the 2FA setup OTP.');
+      if (!startCooldown('firstOtpBtn', 'First-Time: Email OTP for 2FA')) return;
+      showStatus('ok', `First-time 2FA setup OTP sent to ${email}. (Server/Firebase enforces expiry & resend limit.)`);
+    }
+
+    function sendRegisterVerify() {
+      const email = document.getElementById('email').value.trim();
+      if (!email.includes('@')) return showStatus('err', 'Enter a valid email address first.');
+      if (!startCooldown('verifyEmailBtn', 'Send Verification Mail')) return;
+      showStatus('ok', `Verification mail sent to ${email}. (Connect Firebase Auth / backend for live delivery.)`);
+    }
+
     document.getElementById('authForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('fullName').value.trim();
       const email = document.getElementById('email').value.trim();
-      const mobile = document.getElementById('mobile').value.trim();
       const pw = document.getElementById('password').value;
-      const cpw = document.getElementById('confirmPassword').value;
-      const otp = document.getElementById('otpCode').value.trim();
-      if (mode === 'register' && name.length < 2) return showStatus('err', 'Enter your full name.');
-      if (!email.includes('@')) return showStatus('err', 'Enter a valid email.');
-      if (mobile.replace(/\D/g,'').length < 7) return showStatus('err', 'Enter a valid mobile number.');
+
+      if (!email.includes('@')) return showStatus('err', 'Please enter a valid email address.');
       if (pw.length < 8) return showStatus('err', 'Password must be at least 8 characters.');
-      if (mode === 'register' && pw !== cpw) return showStatus('err', 'Passwords do not match.');
-      if (!/^\d{6}$/.test(otp)) return showStatus('err', 'Enter a valid 6-digit code.');
-      showStatus('ok', `${mode === 'register' ? 'Account verified' : 'Login verified'} via ${method.toUpperCase()}. Connect auth backend for ${window.SITE_CONFIG.auth.dashboardUrl}.`);
+
+      if (mode === 'login') {
+        const code = document.getElementById('twoFaCode').value.trim();
+        if (!/^\d{6}$/.test(code)) return showStatus('err', 'Enter the 6-digit 2FA code or first-time email OTP.');
+        showStatus('ok', `Login verified for ${email}. Connect Firebase Auth/2FA to redirect to ${window.SITE_CONFIG.auth.dashboardUrl}.`);
+        return;
+      }
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const username = document.getElementById('autoUsername').value.trim();
+      const mobile = document.getElementById('mobile').value.trim();
+      const code = document.getElementById('countryCode').value;
+      const confirmPw = document.getElementById('confirmPassword').value;
+      const verifyCode = document.getElementById('emailVerifyCode').value.trim();
+      const termsOk = document.getElementById('termsCheck').checked;
+
+      if (fullName.length < 2) return showStatus('err', 'Please enter your full name.');
+      if (mobile.replace(/\D/g, '').length < 7) return showStatus('err', 'Please enter a valid mobile number.');
+      if (pw !== confirmPw) return showStatus('err', 'Password and Confirm Password do not match.');
+      if (!/^\d{6}$/.test(verifyCode)) return showStatus('err', 'Enter the 6-digit email verification code.');
+      if (!termsOk) return showStatus('err', 'Please accept Terms & Conditions and Privacy Policy.');
+
+      showStatus('ok', `Account ready for ${username} (${email}, ${code} ${mobile}). Connect backend for username uniqueness & redirect to ${window.SITE_CONFIG.auth.profileUrl}.`);
     });
+
     if (window.location.hash === '#register') switchMode('register');
   </script>
 </body>
