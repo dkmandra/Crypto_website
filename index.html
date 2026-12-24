@@ -348,7 +348,7 @@
     <div class="scene-3d" data-scene="faq"><svg viewBox="0 0 300 300" fill="none"><circle cx="150" cy="150" r="96" stroke="#14b8a6" stroke-width="1.5"/><ellipse cx="150" cy="150" rx="96" ry="38" stroke="#f59e0b" stroke-width="1.5"/><ellipse cx="150" cy="150" rx="38" ry="96" stroke="#2dd4bf" stroke-width="1.5"/></svg></div>
   </div>
 
-  <!-- STICKY HEADER -->
+  <!-- STICKY HEADER (LOGIN & SIGN UP LINKED DIRECTLY TO auth.html) -->
   <header>
     <div class="header-inner">
       <a href="#sec-01" class="brand" data-admin-key="brand.homeUrl">
@@ -356,8 +356,8 @@
         <div class="brand-title" data-admin-key="brand.name">BRAND<span>365</span></div>
       </a>
       <div class="header-right">
-        <a href="#sec-09" class="btn btn-teal btn-sm" data-admin-link="login">Login</a>
-        <a href="#sec-09" class="btn btn-gold btn-sm" data-admin-link="register">Sign Up</a>
+        <a href="auth.html#login" class="btn btn-teal btn-sm" data-admin-link="login">Login</a>
+        <a href="auth.html#register" class="btn btn-gold btn-sm" data-admin-link="register">Sign Up</a>
         <button class="menu-btn" id="openDrawer" aria-label="Open Navigation Menu">☰</button>
       </div>
     </div>
@@ -411,8 +411,8 @@
       </nav>
     </div>
     <div class="drawer-auth">
-      <a href="#sec-09" class="btn btn-teal drawer-link" data-admin-link="login">Login</a>
-      <a href="#sec-09" class="btn btn-gold drawer-link" data-admin-link="register">Create Account</a>
+      <a href="auth.html#login" class="btn btn-teal drawer-link" data-admin-link="login">Login</a>
+      <a href="auth.html#register" class="btn btn-gold drawer-link" data-admin-link="register">Create Account</a>
     </div>
   </aside>
 
@@ -423,7 +423,7 @@
       <h1>One Platform. <span class="gold">A World of Digital Assets.</span></h1>
       <p class="lead">A secure, structured environment to access digital assets, manage supported payments, and follow every account action with clarity.</p>
       <div class="cta-group">
-        <a href="#sec-09" class="btn btn-gold" data-admin-link="register">Create Account →</a>
+        <a href="auth.html#register" class="btn btn-gold" data-admin-link="register">Create Account →</a>
         <a href="#sec-02" class="btn btn-teal">Explore Platform</a>
       </div>
       <div class="trust-strip">
@@ -553,10 +553,10 @@
     <section id="sec-09" data-bg="hero" data-scene="hero" style="border-bottom: none; text-align: center;">
       <span class="sec-tag">09 • Get Started</span>
       <h2>Ready to Explore the <span class="gold">World of Digital Assets?</span></h2>
-      <p class="lead" style="margin: 0 auto 20px;">Create your account with OTP/2FA security or review full policy documentation before getting started.</p>
+      <p class="lead" style="margin: 0 auto 20px;">Create your account with OTP/2FA security or sign in to access your dashboard.</p>
       <div class="cta-group" style="justify-content: center;">
-        <a href="#sec-01" class="btn btn-gold" data-admin-link="register">Create Account →</a>
-        <a href="#sec-02" class="btn btn-teal">Explore Platform</a>
+        <a href="auth.html#register" class="btn btn-gold" data-admin-link="register">Create Account →</a>
+        <a href="auth.html#login" class="btn btn-teal" data-admin-link="login">Login to Account</a>
       </div>
     </section>
   </main>
@@ -646,11 +646,11 @@
   </div>
 
   <script>
-    // Central Admin-Ready Config (override later via Firestore / config.json)
+    // Central Admin-Ready Config (Login & Register pre-wired to auth.html)
     window.SITE_CONFIG = Object.assign({
       brand: { nameHtml: 'BRAND<span>365</span>', logoText: 'B', homeUrl: '#sec-01' },
       support: { email: 'support@yourdomain.com', url: 'mailto:support@yourdomain.com' },
-      auth: { loginUrl: '#sec-09', registerUrl: '#sec-09' },
+      auth: { loginUrl: 'auth.html#login', registerUrl: 'auth.html#register' },
       socials: { telegram: '#', x: '#', instagram: '#', linkedin: '#', facebook: '#', whatsapp: '#' },
       market: { apiUrl: '', refreshSec: 30 }
     }, window.SITE_CONFIG || {});
