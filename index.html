@@ -2,17 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BRAND — Digital Asset Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BRAND — Digital Asset Ecosystem</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #050811;
-      --bg-navy: #0a101d;
-      --card-bg: rgba(12, 19, 34, 0.74);
-      --card-border: rgba(45, 212, 191, 0.18);
+      --bg-base: #04070f;
+      --bg-navy: #091122;
+      --card-bg: rgba(10, 18, 34, 0.80);
       --gold: #f59e0b;
       --gold-light: #fbbf24;
       --gold-soft: rgba(245, 158, 11, 0.14);
@@ -43,156 +42,101 @@
       background: var(--bg-base);
       min-height: 100vh;
       line-height: 1.55;
+      font-size: 15px;
     }
 
-    /* ================= 3D ROTATING BACKGROUND STAGE ================= */
+    /* ================= PURE-CODE 3D ROTATING BACKGROUND STAGE ================= */
     #bg-stage {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      perspective: 1000px;
-      background: radial-gradient(circle at 50% 10%, #0d192e 0%, #060912 65%, #04060c 100%);
+      perspective: 1100px;
+      background: radial-gradient(circle at 50% 12%, #0c1a32 0%, #050914 68%, #03050a 100%);
     }
 
-    .wireframe-floor {
+    .wireframe-grid {
       position: absolute;
-      width: 220%;
-      height: 220%;
-      left: -60%;
-      top: -25%;
+      width: 240%;
+      height: 240%;
+      left: -70%;
+      top: -30%;
       background-image:
-        linear-gradient(to right, rgba(20, 184, 166, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(20, 184, 166, 0.07) 1px, transparent 1px);
-      background-size: 48px 48px;
-      transform: rotateX(64deg) translateZ(-140px);
-      animation: floorMove 20s linear infinite;
+        linear-gradient(to right, rgba(20, 184, 166, 0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 184, 166, 0.065) 1px, transparent 1px);
+      background-size: 46px 46px;
+      transform: rotateX(65deg) translateZ(-150px);
+      animation: gridDrift 22s linear infinite;
     }
 
-    @keyframes floorMove {
-      0% { transform: rotateX(64deg) translateY(0) translateZ(-140px); }
-      100% { transform: rotateX(64deg) translateY(48px) translateZ(-140px); }
+    @keyframes gridDrift {
+      0% { transform: rotateX(65deg) translateY(0) translateZ(-150px); }
+      100% { transform: rotateX(65deg) translateY(46px) translateZ(-150px); }
     }
 
-    .ambient-aura {
+    .bg-aura {
       position: absolute;
-      width: 440px;
-      height: 440px;
+      width: min(480px, 92vw);
+      height: min(480px, 92vw);
       border-radius: 50%;
-      top: 32%;
+      top: 40%;
       left: 50%;
       transform: translate(-50%, -50%);
       filter: blur(95px);
-      opacity: 0.36;
-      transition: background 0.9s ease, transform 0.9s ease;
+      opacity: 0.34;
+      transition: background 0.9s ease;
       background: radial-gradient(circle, var(--teal), var(--gold), transparent 70%);
     }
 
-    .stage-3d-object {
+    .scene-3d {
       position: absolute;
-      top: 38%;
+      top: 46%;
       left: 50%;
-      width: 300px;
-      height: 300px;
-      margin-left: -150px;
-      margin-top: -150px;
+      width: min(430px, 88vw);
+      height: min(430px, 88vw);
+      transform: translate(-50%, -50%);
       transform-style: preserve-3d;
-      animation: orbitSpin 26s linear infinite;
-      transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-      opacity: 0.85;
+      opacity: 0;
+      transition: opacity 0.8s ease;
     }
 
-    @keyframes orbitSpin {
-      0% { transform: rotateX(20deg) rotateY(0deg) rotateZ(0deg); }
-      50% { transform: rotateX(-16deg) rotateY(180deg) rotateZ(8deg); }
-      100% { transform: rotateX(20deg) rotateY(360deg) rotateZ(0deg); }
+    .scene-3d.active {
+      opacity: 0.56;
+      animation: rotate3DScene 24s ease-in-out infinite;
     }
 
-    .ring-outer, .ring-inner, .cube-main, .cube-sub, .core-node {
-      position: absolute;
-      transition: all 0.8s ease;
+    @keyframes rotate3DScene {
+      0%   { transform: translate(-50%, -50%) rotateX(14deg) rotateY(-16deg) rotateZ(0deg) scale(1); }
+      50%  { transform: translate(-50%, -50%) rotateX(-12deg) rotateY(16deg) rotateZ(4deg) scale(1.04); }
+      100% { transform: translate(-50%, -50%) rotateX(14deg) rotateY(-16deg) rotateZ(0deg) scale(1); }
     }
 
-    .ring-outer {
-      inset: 12px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(45, 212, 191, 0.34);
-      box-shadow: 0 0 28px rgba(20, 184, 166, 0.18), inset 0 0 20px rgba(20, 184, 166, 0.12);
-      transform: rotateX(72deg);
+    .scene-3d svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 24px rgba(20, 184, 166, 0.25));
     }
 
-    .ring-inner {
-      inset: 42px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(245, 158, 11, 0.36);
-      transform: rotateY(68deg);
-    }
-
-    .cube-main {
-      width: 124px;
-      height: 124px;
-      top: 88px;
-      left: 88px;
-      border-radius: 18px;
-      border: 1.5px solid rgba(45, 212, 191, 0.45);
-      background: linear-gradient(135deg, rgba(20, 184, 166, 0.12), rgba(245, 158, 11, 0.08));
-      transform: rotateX(45deg) rotateZ(45deg) translateZ(30px);
-      box-shadow: 0 0 32px rgba(20, 184, 166, 0.2);
-    }
-
-    .cube-sub {
-      width: 84px;
-      height: 84px;
-      top: 108px;
-      left: 108px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(245, 158, 11, 0.45);
-      transform: rotateX(45deg) rotateZ(45deg) translateZ(-36px);
-    }
-
-    .core-node {
-      width: 46px;
-      height: 46px;
-      top: 127px;
-      left: 127px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--gold-light), var(--teal));
-      opacity: 0.55;
-      filter: blur(5px);
-    }
-
-    /* Section-Wise 3D Morphing States */
-    body[data-bg="hero"] .ambient-aura { background: radial-gradient(circle, #14b8a6, #f59e0b, transparent 70%); }
-    body[data-bg="market"] .ambient-aura { background: radial-gradient(circle, #10b981, #f59e0b, transparent 70%); }
-    body[data-bg="market"] .ring-outer { border-width: 3px; transform: rotateX(78deg) scale(1.12); }
-
-    body[data-bg="vision"] .ambient-aura { background: radial-gradient(circle, #0ea5e9, #14b8a6, transparent 70%); }
-    body[data-bg="vision"] .cube-main { border-radius: 6px; transform: rotateX(35deg) rotateY(35deg) translateZ(48px); }
-
-    body[data-bg="services"] .ambient-aura { background: radial-gradient(circle, #f59e0b, #14b8a6, transparent 70%); }
-    body[data-bg="fiat"] .ambient-aura { background: radial-gradient(circle, #06b6d4, #f59e0b, transparent 70%); }
-    body[data-bg="fiat"] .cube-main { transform: rotateX(68deg) rotateZ(45deg) translateZ(50px); }
-    body[data-bg="fiat"] .cube-sub { transform: rotateX(68deg) rotateZ(45deg) translateZ(-50px); }
-
-    body[data-bg="how"] .ambient-aura { background: radial-gradient(circle, #2dd4bf, #3b82f6, transparent 70%); }
-    body[data-bg="trust"] .ambient-aura { background: radial-gradient(circle, #3b82f6, #14b8a6, transparent 70%); }
-    body[data-bg="trust"] .cube-main { border-radius: 50%; transform: scale(1.2); }
-
-    body[data-bg="referral"] .ambient-aura { background: radial-gradient(circle, #f59e0b, #0ea5e9, transparent 70%); }
-    body[data-bg="faq"] .ambient-aura { background: radial-gradient(circle, #14b8a6, #0284c7, transparent 70%); }
-    body[data-bg="footer"] .ambient-aura { background: radial-gradient(circle, #f59e0b, #14b8a6, transparent 70%); }
+    body[data-bg="hero"] .bg-aura { background: radial-gradient(circle, #14b8a6, #f59e0b, transparent 70%); }
+    body[data-bg="vision"] .bg-aura { background: radial-gradient(circle, #0ea5e9, #14b8a6, transparent 70%); }
+    body[data-bg="services"] .bg-aura { background: radial-gradient(circle, #f59e0b, #14b8a6, transparent 70%); }
+    body[data-bg="fiat"] .bg-aura { background: radial-gradient(circle, #06b6d4, #f59e0b, transparent 70%); }
+    body[data-bg="how"] .bg-aura { background: radial-gradient(circle, #2dd4bf, #3b82f6, transparent 70%); }
+    body[data-bg="trust"] .bg-aura { background: radial-gradient(circle, #3b82f6, #14b8a6, transparent 70%); }
+    body[data-bg="referral"] .bg-aura { background: radial-gradient(circle, #f59e0b, #0ea5e9, transparent 70%); }
+    body[data-bg="faq"] .bg-aura { background: radial-gradient(circle, #14b8a6, #0284c7, transparent 70%); }
 
     @media (prefers-reduced-motion: reduce) {
-      .wireframe-floor, .stage-3d-object, .logo-spin { animation: none !important; }
+      .wireframe-grid, .scene-3d.active, .logo-spin, .marquee-track { animation: none !important; }
     }
 
-    /* ================= HEADER & RIGHT-SIDE DRAWER ================= */
+    /* ================= HEADER & RIGHT-SIDE MENU ================= */
     header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(5, 8, 17, 0.85);
+      background: rgba(4, 7, 15, 0.92);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -200,30 +144,32 @@
     .header-inner {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 9px;
       text-decoration: none;
       color: var(--text-main);
+      flex-shrink: 0;
     }
 
     .logo-spin {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: conic-gradient(from 0deg, var(--teal), var(--gold), var(--teal-light), var(--teal));
       padding: 2.5px;
       display: grid;
       place-items: center;
       animation: logoRotate 7s linear infinite;
-      box-shadow: 0 0 16px rgba(20, 184, 166, 0.35);
+      box-shadow: 0 0 14px rgba(20, 184, 166, 0.35);
     }
 
     .logo-core {
@@ -234,7 +180,7 @@
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13px;
       color: var(--gold-light);
     }
 
@@ -245,8 +191,8 @@
 
     .brand-title {
       font-weight: 800;
-      font-size: 17px;
-      letter-spacing: 0.5px;
+      font-size: 16px;
+      letter-spacing: 0.4px;
     }
 
     .brand-title span { color: var(--gold); }
@@ -254,54 +200,130 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 7px;
     }
 
     .menu-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
       border: 1px solid rgba(45, 212, 191, 0.35);
       background: rgba(20, 184, 166, 0.1);
       color: var(--text-main);
-      font-size: 20px;
+      font-size: 19px;
       display: grid;
       place-items: center;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
-    /* Slide-out Right Drawer */
+    /* ================= RIGHT-TO-LEFT LIVE MARKET TICKER STRIP ================= */
+    .market-strip {
+      position: relative;
+      z-index: 45;
+      background: rgba(8, 14, 27, 0.94);
+      border-bottom: 1px solid rgba(45, 212, 191, 0.2);
+      overflow: hidden;
+      height: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    .live-badge {
+      position: relative;
+      z-index: 2;
+      background: #071122;
+      border-right: 1px solid rgba(45, 212, 191, 0.25);
+      padding: 0 10px;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--teal-light);
+      flex-shrink: 0;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      animation: blink 1.6s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .marquee-wrap {
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding-left: 16px;
+      white-space: nowrap;
+      animation: tickerRTL 28s linear infinite;
+    }
+
+    .market-strip:hover .marquee-track { animation-play-state: paused; }
+
+    @keyframes tickerRTL {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .tick-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+
+    .tick-sym { font-weight: 800; color: var(--gold-light); }
+    .up { color: #10b981; font-weight: 700; }
+    .down { color: #f43f5e; font-weight: 700; }
+
+    /* ================= RIGHT-SIDE DRAWER ================= */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 4, 10, 0.72);
+      background: rgba(2, 4, 10, 0.74);
       backdrop-filter: blur(4px);
       z-index: 80;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.25s ease;
     }
 
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 
     .right-drawer {
       position: fixed;
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(310px, 84vw);
-      background: #080e1c;
-      border-left: 1px solid rgba(45, 212, 191, 0.24);
+      width: min(300px, 84vw);
+      background: #070d1b;
+      border-left: 1px solid rgba(45, 212, 191, 0.25);
       z-index: 90;
-      padding: 20px 18px;
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transform: translateX(100%);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
     }
 
     .right-drawer.open { transform: translateX(0); }
@@ -310,7 +332,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
@@ -319,66 +341,62 @@
       height: 34px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       color: var(--text-main);
-      font-size: 18px;
+      font-size: 17px;
       cursor: pointer;
     }
 
     .drawer-links {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 16px;
+      gap: 7px;
+      margin-top: 14px;
     }
 
     .drawer-links a {
       text-decoration: none;
       color: var(--text-main);
-      padding: 11px 14px;
-      border-radius: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .drawer-links a:hover {
-      border-color: rgba(245, 158, 11, 0.55);
-      background: rgba(245, 158, 11, 0.08);
     }
 
     .drawer-auth {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
       padding-top: 14px;
+      margin-top: 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* ================= BUTTONS & CONTAINERS ================= */
+    /* ================= BUTTONS & RESPONSIVE LAYOUT ================= */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 12px 18px;
+      padding: 12px 16px;
       border-radius: 10px;
       font-size: 13.5px;
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
       border: none;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s ease;
+      white-space: nowrap;
     }
 
     .btn:active { transform: scale(0.97); }
 
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #050811;
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25);
+      color: #04070f;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.25);
     }
 
     .btn-teal {
@@ -388,8 +406,8 @@
     }
 
     .btn-sm {
-      padding: 8px 13px;
-      font-size: 12px;
+      padding: 7px 11px;
+      font-size: 11.5px;
       border-radius: 8px;
     }
 
@@ -398,41 +416,41 @@
       z-index: 10;
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 18px;
+      padding: 0 15px;
     }
 
     section {
-      padding: 54px 0;
+      padding: 40px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .sec-tag {
       display: inline-block;
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.9px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       background: var(--teal-soft);
       border: 1px solid rgba(45, 212, 191, 0.32);
       color: var(--teal-light);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-size: clamp(28px, 5vw, 46px);
-      line-height: 1.15;
+      font-size: clamp(26px, 6.8vw, 46px);
+      line-height: 1.16;
       font-weight: 800;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       letter-spacing: -0.02em;
     }
 
     h2 {
-      font-size: clamp(22px, 3.6vw, 32px);
+      font-size: clamp(21px, 5.2vw, 32px);
       line-height: 1.22;
       font-weight: 800;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       letter-spacing: -0.01em;
     }
 
@@ -440,25 +458,35 @@
     .teal { color: var(--teal-light); }
 
     .lead {
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--text-muted);
       max-width: 680px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .cta-group {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 480px) {
+      .cta-group { flex-direction: row; flex-wrap: wrap; }
     }
 
     .trust-strip {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
+      flex-direction: column;
+      gap: 7px;
       font-size: 12.5px;
       color: #cbd5e1;
+    }
+
+    @media (min-width: 640px) {
+      section { padding: 54px 0; }
+      main { padding: 0 22px; }
+      .trust-strip { flex-direction: row; flex-wrap: wrap; gap: 10px 20px; }
     }
 
     .trust-strip span::before {
@@ -467,51 +495,44 @@
       font-weight: 800;
     }
 
-    /* Responsive Grids */
-    .grid-2 {
+    .grid-2, .grid-3 {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
     @media (min-width: 680px) {
-      .grid-2 { grid-template-columns: repeat(2, 1fr); }
-      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 14px; }
     }
 
     @media (min-width: 960px) {
-      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 16px; }
     }
 
     .glass-card {
       background: var(--card-bg);
       border: 1px solid rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(14px);
-      border-radius: 15px;
-      padding: 18px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .card-head {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       margin-bottom: 8px;
     }
 
     .badge-num {
-      min-width: 32px;
-      height: 32px;
+      min-width: 30px;
+      height: 30px;
       border-radius: 8px;
       display: grid;
       place-items: center;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
     }
 
@@ -528,7 +549,7 @@
     }
 
     .card-title {
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text-main);
     }
@@ -538,128 +559,251 @@
       color: var(--text-muted);
     }
 
-    /* Live Market Table */
-    .market-wrap {
-      overflow-x: auto;
-      background: var(--card-bg);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 15px;
-      backdrop-filter: blur(14px);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-      min-width: 440px;
-    }
-
-    th, td {
-      padding: 13px 16px;
-      text-align: left;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    th {
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--text-muted);
-    }
-
-    tr:last-child td { border-bottom: none; }
-    .up { color: #10b981; font-weight: 700; }
-    .down { color: #f43f5e; font-weight: 700; }
-
-    .api-note {
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* FAQ Search & Accordion */
-    .faq-controls {
+    /* ================= PDF-STYLE FAQ UI (8 CATEGORY CARDS + PAGINATION + SUPPORT) ================= */
+    .faq-search-bar {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
-    .faq-search {
-      width: 100%;
-      padding: 12px 15px;
+    .faq-search-bar input {
+      flex: 1;
+      padding: 12px 14px;
       border-radius: 11px;
-      border: 1px solid rgba(45, 212, 191, 0.3);
-      background: rgba(10, 16, 29, 0.85);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      background: rgba(9, 16, 31, 0.92);
       color: var(--text-main);
       font-size: 14px;
       outline: none;
     }
 
-    .faq-cats {
+    /* Single Row of 8 Category Cards (Horizontal scroll on mobile, 4x2 / 8-col on desktop) */
+    .faq-cat-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(136px, 1fr);
+      gap: 9px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+
+    .faq-cat-grid::-webkit-scrollbar { display: none; }
+
+    @media (min-width: 960px) {
+      .faq-cat-grid {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(4, 1fr);
+        overflow-x: visible;
+      }
+    }
+
+    .faq-cat-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 11px 12px;
+      text-align: left;
+      color: var(--text-main);
+      cursor: pointer;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .faq-cat-card.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.14), rgba(245, 158, 11, 0.12));
+    }
+
+    .faq-cat-card .c-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .faq-cat-card .c-count {
+      font-size: 11px;
+      color: var(--teal-light);
+      font-weight: 600;
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 860px) {
+      .faq-layout {
+        grid-template-columns: 1fr 290px;
+        align-items: start;
+      }
+    }
+
+    .faq-panel {
+      background: var(--card-bg);
+      border: 1px solid rgba(45, 212, 191, 0.2);
+      border-radius: 15px;
+      padding: 16px;
+      backdrop-filter: blur(14px);
+    }
+
+    .faq-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       gap: 8px;
     }
 
-    .cat-chip {
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .cat-chip.active {
-      background: var(--teal-soft);
-      border-color: var(--teal);
-      color: var(--teal-light);
-    }
-
-    details.faq-item {
-      background: var(--card-bg);
+    .faq-q-card {
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
+      background: rgba(5, 10, 22, 0.75);
+      border-radius: 11px;
+      margin-bottom: 9px;
+      overflow: hidden;
     }
 
-    details.faq-item summary {
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      list-style: none;
+    .faq-q-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      padding: 13px 14px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .faq-q-left {
+      display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    details.faq-item summary::after {
-      content: "+";
+    .q-num {
+      min-width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(45, 212, 191, 0.4);
+      color: var(--teal-light);
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .q-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .q-toggle {
       color: var(--gold-light);
       font-size: 18px;
       font-weight: 800;
+      flex-shrink: 0;
     }
 
-    details.faq-item[open] summary::after { content: "−"; }
+    .faq-a-body {
+      padding: 0 14px 13px 50px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: none;
+    }
 
-    details.faq-item p {
-      margin-top: 10px;
-      font-size: 13.5px;
+    .faq-q-card.open .faq-a-body { display: block; }
+    .faq-q-card.open { border-color: rgba(245, 158, 11, 0.4); }
+
+    .faq-pagination {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
       color: var(--text-muted);
     }
 
-    /* ================= FOOTER & LEGAL HUB ================= */
+    .page-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .page-btn {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #04070f;
+    }
+
+    .support-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 15px;
+      padding: 18px;
+      text-align: center;
+      backdrop-filter: blur(14px);
+    }
+
+    .faq-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .sum-pill {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 11px 10px;
+      text-align: center;
+    }
+
+    .sum-pill strong {
+      display: block;
+      font-size: 13px;
+      color: var(--gold-light);
+    }
+
+    .sum-pill span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ================= FOOTER & 6 ICON-ONLY SOCIALS ================= */
     footer {
       position: relative;
       z-index: 10;
-      background: rgba(4, 7, 15, 0.92);
-      border-top: 1px solid rgba(45, 212, 191, 0.2);
-      padding: 44px 18px 28px;
+      background: rgba(3, 6, 14, 0.96);
+      border-top: 1px solid rgba(45, 212, 191, 0.22);
+      padding: 36px 15px 26px;
     }
 
     .footer-inner {
@@ -669,36 +813,36 @@
 
     .footer-brand {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .footer-brand .logo-spin {
-      margin: 0 auto 10px;
-      width: 42px;
-      height: 42px;
+      margin: 0 auto 8px;
+      width: 40px;
+      height: 40px;
     }
 
     .footer-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
-      margin-bottom: 28px;
+      gap: 18px;
+      margin-bottom: 24px;
     }
 
-    @media (min-width: 720px) {
+    @media (min-width: 640px) {
       .footer-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    @media (min-width: 980px) {
+    @media (min-width: 960px) {
       .footer-grid { grid-template-columns: repeat(4, 1fr); }
     }
 
     .f-panel h4 {
-      font-size: 13px;
+      font-size: 12.5px;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: var(--gold-light);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .f-list {
@@ -706,8 +850,6 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font-size: 13px;
-      color: var(--text-muted);
     }
 
     .f-list button, .f-list a {
@@ -724,27 +866,43 @@
 
     .f-list button:hover, .f-list a:hover { color: var(--teal-light); }
 
-    .social-links {
+    /* 6 Icon-Only Social Buttons (Telegram, X, Instagram, LinkedIn, Facebook, WhatsApp) */
+    .social-icons {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+      align-items: center;
+      gap: 9px;
+      margin-top: 12px;
     }
 
-    .social-links a {
-      padding: 7px 12px;
-      border-radius: 8px;
+    .social-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       background: var(--teal-soft);
-      border: 1px solid rgba(45, 212, 191, 0.3);
+      border: 1px solid rgba(45, 212, 191, 0.32);
       color: var(--teal-light);
-      font-size: 12px;
-      font-weight: 700;
+      display: grid;
+      place-items: center;
       text-decoration: none;
+      transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .social-icon-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .social-icon-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
     }
 
     .footer-bottom {
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 18px;
+      padding-top: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -758,7 +916,7 @@
       background: rgba(245, 158, 11, 0.06);
       border: 1px solid rgba(245, 158, 11, 0.22);
       border-radius: 10px;
-      padding: 10px 14px;
+      padding: 10px 12px;
     }
 
     .bottom-bar {
@@ -769,60 +927,147 @@
       gap: 10px;
     }
 
-    /* Policy Reader Modal */
+    /* Full Policy Reader Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(2, 5, 12, 0.82);
+      background: rgba(2, 5, 12, 0.86);
       backdrop-filter: blur(8px);
       z-index: 100;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 12px;
     }
 
     .modal-overlay.active { display: flex; }
 
     .modal-box {
-      width: min(640px, 100%);
-      max-height: 84vh;
+      width: min(700px, 100%);
+      max-height: 86vh;
       overflow-y: auto;
-      background: #0a1120;
+      background: #091020;
       border: 1px solid rgba(45, 212, 191, 0.35);
-      border-radius: 16px;
-      padding: 22px;
+      border-radius: 15px;
+      padding: 18px;
     }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       padding-bottom: 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       margin-bottom: 14px;
+      position: sticky;
+      top: 0;
+      background: #091020;
+    }
+
+    .modal-body h4 {
+      font-size: 14px;
+      color: var(--teal-light);
+      margin: 14px 0 5px;
     }
 
     .modal-body p {
-      font-size: 13.5px;
+      font-size: 13px;
       color: #cbd5e1;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
   </style>
 </head>
 <body data-bg="hero">
 
-  <!-- FIXED 3D ROTATING BACKGROUND -->
+  <!-- PURE-CODE CONTENT-AWARE 3D ROTATING BACKGROUND -->
   <div id="bg-stage" aria-hidden="true">
-    <div class="wireframe-floor"></div>
-    <div class="ambient-aura"></div>
-    <div class="stage-3d-object">
-      <div class="ring-outer"></div>
-      <div class="ring-inner"></div>
-      <div class="cube-main"></div>
-      <div class="cube-sub"></div>
-      <div class="core-node"></div>
+    <div class="wireframe-grid"></div>
+    <div class="bg-aura"></div>
+
+    <!-- 01 Hero: 3D Circuit Chip & Energy Rays -->
+    <div class="scene-3d active" data-scene="hero">
+      <svg viewBox="0 0 300 300" fill="none">
+        <rect x="82" y="82" width="136" height="136" rx="22" stroke="#14b8a6" stroke-width="2" fill="rgba(20,184,166,0.08)"/>
+        <rect x="108" y="108" width="84" height="84" rx="14" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,0.08)"/>
+        <circle cx="150" cy="150" r="24" stroke="#2dd4bf" stroke-width="2"/>
+        <path d="M150 18V82M150 218V282M18 150H82M218 150H282M52 52L94 94M206 206L248 248M248 52L206 94M94 206L52 248" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="5 5"/>
+      </svg>
+    </div>
+
+    <!-- 02 Vision: 3D Isometric Glass Cubes Cluster -->
+    <div class="scene-3d" data-scene="vision">
+      <svg viewBox="0 0 300 300" fill="none">
+        <polygon points="150,36 234,84 234,178 150,226 66,178 66,84" stroke="#14b8a6" stroke-width="2" fill="rgba(20,184,166,0.06)"/>
+        <polyline points="66,84 150,132 234,84" stroke="#2dd4bf" stroke-width="1.6"/>
+        <line x1="150" y1="132" x2="150" y2="226" stroke="#2dd4bf" stroke-width="1.6"/>
+        <polygon points="150,94 202,123 202,181 150,210 98,181 98,123" stroke="#f59e0b" stroke-width="1.8" fill="rgba(245,158,11,0.08)"/>
+      </svg>
+    </div>
+
+    <!-- 03 Services: 3D Orbital Ecosystem Hub -->
+    <div class="scene-3d" data-scene="services">
+      <svg viewBox="0 0 300 300" fill="none">
+        <circle cx="150" cy="150" r="112" stroke="#14b8a6" stroke-width="1.4" stroke-dasharray="6 6"/>
+        <circle cx="150" cy="150" r="74" stroke="#f59e0b" stroke-width="1.6"/>
+        <circle cx="150" cy="150" r="30" fill="rgba(20,184,166,0.14)" stroke="#2dd4bf" stroke-width="2"/>
+        <circle cx="150" cy="38" r="12" fill="#09101f" stroke="#f59e0b" stroke-width="2"/>
+        <circle cx="262" cy="150" r="12" fill="#09101f" stroke="#14b8a6" stroke-width="2"/>
+        <circle cx="150" cy="262" r="12" fill="#09101f" stroke="#f59e0b" stroke-width="2"/>
+        <circle cx="38" cy="150" r="12" fill="#09101f" stroke="#14b8a6" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- 04 Fiat/INR: 3D Layered Data Architecture -->
+    <div class="scene-3d" data-scene="fiat">
+      <svg viewBox="0 0 300 300" fill="none">
+        <polygon points="150,52 246,104 150,156 54,104" stroke="#2dd4bf" stroke-width="2" fill="rgba(20,184,166,0.08)"/>
+        <polygon points="150,104 246,156 150,208 54,156" stroke="#f59e0b" stroke-width="2" fill="rgba(245,158,11,0.08)"/>
+        <polygon points="150,156 246,208 150,260 54,208" stroke="#14b8a6" stroke-width="2" fill="rgba(20,184,166,0.06)"/>
+      </svg>
+    </div>
+
+    <!-- 05 How It Works: 3D Step Sequence Nodes -->
+    <div class="scene-3d" data-scene="how">
+      <svg viewBox="0 0 300 300" fill="none">
+        <path d="M58 212 L150 82 L242 212 Z" stroke="#14b8a6" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <circle cx="150" cy="82" r="24" fill="#09101f" stroke="#f59e0b" stroke-width="2"/>
+        <circle cx="58" cy="212" r="24" fill="#09101f" stroke="#14b8a6" stroke-width="2"/>
+        <circle cx="242" cy="212" r="24" fill="#09101f" stroke="#2dd4bf" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- 06 Trust: 3D Central Security Shield -->
+    <div class="scene-3d" data-scene="trust">
+      <svg viewBox="0 0 300 300" fill="none">
+        <path d="M150 36 L236 74 V148 C236 205 199 247 150 265 C101 247 64 205 64 148 V74 Z" stroke="#14b8a6" stroke-width="2.2" fill="rgba(20,184,166,0.07)"/>
+        <path d="M150 66 L209 94 V145 C209 187 183 218 150 232 C117 218 91 187 91 145 V94 Z" stroke="#f59e0b" stroke-width="1.8"/>
+        <polyline points="125,150 144,169 179,131" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <!-- 07 Referral: 3D Connected Community Network -->
+    <div class="scene-3d" data-scene="referral">
+      <svg viewBox="0 0 300 300" fill="none">
+        <circle cx="150" cy="150" r="26" stroke="#f59e0b" stroke-width="2.2" fill="rgba(245,158,11,0.1)"/>
+        <line x1="150" y1="150" x2="68" y2="74" stroke="#14b8a6" stroke-width="1.6"/>
+        <line x1="150" y1="150" x2="232" y2="74" stroke="#14b8a6" stroke-width="1.6"/>
+        <line x1="150" y1="150" x2="64" y2="222" stroke="#f59e0b" stroke-width="1.6"/>
+        <line x1="150" y1="150" x2="236" y2="222" stroke="#f59e0b" stroke-width="1.6"/>
+        <circle cx="68" cy="74" r="15" stroke="#2dd4bf" stroke-width="2"/>
+        <circle cx="232" cy="74" r="15" stroke="#2dd4bf" stroke-width="2"/>
+        <circle cx="64" cy="222" r="15" stroke="#f59e0b" stroke-width="2"/>
+        <circle cx="236" cy="222" r="15" stroke="#f59e0b" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- 08 FAQ & Footer: 3D Gyroscope Matrix -->
+    <div class="scene-3d" data-scene="faq">
+      <svg viewBox="0 0 300 300" fill="none">
+        <circle cx="150" cy="150" r="96" stroke="#14b8a6" stroke-width="1.5"/>
+        <ellipse cx="150" cy="150" rx="96" ry="38" stroke="#f59e0b" stroke-width="1.5"/>
+        <ellipse cx="150" cy="150" rx="38" ry="96" stroke="#2dd4bf" stroke-width="1.5"/>
+      </svg>
     </div>
   </div>
 
@@ -834,12 +1079,37 @@
         <div class="brand-title">BRAND<span>365</span></div>
       </a>
       <div class="header-right">
-        <a href="#sec-10" class="btn btn-teal btn-sm">Login</a>
-        <a href="#sec-10" class="btn btn-gold btn-sm">Create Account</a>
+        <a href="#sec-09" class="btn btn-teal btn-sm">Login</a>
+        <a href="#sec-09" class="btn btn-gold btn-sm">Sign Up</a>
         <button class="menu-btn" id="openDrawer" aria-label="Open Navigation Menu">☰</button>
       </div>
     </div>
   </header>
+
+  <!-- RIGHT-TO-LEFT SLIDING LIVE MARKET TICKER STRIP -->
+  <div class="market-strip" aria-label="Live Market Ticker">
+    <div class="live-badge"><span class="pulse-dot"></span>LIVE MARKET</div>
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <span class="tick-item"><span class="tick-sym">BTC</span> $104,352.40 <span class="up">▲ +1.24%</span></span>
+        <span class="tick-item"><span class="tick-sym">ETH</span> $3,457.18 <span class="up">▲ +2.37%</span></span>
+        <span class="tick-item"><span class="tick-sym">USDT</span> $1.0002 <span class="up">▲ +0.01%</span></span>
+        <span class="tick-item"><span class="tick-sym">BNB</span> $704.90 <span class="up">▲ +0.92%</span></span>
+        <span class="tick-item"><span class="tick-sym">SOL</span> $245.36 <span class="up">▲ +3.18%</span></span>
+        <span class="tick-item"><span class="tick-sym">XRP</span> $2.48 <span class="down">▼ -0.76%</span></span>
+        <span class="tick-item"><span class="tick-sym">DOGE</span> $0.2194 <span class="up">▲ +1.67%</span></span>
+        <span class="tick-item"><span class="tick-sym">ADA</span> $0.8247 <span class="up">▲ +1.21%</span></span>
+        <span class="tick-item"><span class="tick-sym">BTC</span> $104,352.40 <span class="up">▲ +1.24%</span></span>
+        <span class="tick-item"><span class="tick-sym">ETH</span> $3,457.18 <span class="up">▲ +2.37%</span></span>
+        <span class="tick-item"><span class="tick-sym">USDT</span> $1.0002 <span class="up">▲ +0.01%</span></span>
+        <span class="tick-item"><span class="tick-sym">BNB</span> $704.90 <span class="up">▲ +0.92%</span></span>
+        <span class="tick-item"><span class="tick-sym">SOL</span> $245.36 <span class="up">▲ +3.18%</span></span>
+        <span class="tick-item"><span class="tick-sym">XRP</span> $2.48 <span class="down">▼ -0.76%</span></span>
+        <span class="tick-item"><span class="tick-sym">DOGE</span> $0.2194 <span class="up">▲ +1.67%</span></span>
+        <span class="tick-item"><span class="tick-sym">ADA</span> $0.8247 <span class="up">▲ +1.21%</span></span>
+      </div>
+    </div>
+  </div>
 
   <!-- RIGHT-SIDE NAVIGATION DRAWER -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
@@ -854,33 +1124,32 @@
       </div>
       <nav class="drawer-links">
         <a href="#sec-01" class="drawer-link">Home</a>
-        <a href="#sec-02" class="drawer-link">Live Markets</a>
-        <a href="#sec-03" class="drawer-link">Overview &amp; Vision</a>
-        <a href="#sec-04" class="drawer-link">Services</a>
-        <a href="#sec-05" class="drawer-link">Crypto + INR / UPI</a>
-        <a href="#sec-06" class="drawer-link">How It Works</a>
-        <a href="#sec-07" class="drawer-link">Trust &amp; Security</a>
-        <a href="#sec-08" class="drawer-link">Referral &amp; Leaderboard</a>
-        <a href="#sec-09" class="drawer-link">FAQs</a>
+        <a href="#sec-02" class="drawer-link">Overview &amp; Vision</a>
+        <a href="#sec-03" class="drawer-link">Quick Access Services</a>
+        <a href="#sec-04" class="drawer-link">Crypto + INR / UPI</a>
+        <a href="#sec-05" class="drawer-link">How It Works</a>
+        <a href="#sec-06" class="drawer-link">Trust &amp; Transparency</a>
+        <a href="#sec-07" class="drawer-link">Referral &amp; Leaderboard</a>
+        <a href="#sec-08" class="drawer-link">FAQs</a>
       </nav>
     </div>
     <div class="drawer-auth">
-      <a href="#sec-10" class="btn btn-teal drawer-link">Login</a>
-      <a href="#sec-10" class="btn btn-gold drawer-link">Sign Up</a>
+      <a href="#sec-09" class="btn btn-teal drawer-link">Login</a>
+      <a href="#sec-09" class="btn btn-gold drawer-link">Create Account</a>
     </div>
   </aside>
 
-  <!-- MAIN LANDING SECTIONS (01 TO 10) -->
+  <!-- MAIN LANDING SECTIONS -->
   <main>
 
     <!-- 01 — HERO -->
-    <section id="sec-01" data-bg="hero">
+    <section id="sec-01" data-bg="hero" data-scene="hero">
       <span class="sec-tag">01 • Digital Asset Ecosystem</span>
       <h1>One Platform. <span class="gold">A World of Digital Assets.</span></h1>
       <p class="lead">A secure, structured environment to access digital assets, manage supported payments, and follow every account action with clarity.</p>
       <div class="cta-group">
-        <a href="#sec-10" class="btn btn-gold">Create Account →</a>
-        <a href="#sec-03" class="btn btn-teal">Explore Platform</a>
+        <a href="#sec-09" class="btn btn-gold">Create Account →</a>
+        <a href="#sec-02" class="btn btn-teal">Explore Platform</a>
       </div>
       <div class="trust-strip">
         <span>Verified access controls</span>
@@ -889,41 +1158,13 @@
       </div>
     </section>
 
-    <!-- 02 — LIVE MARKET PULSE -->
-    <section id="sec-02" data-bg="market">
-      <span class="sec-tag">02 • Live Market Pulse</span>
-      <h2>Real-Time <span class="teal">Market Visibility.</span></h2>
-      <p class="lead">Track top digital assets before you sign in. Production builds connect directly to verified live market feeds.</p>
-      <div class="market-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Asset</th>
-              <th>Reference Price</th>
-              <th>24H Move</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>1</td><td><strong>BTC</strong> • Bitcoin</td><td>$104,352.40</td><td class="up">▲ +1.24%</td></tr>
-            <tr><td>2</td><td><strong>ETH</strong> • Ethereum</td><td>$3,457.18</td><td class="up">▲ +2.37%</td></tr>
-            <tr><td>3</td><td><strong>USDT</strong> • Tether</td><td>$1.0002</td><td class="up">▲ +0.01%</td></tr>
-            <tr><td>4</td><td><strong>BNB</strong> • BNB</td><td>$704.90</td><td class="up">▲ +0.92%</td></tr>
-            <tr><td>5</td><td><strong>SOL</strong> • Solana</td><td>$245.36</td><td class="up">▲ +3.18%</td></tr>
-            <tr><td>6</td><td><strong>XRP</strong> • XRP</td><td>$2.48</td><td class="down">▼ -0.76%</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="api-note">* Sample market snapshot for layout preview; live pricing updates via verified market API.</p>
-    </section>
-
-    <!-- 03 — OVERVIEW & VISION (LOCKED CONTENT) -->
-    <section id="sec-03" data-bg="vision">
-      <span class="sec-tag">03 • Overview &amp; Vision</span>
+    <!-- 02 — OVERVIEW & VISION (LOCKED CONTENT) -->
+    <section id="sec-02" data-bg="vision" data-scene="vision">
+      <span class="sec-tag">02 • Overview &amp; Vision</span>
       <h2>A Smarter, More Connected <span class="gold">Digital Financial Future.</span></h2>
       <p class="lead">Digital finance should feel structured, legible, and calm — not buried under pop-ups, noise, or guesswork. Built to bring digital asset access, clear documentation, and account-level controls into one disciplined experience.</p>
 
-      <div class="grid-3" style="margin-bottom: 16px;">
+      <div class="grid-3" style="margin-bottom: 14px;">
         <div class="glass-card">
           <div class="card-head">
             <div class="badge-num b-teal">01</div>
@@ -949,81 +1190,81 @@
 
       <div class="grid-2">
         <div class="glass-card">
-          <div class="card-title teal" style="margin-bottom:6px;">Global Accessibility</div>
+          <div class="card-title teal" style="margin-bottom:5px;">Global Accessibility</div>
           <p class="card-text">Easier navigation across regions, networks, and daily workflows.</p>
         </div>
         <div class="glass-card">
-          <div class="card-title gold" style="margin-bottom:6px;">Transparency &amp; Trust</div>
+          <div class="card-title gold" style="margin-bottom:5px;">Transparency &amp; Trust</div>
           <p class="card-text">Visible transaction states, plain terms, and auditable history.</p>
         </div>
         <div class="glass-card">
-          <div class="card-title teal" style="margin-bottom:6px;">Connected Ecosystem</div>
+          <div class="card-title teal" style="margin-bottom:5px;">Connected Ecosystem</div>
           <p class="card-text">Wallets, market views, and community tools working off one source of truth.</p>
         </div>
         <div class="glass-card">
-          <div class="card-title gold" style="margin-bottom:6px;">Responsible Digital Growth</div>
+          <div class="card-title gold" style="margin-bottom:5px;">Responsible Digital Growth</div>
           <p class="card-text">Informed participation backed by explicit risk context.</p>
         </div>
       </div>
     </section>
 
-    <!-- 04 — QUICK ACCESS SERVICES -->
-    <section id="sec-04" data-bg="services">
-      <span class="sec-tag">04 • Quick Access Services</span>
+    <!-- 03 — QUICK ACCESS SERVICES -->
+    <section id="sec-03" data-bg="services" data-scene="services">
+      <span class="sec-tag">03 • Quick Access Services</span>
       <h2>Everything You Need, <span class="gold">One Tap Away.</span></h2>
       <p class="lead">Core digital asset tools organized for fast mobile and desktop access.</p>
       <div class="grid-3">
         <div class="glass-card">
-          <div class="card-title gold" style="margin-bottom:6px;">Buy Crypto</div>
+          <div class="card-title gold" style="margin-bottom:5px;">Buy Crypto</div>
           <p class="card-text">Explore supported digital assets and access available purchase options.</p>
         </div>
         <div class="glass-card">
-          <div class="card-title teal" style="margin-bottom:6px;">Sell Crypto</div>
+          <div class="card-title teal" style="margin-bottom:5px;">Sell Crypto</div>
           <p class="card-text">Convert eligible holdings smoothly through transparent settlement steps.</p>
         </div>
         <div class="glass-card">
-          <div class="card-title gold" style="margin-bottom:6px;">Deposit</div>
+          <div class="card-title gold" style="margin-bottom:5px;">Deposit</div>
           <p class="card-text">Add funds via your header wallet balance trigger using supported methods.</p>
         </div>
         <div class="glass-card">
-          <div class="card-title teal" style="margin-bottom:6px;">Withdraw</div>
+          <div class="card-title teal" style="margin-bottom:5px;">Withdraw</div>
           <p class="card-text">Request payouts for eligible balances with multi-factor confirmation.</p>
         </div>
         <div class="glass-card">
-          <div class="card-title gold" style="margin-bottom:6px;">Crypto Exchange</div>
+          <div class="card-title gold" style="margin-bottom:5px;">Crypto Exchange</div>
           <p class="card-text">Switch between supported pairs with visible conversion details.</p>
         </div>
         <div class="glass-card">
-          <div class="card-title teal" style="margin-bottom:6px;">Explore Markets</div>
+          <div class="card-title teal" style="margin-bottom:5px;">Explore Markets</div>
           <p class="card-text">Monitor live asset prices and 24-hour market movement in one place.</p>
         </div>
       </div>
     </section>
 
-    <!-- 05 — CRYPTO + INR / UPI -->
-    <section id="sec-05" data-bg="fiat">
-      <span class="sec-tag">05 • Crypto + INR / UPI</span>
+    <!-- 04 — CRYPTO + INR / UPI -->
+    <section id="sec-04" data-bg="fiat" data-scene="fiat">
+      <span class="sec-tag">04 • Crypto + INR / UPI</span>
       <h2>Buy, Sell &amp; Convert <span class="teal">With Ease.</span></h2>
       <p class="lead">A unified transaction layer connecting supported INR/UPI rails with digital asset workflows — subject to regional and network availability.</p>
       <div class="grid-3">
         <div class="glass-card">
-          <div class="card-title gold" style="margin-bottom:6px;">Crypto ↔ INR Conversion</div>
+          <div class="card-title gold" style="margin-bottom:5px;">Crypto ↔ INR Conversion</div>
           <p class="card-text">Clear conversion states between supported crypto assets and INR where active.</p>
         </div>
         <div class="glass-card">
-          <div class="card-title teal" style="margin-bottom:6px;">UPI Payment Tracking</div>
+          <div class="card-title teal" style="margin-bottom:5px;">UPI Payment Tracking</div>
           <p class="card-text">Step-by-step status updates across initiated, pending review, and completed transfers.</p>
         </div>
         <div class="glass-card">
-          <div class="card-title gold" style="margin-bottom:6px;">Transparent Records</div>
+          <div class="card-title gold" style="margin-bottom:5px;">Transparent Records</div>
           <p class="card-text">Complete timestamped history of deposits, conversions, and withdrawals.</p>
         </div>
       </div>
     </section>
 
-    <!-- 06 — HOW IT WORKS -->
-    <section id="sec-06" data-bg="how">
-      <span class="sec-tag">06 • How It Works</span>
+    <!-- 05 — HOW IT WORKS -->
+    <section id="sec-05" data-bg="how" data-scene="how">
+      <span class="sec-tag">05 • How It Works</span>
       <h2>Your Complete Platform Journey <span class="gold">in Clear Steps.</span></h2>
       <div class="grid-3">
         <div class="glass-card">
@@ -1050,9 +1291,9 @@
       </div>
     </section>
 
-    <!-- 07 — TRUST, SECURITY & LIVE STATUS -->
-    <section id="sec-07" data-bg="trust">
-      <span class="sec-tag">07 • Trust &amp; Transparency</span>
+    <!-- 06 — TRUST & TRANSPARENCY -->
+    <section id="sec-06" data-bg="trust" data-scene="trust">
+      <span class="sec-tag">06 • Trust &amp; Transparency</span>
       <h2>Clarity in Every Process. <span class="teal">Responsibility in Every Interaction.</span></h2>
       <p class="lead">Account-level safeguards and verified system status blocks — without inflated or unverified claims.</p>
       <div class="grid-3">
@@ -1065,83 +1306,85 @@
       </div>
     </section>
 
-    <!-- 08 — REFERRAL & WEEKLY LEADERBOARD -->
-    <section id="sec-08" data-bg="referral">
-      <span class="sec-tag">08 • Referral &amp; Leaderboard</span>
+    <!-- 07 — REFERRAL & WEEKLY LEADERBOARD -->
+    <section id="sec-07" data-bg="referral" data-scene="referral">
+      <span class="sec-tag">07 • Referral &amp; Leaderboard</span>
       <h2>Share the Platform. <span class="gold">Grow the Community.</span></h2>
       <p class="lead">Invite genuine participants with your personal referral link and follow weekly leaderboard standings tied to verified rules.</p>
       <div class="grid-3">
         <div class="glass-card">
-          <div class="card-title teal" style="margin-bottom:6px;">Direct Invite Flow</div>
+          <div class="card-title teal" style="margin-bottom:5px;">Direct Invite Flow</div>
           <p class="card-text">Copy and share your personal referral link with clear multi-level team attribution.</p>
         </div>
         <div class="glass-card">
-          <div class="card-title gold" style="margin-bottom:6px;">Fair Weekly Ranking</div>
+          <div class="card-title gold" style="margin-bottom:5px;">Fair Weekly Ranking</div>
           <p class="card-text">Weekly leaderboard standings update against defined eligibility and review windows.</p>
         </div>
         <div class="glass-card">
-          <div class="card-title teal" style="margin-bottom:6px;">Compliance First</div>
+          <div class="card-title teal" style="margin-bottom:5px;">Compliance First</div>
           <p class="card-text">All referral participation remains subject to account verification and anti-abuse rules.</p>
         </div>
       </div>
     </section>
 
-    <!-- 09 — SEARCHABLE FAQ -->
-    <section id="sec-09" data-bg="faq">
-      <span class="sec-tag">09 • Frequently Asked Questions</span>
-      <h2>Everything You <span class="teal">Need to Know.</span></h2>
-      <p class="lead">Search common questions across account access, OTP/2FA, INR/UPI flows, withdrawals, referrals, and policies.</p>
+    <!-- 08 — PDF-STYLE FAQ SECTION (8 CATEGORY CARDS + PAGINATION + SUPPORT CARD) -->
+    <section id="sec-08" data-bg="faq" data-scene="faq">
+      <span class="sec-tag">08 • Frequently Asked Questions</span>
+      <h2>Everything You Need to Know <span class="gold">About the Platform.</span></h2>
+      <p class="lead">Find clear answers to common questions about accounts, security, deposits, withdrawals, referrals, and policies.</p>
 
-      <div class="faq-controls">
-        <input type="search" id="faqSearch" class="faq-search" placeholder="Search your question (e.g., 2FA, UPI, withdrawal, referral)..." />
-        <div class="faq-cats" id="faqCats">
-          <button class="cat-chip active" data-cat="all">All Topics</button>
-          <button class="cat-chip" data-cat="account">Account &amp; 2FA</button>
-          <button class="cat-chip" data-cat="payments">Deposits &amp; UPI</button>
-          <button class="cat-chip" data-cat="withdrawals">Withdrawals</button>
-          <button class="cat-chip" data-cat="referral">Referral Rules</button>
-          <button class="cat-chip" data-cat="policies">Policies &amp; Support</button>
-        </div>
+      <div class="faq-search-bar">
+        <input type="search" id="faqSearch" placeholder="Search your question (e.g., 2FA, UPI, UTR, withdrawal, referral, KYC)..." />
       </div>
 
-      <div id="faqList">
-        <details class="faq-item" data-cat="account" open>
-          <summary>Why are mobile number and email fields kept separate during sign-up?</summary>
-          <p>Separate contact fields ensure reliable OTP/2FA routing, cleaner account recovery, and independent security alerts.</p>
-        </details>
-        <details class="faq-item" data-cat="payments">
-          <summary>How do I add funds after logging in?</summary>
-          <p>Use the + icon right next to your centered header wallet balance to view supported crypto and INR/UPI deposit rails.</p>
-        </details>
-        <details class="faq-item" data-cat="withdrawals">
-          <summary>How are withdrawal requests processed?</summary>
-          <p>Eligible balances go through 2FA verification and compliance checks before release, with live status updates in your history.</p>
-        </details>
-        <details class="faq-item" data-cat="referral">
-          <summary>How does the Weekly Referral Leaderboard work?</summary>
-          <p>Standings reflect verified referrals within each weekly cycle and remain subject to anti-abuse and account verification rules.</p>
-        </details>
-        <details class="faq-item" data-cat="policies">
-          <summary>Where can I review all platform policies and risk disclosures?</summary>
-          <p>All core policies and the full Legal Hub are accessible directly in the footer below, including Terms, Privacy, Risk Disclosure, and AML/KYC.</p>
-        </details>
+      <!-- Single Row of 8 Category Cards (No Purple, No Duplicate Sidebar) -->
+      <div class="faq-cat-grid" id="faqCatGrid"></div>
+
+      <div class="faq-layout">
+        <!-- Main Q&A Panel -->
+        <div class="faq-panel">
+          <div class="faq-panel-head">
+            <strong id="activeCatTitle" style="font-size: 14.5px; color: var(--teal-light);">All Categories</strong>
+            <span id="faqCountBadge" style="font-size: 11.5px; color: var(--text-muted);">28 Questions</span>
+          </div>
+          <div id="faqListContainer"></div>
+          <div class="faq-pagination">
+            <span id="pageStatusText">Showing 1–4 of 28</span>
+            <div class="page-btns" id="paginationControls"></div>
+          </div>
+        </div>
+
+        <!-- Support Card -->
+        <aside class="support-box">
+          <div style="font-size: 11px; font-weight: 800; color: var(--teal-light); letter-spacing: 0.7px; margin-bottom: 6px;">● SUPPORT AVAILABLE 24/7</div>
+          <h3 style="font-size: 17px; margin-bottom: 8px;">Still Have a <span class="gold">Question?</span></h3>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">Our support desk is ready to assist with account, payment, and verification queries.</p>
+          <a href="mailto:support@yourdomain.com" class="btn btn-gold" style="width: 100%;">Contact Support →</a>
+        </aside>
+      </div>
+
+      <!-- Bottom Summary Strip -->
+      <div class="faq-summary-strip">
+        <div class="sum-pill"><strong>Quick Answers</strong><span>Instant search &amp; filters</span></div>
+        <div class="sum-pill"><strong>8 Categories</strong><span>Well-organized topics</span></div>
+        <div class="sum-pill"><strong>28 Questions</strong><span>Comprehensive coverage</span></div>
       </div>
     </section>
 
-    <!-- 10 — FINAL CTA -->
-    <section id="sec-10" data-bg="footer" style="border-bottom: none; text-align: center;">
-      <span class="sec-tag">10 • Get Started</span>
+    <!-- 09 — FINAL CTA -->
+    <section id="sec-09" data-bg="hero" data-scene="hero" style="border-bottom: none; text-align: center;">
+      <span class="sec-tag">09 • Get Started</span>
       <h2>Ready to Explore the <span class="gold">World of Digital Assets?</span></h2>
-      <p class="lead" style="margin: 0 auto 22px;">Create your account with OTP/2FA security or explore platform documentation before getting started.</p>
+      <p class="lead" style="margin: 0 auto 20px;">Create your account with OTP/2FA security or review full policy documentation before getting started.</p>
       <div class="cta-group" style="justify-content: center;">
-        <a href="#top" class="btn btn-gold">Create Account →</a>
-        <a href="#sec-03" class="btn btn-teal">Explore Platform</a>
+        <a href="#sec-01" class="btn btn-gold">Create Account →</a>
+        <a href="#sec-02" class="btn btn-teal">Explore Platform</a>
       </div>
     </section>
 
   </main>
 
-  <!-- COMPLETE FOOTER WITH ALL POLICIES & CRYPTO RISK DISCLAIMER -->
+  <!-- FOOTER WITH 16 DETAILED POLICIES, 6 ICON-ONLY SOCIAL LINKS & CRYPTO RISK DISCLAIMER -->
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
@@ -1155,10 +1398,10 @@
         <div class="f-panel">
           <h4>Support &amp; FAQs</h4>
           <ul class="f-list">
-            <li><a href="#sec-09">Frequently Asked Questions</a></li>
-            <li><a href="mailto:support@coingrow365.com">support@coingrow365.com</a></li>
+            <li><a href="#sec-08">Frequently Asked Questions (28)</a></li>
+            <li><a href="mailto:support@yourdomain.com">support@yourdomain.com</a></li>
             <li><button type="button" onclick="openPolicy('grievance')">Grievance &amp; Ticket Escalation</button></li>
-            <li><button type="button" onclick="openPolicy('security')">Account Security &amp; 2FA Guide</button></li>
+            <li><button type="button" onclick="openPolicy('security')">Account Security &amp; 2FA Policy</button></li>
           </ul>
         </div>
 
@@ -1175,7 +1418,7 @@
           </ul>
         </div>
 
-        <!-- Panel 3: Extended Legal Hub -->
+        <!-- Panel 3: Extended Disclosures -->
         <div class="f-panel">
           <h4>Platform Disclosures</h4>
           <ul class="f-list">
@@ -1185,18 +1428,40 @@
             <li><button type="button" onclick="openPolicy('aup')">Acceptable Use Policy</button></li>
             <li><button type="button" onclick="openPolicy('regions')">Jurisdiction &amp; Restricted Regions</button></li>
             <li><button type="button" onclick="openPolicy('advice')">No Financial Advice Notice</button></li>
+            <li><button type="button" onclick="openPolicy('retention')">Data Retention &amp; Deletion Policy</button></li>
+            <li><button type="button" onclick="openPolicy('api')">Third-Party Services &amp; API Notice</button></li>
           </ul>
         </div>
 
-        <!-- Panel 4: Community & Language -->
+        <!-- Panel 4: 6 Icon-Only Social Links & Language -->
         <div class="f-panel">
-          <h4>Connect &amp; Updates</h4>
-          <p style="font-size: 12.5px; color: var(--text-muted);">Official announcements, maintenance status, and community channels.</p>
-          <div class="social-links">
-            <a href="#" aria-label="Telegram">Telegram</a>
-            <a href="#" aria-label="X Twitter">X</a>
-            <a href="#" aria-label="Instagram">Instagram</a>
-            <a href="#" aria-label="LinkedIn">LinkedIn</a>
+          <h4>Community &amp; Updates</h4>
+          <p style="font-size: 12.5px; color: var(--text-muted);">Official announcements and verified channels.</p>
+          <div class="social-icons" aria-label="Social Media Links">
+            <!-- Telegram -->
+            <a href="#" class="social-icon-btn" aria-label="Telegram">
+              <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </a>
+            <!-- X -->
+            <a href="#" class="social-icon-btn" aria-label="X">
+              <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#" class="social-icon-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#" class="social-icon-btn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <!-- Facebook -->
+            <a href="#" class="social-icon-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+            </a>
+            <!-- WhatsApp -->
+            <a href="#" class="social-icon-btn" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+            </a>
           </div>
           <p style="font-size: 12px; color: var(--text-muted); margin-top: 12px;">Language: <strong style="color: var(--text-main);">English</strong></p>
         </div>
@@ -1214,11 +1479,11 @@
     </div>
   </footer>
 
-  <!-- POLICY READER MODAL -->
+  <!-- FULL DETAILED POLICY READER MODAL -->
   <div class="modal-overlay" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="modalTitle" style="font-size: 17px; color: var(--gold-light);">Policy Document</h3>
+        <h3 id="modalTitle" style="font-size: 16.5px; color: var(--gold-light);">Policy Document</h3>
         <button class="close-btn" onclick="closePolicy()" aria-label="Close Policy">✕</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
@@ -1226,7 +1491,7 @@
   </div>
 
   <script>
-    // 1. Right-Side Menu Drawer Toggle
+    // 1. Right-Side Drawer Toggle
     const openBtn = document.getElementById('openDrawer');
     const closeBtn = document.getElementById('closeDrawer');
     const drawer = document.getElementById('rightDrawer');
@@ -1244,58 +1509,302 @@
       link.addEventListener('click', () => toggleDrawer(false));
     });
 
-    // 2. Dynamic 3D Background Morph on Scroll
-    const sections = document.querySelectorAll('section[data-bg]');
+    // 2. Content-Aware 3D Scene Switcher on Scroll
+    const sections = document.querySelectorAll('section[data-scene]');
+    const sceneLayers = document.querySelectorAll('.scene-3d');
+
     const bgObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           document.body.setAttribute('data-bg', entry.target.getAttribute('data-bg'));
+          const sceneKey = entry.target.getAttribute('data-scene');
+          sceneLayers.forEach(layer => {
+            layer.classList.toggle('active', layer.getAttribute('data-scene') === sceneKey);
+          });
         }
       });
-    }, { threshold: 0.4 });
+    }, { threshold: 0.35 });
+
     sections.forEach(sec => bgObserver.observe(sec));
 
-    // 3. FAQ Search & Category Filter
-    const searchInput = document.getElementById('faqSearch');
-    const catChips = document.querySelectorAll('.cat-chip');
-    const faqItems = document.querySelectorAll('.faq-item');
-    let activeCat = 'all';
+    // 3. PDF-Style 8-Category FAQ Engine with Pagination (28 Questions)
+    const faqCategories = [
+      { id: 'all', label: 'All Topics' },
+      { id: 'general', label: 'General Information' },
+      { id: 'account', label: 'Account & Login' },
+      { id: 'security', label: 'Security & Verification' },
+      { id: 'payments', label: 'Deposits & Payments' },
+      { id: 'trading', label: 'Trading & Exchange' },
+      { id: 'withdrawals', label: 'Withdrawals & History' },
+      { id: 'referral', label: 'Referral & Rewards' }
+    ];
 
-    function filterFaqs() {
-      const q = searchInput.value.toLowerCase().trim();
-      faqItems.forEach(item => {
-        const matchCat = activeCat === 'all' || item.dataset.cat === activeCat;
-        const matchText = item.textContent.toLowerCase().includes(q);
-        item.style.display = (matchCat && matchText) ? 'block' : 'none';
-      });
+    const faqData = [
+      // General Information (4)
+      { cat: 'general', q: 'What is this platform designed for?', a: 'It is a unified digital asset workspace built to organize market visibility, wallet balances, supported payment rails, and auditable account records across mobile and desktop.' },
+      { cat: 'general', q: 'Do I need a laptop to operate my account?', a: 'No. Every screen, navigation tab, and security control is engineered for mobile browsers as well as desktop displays.' },
+      { cat: 'general', q: 'Why are fixed ROI calculators excluded from the landing page?', a: 'The platform prioritizes transparent market access, clear fee disclosures, and verifiable transaction records rather than unverified return projections.' },
+      { cat: 'general', q: 'Which regions and interface languages are supported?', a: 'The primary interface operates in English, while specific payment rails such as INR/UPI depend on regional availability and compliance rules.' },
+
+      // Account & Login (4)
+      { cat: 'account', q: 'Why are mobile number and email fields separate during sign-up?', a: 'Separate contact fields allow independent OTP/2FA routing, faster security alerts, and reliable account recovery if one channel is unavailable.' },
+      { cat: 'account', q: 'How does the country-code flag selector work?', a: 'It stays compact on mobile screens until tapped, letting you search and select your international dialing code cleanly.' },
+      { cat: 'account', q: 'Can I access the same account across mobile and desktop?', a: 'Yes. Account balances, security settings, and transaction logs synchronize in real time across devices.' },
+      { cat: 'account', q: 'How do I update my profile or contact details later?', a: 'Navigate to My Account after logging in; contact updates require OTP/2FA confirmation to protect ownership.' },
+
+      // Security & Verification (4)
+      { cat: 'security', q: 'How do I enable OTP and 2FA protection?', a: 'Verify your email/phone during onboarding and activate authenticator-based 2FA inside My Account → Security before making withdrawals.' },
+      { cat: 'security', q: 'What if I lose access to my 2FA device or phone number?', a: 'Submit a verified recovery request through official support; temporary security cooling-off holds apply to safeguard your balance.' },
+      { cat: 'security', q: 'When is AML/KYC identity verification required?', a: 'Identity verification may be required to enable INR/UPI rails, raise withdrawal limits, or complete compliance reviews.' },
+      { cat: 'security', q: 'Will official support ever ask for my password or OTP?', a: 'Never. Any message or call asking for your password, OTP, or 2FA backup keys should be treated as phishing.' },
+
+      // Deposits & Payments (4)
+      { cat: 'payments', q: 'Where do I add funds after logging in?', a: 'Tap the + icon positioned right next to your centered header wallet balance to open supported crypto and INR/UPI deposit options.' },
+      { cat: 'payments', q: 'How do INR and UPI deposits work?', a: 'Where regional rails are active, initiate payment from your verified UPI/bank account and submit the exact 12-digit UTR reference for tracking.' },
+      { cat: 'payments', q: 'What should I do if a UPI deposit shows pending or has a wrong UTR?', a: 'Allow the standard verification window first; if delayed or mistyped, submit your payment receipt and timestamp via Support for reconciliation.' },
+      { cat: 'payments', q: 'How do I prevent network errors on crypto deposits?', a: 'Always match the exact asset and blockchain network displayed on your deposit screen before sending funds.' },
+
+      // Trading & Exchange (4)
+      { cat: 'trading', q: 'Are prices in the top live market ticker real-time?', a: 'The ticker layout is built for verified market API feeds; always review the live quote on the confirmation screen before executing an order.' },
+      { cat: 'trading', q: 'How can I convert between supported crypto assets and INR?', a: 'Open Quick Access → Crypto Exchange or Convert, review the live rate and applicable fees, and confirm the transaction.' },
+      { cat: 'trading', q: 'Are network fees and conversion spreads shown upfront?', a: 'Yes. Every order and transfer displays applicable fees and estimated net amounts prior to final confirmation.' },
+      { cat: 'trading', q: 'Where can I review my completed conversions and orders?', a: 'All deposits, conversions, and payouts stay grouped with timestamps and reference IDs in your Transaction History.' },
+
+      // Withdrawals & History (4)
+      { cat: 'withdrawals', q: 'How are withdrawal requests verified and released?', a: 'Withdrawals require OTP/2FA authorization and automated security checks before blockchain broadcast or bank/UPI payout.' },
+      { cat: 'withdrawals', q: 'Why might a withdrawal be placed under temporary hold?', a: 'Recent password/2FA resets, unrecognized device logins, pending KYC checks, or payment disputes can trigger protective holds.' },
+      { cat: 'withdrawals', q: 'Can a confirmed crypto withdrawal be cancelled?', a: 'No. Once broadcast and confirmed on-chain, blockchain transfers cannot be reversed. Double-check addresses before confirming.' },
+      { cat: 'withdrawals', q: 'What happens if an INR/UPI payout fails due to beneficiary details?', a: 'Failed off-chain transfers are reconciled back to your eligible platform balance once the payment provider confirms rejection.' },
+
+      // Referral & Rewards (4)
+      { cat: 'referral', q: 'How does the multi-level referral program work?', a: 'Share your personal invite link from the Team tab; verified sign-ups map cleanly under transparent attribution rules.' },
+      { cat: 'referral', q: 'How are Weekly Referral Leaderboard standings calculated?', a: 'Standings reflect verified, eligible referrals within each weekly cycle after anti-abuse and duplicate-account audits.' },
+      { cat: 'referral', q: 'Are self-referrals or multiple accounts permitted?', a: 'No. Duplicate devices, self-referrals, or automated sign-ups violate Referral Terms and result in disqualification.' },
+      { cat: 'referral', q: 'How do I escalate an unresolved support or policy inquiry?', a: 'Email support@yourdomain.com or open a ticket in Support with your registered email and transaction reference ID.' }
+    ];
+
+    let currentCat = 'all';
+    let currentPage = 1;
+    const perPage = window.innerWidth < 768 ? 4 : 6;
+
+    const catGrid = document.getElementById('faqCatGrid');
+    const listContainer = document.getElementById('faqListContainer');
+    const pageControls = document.getElementById('paginationControls');
+    const activeCatTitle = document.getElementById('activeCatTitle');
+    const faqCountBadge = document.getElementById('faqCountBadge');
+    const pageStatusText = document.getElementById('pageStatusText');
+    const faqSearchInput = document.getElementById('faqSearch');
+
+    function renderCatCards() {
+      catGrid.innerHTML = faqCategories.map(c => {
+        const count = c.id === 'all' ? faqData.length : faqData.filter(x => x.cat === c.id).length;
+        return `<button type="button" class="faq-cat-card ${currentCat === c.id ? 'active' : ''}" onclick="selectFaqCat('${c.id}')">
+          <span class="c-title">${c.label}</span>
+          <span class="c-count">${count} Questions</span>
+        </button>`;
+      }).join('');
     }
 
-    searchInput.addEventListener('input', filterFaqs);
-    catChips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        catChips.forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
-        activeCat = chip.dataset.cat;
-        filterFaqs();
+    function selectFaqCat(catId) {
+      currentCat = catId;
+      currentPage = 1;
+      renderCatCards();
+      renderFaqList();
+    }
+
+    function renderFaqList() {
+      const q = faqSearchInput.value.toLowerCase().trim();
+      const filtered = faqData.filter(item => {
+        const catMatch = currentCat === 'all' || item.cat === currentCat;
+        const textMatch = !q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q);
+        return catMatch && textMatch;
       });
+
+      const catObj = faqCategories.find(c => c.id === currentCat);
+      activeCatTitle.textContent = catObj ? catObj.label : 'All Topics';
+      faqCountBadge.textContent = `${filtered.length} Questions`;
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const start = (currentPage - 1) * perPage;
+      const slice = filtered.slice(start, start + perPage);
+
+      if (slice.length === 0) {
+        listContainer.innerHTML = `<p style="font-size:13.5px; color:#94a3b8; padding:12px 0;">No matching questions found. Try another keyword.</p>`;
+        pageStatusText.textContent = 'Showing 0 results';
+        pageControls.innerHTML = '';
+        return;
+      }
+
+      listContainer.innerHTML = slice.map((item, idx) => {
+        const num = String(start + idx + 1).padStart(2, '0');
+        return `<div class="faq-q-card ${idx === 0 ? 'open' : ''}">
+          <button type="button" class="faq-q-btn" onclick="this.parentElement.classList.toggle('open')">
+            <span class="faq-q-left">
+              <span class="q-num">${num}</span>
+              <span class="q-text">${item.q}</span>
+            </span>
+            <span class="q-toggle">+</span>
+          </button>
+          <div class="faq-a-body">${item.a}</div>
+        </div>`;
+      }).join('');
+
+      pageStatusText.textContent = `Showing ${start + 1}–${start + slice.length} of ${filtered.length} Questions`;
+
+      let btnsHtml = '';
+      for (let p = 1; p <= totalPages; p++) {
+        btnsHtml += `<button type="button" class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goFaqPage(${p})">${p}</button>`;
+      }
+      pageControls.innerHTML = btnsHtml;
+    }
+
+    function goFaqPage(p) {
+      currentPage = p;
+      renderFaqList();
+    }
+
+    faqSearchInput.addEventListener('input', () => {
+      currentPage = 1;
+      renderFaqList();
     });
 
-    // 4. Policy Modal Reader Data
+    renderCatCards();
+    renderFaqList();
+
+    // 4. All 16 Detailed Policy Documents
     const policies = {
-      terms: { title: "Terms & Conditions", text: "Last Updated: 2026. Access to platform services requires accurate registration details, compliance with local laws, and adherence to account security rules. Users are responsible for maintaining control over their credentials and 2FA devices." },
-      privacy: { title: "Privacy Policy", text: "Last Updated: 2026. We collect only necessary account, verification, and security log data required to operate services, prevent unauthorized access, and meet compliance obligations. Data retention and deletion requests can be submitted via support." },
-      risk: { title: "Risk Disclosure", text: "Last Updated: 2026. Digital assets experience significant price volatility, liquidity shifts, and network risks. Past market behavior does not guarantee future results. Only participate with funds you can afford to put at risk." },
-      aml: { title: "AML & KYC Policy", text: "Last Updated: 2026. Identity verification, transaction monitoring, and source-of-funds reviews may be required prior to enabling higher deposit, conversion, or withdrawal thresholds." },
-      withdrawal: { title: "Refund & Withdrawal Policy", text: "Last Updated: 2026. Completed blockchain transfers are irreversible. Eligible account withdrawals are processed after 2FA verification and security review within stated operational windows." },
-      cookie: { title: "Cookie Policy", text: "Last Updated: 2026. Essential session cookies and local storage are used to maintain login state, security preferences, and responsive interface behavior." },
-      fees: { title: "Fee & Conversion Disclosure", text: "Last Updated: 2026. Applicable network fees, payment rail charges, and conversion spreads are displayed prior to order or transfer confirmation." },
-      referral: { title: "Referral & Leaderboard Terms", text: "Last Updated: 2026. Referral attribution and weekly leaderboard rankings apply only to genuine, verified accounts. Self-referrals, duplicate accounts, or automated abuse result in disqualification." },
-      upi: { title: "UPI / Payment & Chargeback Policy", text: "Last Updated: 2026. INR/UPI rails depend on regional payment partner availability. Users must submit accurate UTR/reference details; disputed or reversed payments may trigger temporary account review." },
-      aup: { title: "Acceptable Use Policy", text: "Last Updated: 2026. Automated scraping, fraudulent transfers, multi-account manipulation, and unauthorized API abuse are strictly prohibited." },
-      regions: { title: "Jurisdiction & Restricted Regions", text: "Last Updated: 2026. Certain features or payment rails may be restricted based on regional regulatory requirements and user jurisdiction." },
-      advice: { title: "No Financial Advice Notice", text: "Last Updated: 2026. All market prices, charts, and documentation on this platform are for informational purposes only and do not constitute investment, tax, or legal advice." },
-      grievance: { title: "Grievance & Ticket Escalation", text: "Last Updated: 2026. Include your registered email and transaction reference ID when contacting support@coingrow365.com for structured review and escalation." },
-      security: { title: "Account Security & 2FA Policy", text: "Last Updated: 2026. Enable OTP and authenticator-based 2FA immediately after registration. Never share verification codes with anyone claiming to be support." }
+      terms: {
+        title: "Terms & Conditions",
+        sections: [
+          { h: "1. Scope & Acceptance", p: "These Terms govern account registration, login sessions, wallet visibility, market information access, and supported digital asset or payment workflows. Accessing the platform confirms your acceptance of these terms." },
+          { h: "2. Eligibility & Registration Accuracy", p: "Users must be of legal majority in their jurisdiction and legally permitted to access digital asset platforms. Separate mobile and email credentials, country codes, and profile records must remain accurate and truthful." },
+          { h: "3. Account Security & Session Responsibility", p: "You are solely responsible for safeguarding passwords, OTP channels, and 2FA devices. Any activity authenticated through your verified session is deemed authorized unless compromised access is reported promptly." },
+          { h: "4. Service Availability & Modifications", p: "Supported assets, conversion pairs, and INR/UPI rails may be modified, paused, or discontinued due to network congestion, compliance updates, or scheduled maintenance." },
+          { h: "5. Suspension & Limitation of Liability", p: "Accounts linked to fraudulent UTRs, multi-account referral abuse, or prohibited automation may be frozen or terminated. The platform is not liable for indirect market losses or external network outages." }
+        ]
+      },
+      privacy: {
+        title: "Privacy Policy",
+        sections: [
+          { h: "1. Categories of Data Collected", p: "We collect account identifiers (email address, mobile number, country code), verification status, device/browser telemetry, IP/session logs, support tickets, and transaction reference records." },
+          { h: "2. Purpose & Lawful Processing", p: "Information is processed strictly to authenticate logins (OTP/2FA), execute and audit transactions, detect fraud or duplicate accounts, meet AML/KYC obligations, and resolve support tickets." },
+          { h: "3. Third-Party Processors & Non-Sale", p: "We do not sell personal data to marketing brokers. Limited technical data is shared only with essential cloud, security, verification, and payment infrastructure providers under confidentiality controls." },
+          { h: "4. Security & User Rights", p: "Records are protected via encrypted transport and access controls. Users may request profile corrections, data export, or account deletion subject to statutory recordkeeping laws." }
+        ]
+      },
+      risk: {
+        title: "Risk Disclosure",
+        sections: [
+          { h: "1. Extreme Market Volatility", p: "Digital asset prices can fluctuate sharply within minutes due to global liquidity, macroeconomic shifts, or market sentiment. Historical price movements do not guarantee future performance." },
+          { h: "2. Execution & Liquidity Risk", p: "During high volatility or low liquidity, conversion rates and settlement times may differ from initial reference quotes." },
+          { h: "3. Network & Technical Risk", p: "Blockchain congestion, smart-contract vulnerabilities, chain forks, or third-party payment gateway outages can delay or disrupt transfers." },
+          { h: "4. Capital Loss Warning", p: "Never commit funds you cannot afford to lose. All platform actions are undertaken independently at your own financial risk." }
+        ]
+      },
+      aml: {
+        title: "AML & KYC Policy",
+        sections: [
+          { h: "1. Identity & Contact Verification", p: "Users may be required to verify email, phone, and government-issued identity documents before accessing fiat/INR rails, higher limits, or specific withdrawal tiers." },
+          { h: "2. Ongoing Transaction Monitoring", p: "Deposits, conversions, and payouts are screened continuously for anomalous patterns, velocity spikes, or third-party payment mismatches." },
+          { h: "3. Enhanced Due Diligence (EDD)", p: "Where transaction size or risk indicators require deeper review, source-of-funds or bank ownership proof may be requested." },
+          { h: "4. Regulatory Holds & Reporting", p: "Suspected money laundering, sanctions evasion, or fraud triggers immediate compliance holds and mandatory reporting to relevant authorities." }
+        ]
+      },
+      withdrawal: {
+        title: "Refund & Withdrawal Policy",
+        sections: [
+          { h: "1. Irreversibility of On-Chain Transfers", p: "Once a blockchain withdrawal is confirmed and broadcast, it cannot be reversed, cancelled, or refunded. Users must verify the destination wallet address and network prior to submission." },
+          { h: "2. Eligible Balances & 2FA Gating", p: "Withdrawals are permitted only from unlocked, eligible balances after passing OTP/2FA authentication and automated risk screening." },
+          { h: "3. Failed Off-Chain / Rail Transfers", p: "If an INR/UPI or banking rail payout fails or is rejected due to beneficiary mismatch, funds are reconciled back to your platform balance after provider confirmation." },
+          { h: "4. No Arbitrary Reversals", p: "Completed conversions and settled crypto transfers are final and not eligible for discretionary refunds." }
+        ]
+      },
+      cookie: {
+        title: "Cookie Policy",
+        sections: [
+          { h: "1. Strictly Necessary Storage", p: "Essential cookies and browser local storage maintain active login sessions, security tokens, drawer/UI preferences, and anti-abuse checks." },
+          { h: "2. Diagnostics & Stability", p: "Minimal technical telemetry may be used to monitor page load speed and resolve mobile/desktop rendering issues." },
+          { h: "3. Browser Controls", p: "You may clear or block cookies in browser settings, though disabling essential session storage can prevent login and 2FA flows from working." }
+        ]
+      },
+      fees: {
+        title: "Fee & Conversion Disclosure",
+        sections: [
+          { h: "1. Fee Components", p: "Transactions may involve blockchain network gas fees, payment rail processing charges, and market conversion spreads." },
+          { h: "2. Pre-Confirmation Transparency", p: "Applicable fees, exchange rates, and estimated net output are presented clearly on the confirmation screen before you authorize any transaction." },
+          { h: "3. Network Fluctuations", p: "If a quote expires prior to confirmation or network gas spikes during congestion, updated terms apply before execution." }
+        ]
+      },
+      referral: {
+        title: "Referral & Leaderboard Terms",
+        sections: [
+          { h: "1. Valid Referral Attribution", p: "Referrals count only when new, unique users register directly through your personal invite link and satisfy verification and eligibility rules." },
+          { h: "2. Weekly Leaderboard Cycles", p: "Leaderboard rankings are computed over fixed weekly intervals and audited for compliance before standings are finalized." },
+          { h: "3. Anti-Abuse & Forfeiture", p: "Self-referrals, duplicate accounts, emulators, or coordinated manipulation void all referral points and may lead to permanent suspension." }
+        ]
+      },
+      upi: {
+        title: "UPI / Payment & Chargeback Policy",
+        sections: [
+          { h: "1. Same-Name Payment Requirement", p: "Where INR/UPI rails are active, deposits must originate from a bank or UPI account held in the registered user's own legal name." },
+          { h: "2. Accurate UTR Submission", p: "Users must submit the genuine 12-digit UTR/reference number. Duplicate, edited, or fabricated UTR entries trigger immediate account restriction." },
+          { h: "3. Chargebacks & Bank Disputes", p: "Any UPI/bank reversal or chargeback dispute freezes the disputed amount and halts withdrawals until resolved with the payment processor." }
+        ]
+      },
+      aup: {
+        title: "Acceptable Use Policy (AUP)",
+        sections: [
+          { h: "1. Prohibited Conduct", p: "Users must not engage in automated scraping, bot-driven sign-ups, phishing imitations, mule-account operations, or interference with platform servers." },
+          { h: "2. No Unauthorized Account Sharing", p: "Commercial resale, proxy access, or sharing verified credentials with third parties is strictly prohibited." },
+          { h: "3. Enforcement", p: "Breaches result in immediate session revocation, balance holds pending investigation, or permanent account closure." }
+        ]
+      },
+      regions: {
+        title: "Jurisdiction & Restricted Regions",
+        sections: [
+          { h: "1. Geographic Availability", p: "Access to digital asset features and regional payment rails (including INR/UPI) is subject to local laws, licensing boundaries, and partner coverage." },
+          { h: "2. No Geo-Circumvention", p: "Using VPNs, proxies, or false residency data to bypass regional restrictions violates platform terms." },
+          { h: "3. Local Tax & Legal Duty", p: "Users remain solely responsible for complying with applicable tax reporting and regulatory obligations in their jurisdiction." }
+        ]
+      },
+      advice: {
+        title: "No Financial Advice Notice",
+        sections: [
+          { h: "1. Informational Purpose Only", p: "Live market tickers, price tables, FAQs, and platform documentation are provided strictly for general operational and informational use." },
+          { h: "2. No Advisory Relationship", p: "Nothing on this website constitutes financial, investment, trading, tax, or legal advice. Consult an independent licensed professional before making financial decisions." }
+        ]
+      },
+      grievance: {
+        title: "Grievance & Ticket Escalation",
+        sections: [
+          { h: "1. Submitting a Complete Ticket", p: "Contact support@yourdomain.com with your registered email, issue category, date/time, and exact transaction or UTR reference ID. Never include passwords or OTPs." },
+          { h: "2. Level 1 & Level 2 Review", p: "Initial support handles status verification and routine reconciliation; unresolved payment or compliance holds escalate to senior review using your ticket ID." }
+        ]
+      },
+      security: {
+        title: "Account Security & 2FA Policy",
+        sections: [
+          { h: "1. Multi-Factor Hygiene", p: "Use a unique strong password, verify both email and phone, and enable authenticator-based 2FA immediately after account creation." },
+          { h: "2. Post-Reset Cooling-Off", p: "Resetting a password or 2FA device may trigger a temporary withdrawal hold to prevent unauthorized drain attempts." },
+          { h: "3. Anti-Phishing Rule", p: "Always verify the exact domain URL before logging in. Support staff will never ask for OTPs, passwords, or device access." }
+        ]
+      },
+      retention: {
+        title: "Data Retention & Deletion Policy",
+        sections: [
+          { h: "1. Active vs. Archived Records", p: "Operational profile and session data remain active while your account is open. Upon closure, non-essential data is purged while ledger and AML logs are retained for statutory audit periods." },
+          { h: "2. Deletion Verification", p: "Deletion requests submitted to support undergo ownership verification before execution." }
+        ]
+      },
+      api: {
+        title: "Third-Party Services & API Notice",
+        sections: [
+          { h: "1. External Infrastructure", p: "Market price feeds, blockchain RPC nodes, cloud hosting, and payment gateways rely on third-party infrastructure providers." },
+          { h: "2. Latency & External Outages", p: "Temporary feed delays, rate limits, or external gateway maintenance may affect display refresh times without implying platform liability." }
+        ]
+      }
     };
 
     const modal = document.getElementById('policyModal');
@@ -1303,9 +1812,13 @@
     const modalBody = document.getElementById('modalBody');
 
     function openPolicy(key) {
-      const item = policies[key] || { title: "Policy", text: "Policy details available via support." };
-      modalTitle.textContent = item.title;
-      modalBody.innerHTML = `<p>${item.text}</p><p style="font-size:12px; color:#94a3b8;">For official queries, contact: support@coingrow365.com</p>`;
+      const doc = policies[key];
+      if (!doc) return;
+      modalTitle.textContent = doc.title;
+      modalBody.innerHTML =
+        `<p style="font-size:11.5px; color:#94a3b8;">Last Updated: 2026 • Official Platform Policy</p>` +
+        doc.sections.map(s => `<h4>${s.h}</h4><p>${s.p}</p>`).join('') +
+        `<p style="font-size:12px; color:#2dd4bf; margin-top:14px;">Support &amp; Compliance Contact: support@yourdomain.com</p>`;
       modal.classList.add('active');
     }
 
