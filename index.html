@@ -1,588 +1,737 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CoinGrow365 — Modern Digital Asset Platform</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: {
-                        appbg: '#040812',
-                        cardbg: '#0a1222',
-                        cyanaccent: '#06b6d4',
-                        goldaccent: '#f59e0b'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        @keyframes spin360 {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        .animate-logo-spin {
-            animation: spin360 4s linear infinite;
-        }
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-        .animate-float {
-            animation: floatSlow 3.5s ease-in-out infinite;
-        }
-        .cyber-card {
-            background: linear-gradient(145deg, rgba(11, 21, 40, 0.95), rgba(5, 11, 24, 0.98));
-            border: 1px solid rgba(6, 182, 212, 0.25);
-            box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-        }
-        .cyber-card-gold {
-            background: linear-gradient(145deg, rgba(16, 24, 42, 0.95), rgba(6, 11, 22, 0.98));
-            border: 1px solid rgba(245, 158, 11, 0.35);
-            box-shadow: 0 8px 24px -6px rgba(245, 158, 11, 0.12), inset 0 1px 0 0 rgba(245, 158, 11, 0.15);
-        }
-        .cyber-grid-bg {
-            background-image: radial-gradient(rgba(6, 182, 212, 0.16) 1px, transparent 1px);
-            background-size: 18px 18px;
-        }
-        * { box-sizing: border-box; scroll-behavior: smooth; }
-        html, body {
-            background-color: #040812;
-            width: 100%;
-            min-height: 100vh;
-            overflow-x: hidden;
-            margin: 0;
-            padding: 0;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CRYPT — Next-Gen Digital Asset Ecosystem</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #060911;
+      --bg-navy: #0b111e;
+      --card-bg: rgba(13, 20, 34, 0.72);
+      --card-border: rgba(45, 212, 191, 0.18);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --teal: #14b8a6;
+      --teal-soft: rgba(20, 184, 166, 0.16);
+      --purple: #8b5cf6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+    }
+
+    body {
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 0%, #0f1b2e 0%, var(--bg-base) 70%);
+      min-height: 100vh;
+    }
+
+    /* ================= FIXED 3D ROTATING BACKGROUND STAGE ================= */
+    #bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      perspective: 900px;
+      background: linear-gradient(180deg, #060a14 0%, #080d1a 50%, #050810 100%);
+    }
+
+    /* Subtle 3D Wireframe Perspective Floor */
+    .wireframe-grid {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      left: -50%;
+      top: -20%;
+      background-image:
+        linear-gradient(to right, rgba(20, 184, 166, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 184, 166, 0.08) 1px, transparent 1px);
+      background-size: 42px 42px;
+      transform: rotateX(62deg) translateZ(-120px);
+      animation: gridDrift 18s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      0% { transform: rotateX(62deg) translateY(0) translateZ(-120px); }
+      100% { transform: rotateX(62deg) translateY(42px) translateZ(-120px); }
+    }
+
+    /* Ambient Glow Orb */
+    .ambient-glow {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      top: 28%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      filter: blur(75px);
+      opacity: 0.45;
+      transition: background 0.9s ease, transform 0.9s ease;
+      background: radial-gradient(circle, var(--teal), var(--purple), transparent 70%);
+    }
+
+    /* 3D Rotating Scene Container */
+    .scene-3d {
+      position: absolute;
+      top: 36%;
+      left: 50%;
+      width: 260px;
+      height: 260px;
+      margin-left: -130px;
+      margin-top: -130px;
+      transform-style: preserve-3d;
+      animation: spin3D 22s linear infinite;
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes spin3D {
+      0% { transform: rotateX(18deg) rotateY(0deg) rotateZ(0deg); }
+      50% { transform: rotateX(-14deg) rotateY(180deg) rotateZ(6deg); }
+      100% { transform: rotateX(18deg) rotateY(360deg) rotateZ(0deg); }
+    }
+
+    /* Dynamic 3D Geometric Layers inside Scene */
+    .geo-ring {
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(20, 184, 166, 0.35);
+      box-shadow: 0 0 25px rgba(20, 184, 166, 0.2), inset 0 0 20px rgba(139, 92, 246, 0.15);
+      transform: rotateX(70deg);
+      transition: all 0.7s ease;
+    }
+
+    .geo-ring.r2 {
+      inset: 32px;
+      border-color: rgba(245, 158, 11, 0.35);
+      transform: rotateY(68deg);
+    }
+
+    .geo-cube {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      top: 75px;
+      left: 75px;
+      border: 1.5px solid rgba(20, 184, 166, 0.45);
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.12), rgba(245, 158, 11, 0.08));
+      backdrop-filter: blur(2px);
+      transform: rotateX(45deg) rotateZ(45deg) translateZ(25px);
+      box-shadow: 0 0 30px rgba(20, 184, 166, 0.22);
+      transition: all 0.7s ease;
+    }
+
+    .geo-cube.c2 {
+      width: 76px;
+      height: 76px;
+      top: 92px;
+      left: 92px;
+      border-color: rgba(245, 158, 11, 0.5);
+      transform: rotateX(45deg) rotateZ(45deg) translateZ(-35px);
+    }
+
+    .geo-core {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      top: 108px;
+      left: 108px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--teal), var(--gold));
+      opacity: 0.55;
+      filter: blur(4px);
+      transform: translateZ(0px);
+      transition: all 0.7s ease;
+    }
+
+    /* Section-Specific 3D Background Morph States */
+    body[data-theme="hero"] .ambient-glow { background: radial-gradient(circle, #14b8a6, #8b5cf6, transparent 70%); }
+    body[data-theme="hero"] .geo-cube { border-radius: 16px; }
+
+    body[data-theme="overview"] .ambient-glow { background: radial-gradient(circle, #8b5cf6, #3b82f6, transparent 70%); }
+    body[data-theme="overview"] .geo-ring { border-color: rgba(139, 92, 246, 0.55); transform: rotateX(55deg) scale(1.15); }
+    body[data-theme="overview"] .geo-cube { border-radius: 50%; }
+
+    body[data-theme="vision"] .ambient-glow { background: radial-gradient(circle, #f59e0b, #ec4899, transparent 70%); }
+    body[data-theme="vision"] .geo-cube { border-radius: 6px; border-color: rgba(245, 158, 11, 0.6); transform: rotateX(35deg) rotateY(35deg) translateZ(40px); }
+
+    body[data-theme="mission"] .ambient-glow { background: radial-gradient(circle, #14b8a6, #0ea5e9, transparent 70%); }
+    body[data-theme="mission"] .geo-cube { transform: rotateX(65deg) rotateZ(45deg) translateZ(45px); }
+    body[data-theme="mission"] .geo-cube.c2 { transform: rotateX(65deg) rotateZ(45deg) translateZ(-45px); }
+
+    body[data-theme="how"] .ambient-glow { background: radial-gradient(circle, #6366f1, #14b8a6, transparent 70%); }
+    body[data-theme="services"] .ambient-glow { background: radial-gradient(circle, #f59e0b, #14b8a6, transparent 70%); }
+    body[data-theme="market"] .ambient-glow { background: radial-gradient(circle, #10b981, #f59e0b, transparent 70%); }
+    body[data-theme="market"] .geo-ring { border-radius: 50%; border-width: 3px; }
+
+    body[data-theme="global"] .ambient-glow { background: radial-gradient(circle, #0284c7, #14b8a6, transparent 70%); }
+    body[data-theme="global"] .geo-cube { border-radius: 50%; transform: scale(1.25); }
+
+    body[data-theme="referral"] .ambient-glow { background: radial-gradient(circle, #f59e0b, #8b5cf6, transparent 70%); }
+    body[data-theme="security"] .ambient-glow { background: radial-gradient(circle, #3b82f6, #14b8a6, transparent 70%); }
+    body[data-theme="infra"] .ambient-glow { background: radial-gradient(circle, #06b6d4, #6366f1, transparent 70%); }
+    body[data-theme="footer"] .ambient-glow { background: radial-gradient(circle, #8b5cf6, #f59e0b, transparent 70%); }
+
+    /* ================= STICKY TOP HEADER ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(6, 9, 17, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    /* 360-Degree Rotating Brand Logo */
+    .logo-3d {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--teal), var(--gold), var(--purple), var(--teal));
+      padding: 2.5px;
+      display: grid;
+      place-items: center;
+      animation: logoSpin 6s linear infinite;
+      box-shadow: 0 0 14px rgba(20, 184, 166, 0.4);
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-base);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--gold);
+    }
+
+    @keyframes logoSpin {
+      0% { transform: rotateY(0deg) rotateZ(0deg); }
+      100% { transform: rotateY(360deg) rotateZ(360deg); }
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.6px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+
+    .btn-sm:active { transform: scale(0.96); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #060911;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-outline {
+      background: rgba(20, 184, 166, 0.1);
+      border: 1px solid rgba(20, 184, 166, 0.4);
+      color: var(--teal);
+    }
+
+    /* ================= MAIN CONTENT SECTIONS ================= */
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 16px 40px;
+    }
+
+    section {
+      padding: 46px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .pill-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: var(--teal-soft);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .highlight-gold { color: var(--gold); }
+    .highlight-teal { color: var(--teal); }
+
+    .lead-text {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .cta-row a {
+      flex: 1;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Frosted Glass Cards (Matching User Screenshot Style) */
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .num-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .num-badge {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .num-teal {
+      background: var(--teal-soft);
+      border: 1px solid rgba(20, 184, 166, 0.45);
+      color: var(--teal);
+    }
+
+    .num-gold {
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--gold);
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* 2x2 Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-2 .glass-card {
+      margin-bottom: 0;
+      padding: 14px;
+    }
+
+    /* Live Ticker List */
+    .ticker-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 11px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .price-up { color: #10b981; font-weight: 700; font-size: 12px; }
+
+    /* Policy & Footer Links */
+    .policy-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+
+    .policy-links a {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .social-pill {
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(20, 184, 166, 0.3);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .copyright {
+      margin-top: 22px;
+      font-size: 11.5px;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
 </head>
-<body class="text-slate-100 font-sans antialiased w-full bg-appbg">
+<body data-theme="hero">
 
-    <!-- Toast Notification -->
-    <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-[60] w-11/12 max-w-xs pointer-events-none flex flex-col gap-2"></div>
-
-    <!-- Main Container -->
-    <div class="w-full max-w-lg mx-auto bg-appbg min-h-screen flex flex-col relative border-x border-cyan-500/10">
-
-        <!-- 01. HEADER & NAVIGATION (Locked Design: Rotating Logo Left + Hamburger Right) -->
-        <nav class="sticky top-0 z-40 w-full bg-[#040812]/95 backdrop-blur-md border-b border-cyan-500/25 px-4 py-3 flex items-center justify-between gap-2">
-            <a href="#top" class="flex items-center gap-2.5 shrink-0">
-                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-yellow-600 p-0.5 shadow-lg shadow-amber-500/30 animate-logo-spin flex items-center justify-center">
-                    <div class="w-full h-full rounded-full bg-appbg flex items-center justify-center text-amber-400 font-black text-sm">
-                        C
-                    </div>
-                </div>
-                <span class="text-lg font-extrabold text-white tracking-tight">CoinGrow<span class="text-amber-400">365</span></span>
-            </a>
-
-            <!-- Guaranteed Visible SVG Hamburger Menu Button -->
-            <button type="button" onclick="toggleNavDrawer()" aria-label="Open Menu" class="shrink-0 w-10 h-10 rounded-xl bg-[#0a1428] border border-amber-400/50 text-amber-400 flex items-center justify-center shadow-md active:scale-95 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-            </button>
-        </nav>
-
-        <!-- Compact Right-Side Navigation Drawer -->
-        <div id="nav-drawer-overlay" onclick="toggleNavDrawer()" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs">
-            <div onclick="event.stopPropagation()" class="ml-auto w-72 max-w-[82vw] h-full bg-[#060d1c] border-l border-cyan-500/35 p-5 flex flex-col justify-between shadow-2xl">
-                <div>
-                    <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-                        <div class="flex items-center gap-2">
-                            <div class="w-7 h-7 rounded-full border-2 border-amber-400 flex items-center justify-center text-amber-400 font-black text-xs animate-logo-spin">C</div>
-                            <span class="text-sm font-extrabold text-white">CoinGrow<span class="text-amber-400">365</span></span>
-                        </div>
-                        <button type="button" onclick="toggleNavDrawer()" aria-label="Close Menu" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-200 flex items-center justify-center">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                            </svg>
-                        </button>
-                    </div>
-
-                    <div class="space-y-2.5 mt-5">
-                        <a href="#top" onclick="toggleNavDrawer()" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-amber-500/15 border border-amber-400/70 text-white font-bold text-xs">
-                            <span>🏠 Home</span>
-                        </a>
-                        <a href="#about-section" onclick="toggleNavDrawer()" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-cardbg border border-cyan-500/25 text-slate-200 hover:border-cyan-400 font-semibold text-xs">
-                            <span>👥 About Us</span>
-                        </a>
-                        <a href="#vision-section" onclick="toggleNavDrawer()" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-cardbg border border-cyan-500/25 text-slate-200 hover:border-cyan-400 font-semibold text-xs">
-                            <span>🎯 Our Vision</span>
-                        </a>
-                        <a href="#how-it-works-section" onclick="toggleNavDrawer()" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-cardbg border border-cyan-500/25 text-slate-200 hover:border-cyan-400 font-semibold text-xs">
-                            <span>⚙️ How It Works</span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2.5 pt-4 border-t border-slate-800">
-                    <a href="login.html" class="py-3 rounded-xl border border-cyan-400/60 bg-cyan-500/10 text-cyan-300 font-bold text-xs flex items-center justify-center">
-                        Login
-                    </a>
-                    <a href="register.html" class="py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs flex items-center justify-center shadow-lg shadow-amber-500/20">
-                        Create Account
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- 02. HERO SECTION -->
-        <section id="top" class="px-5 pt-7 pb-7 space-y-5 cyber-grid-bg bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-950/50 via-appbg to-appbg border-b border-cyan-500/20 relative overflow-hidden">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-cyan-500/15 to-amber-500/10 border border-cyan-400/35 text-cyan-300 text-[10px] font-bold uppercase tracking-widest">
-                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span> Modern Digital Asset Ecosystem
-            </div>
-
-            <h1 class="text-[32px] font-black text-white leading-[1.12] tracking-tight">
-                One Platform.<br>
-                A World of <span class="bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 bg-clip-text text-transparent">Digital Assets.</span>
-            </h1>
-
-            <p class="text-xs text-slate-300 leading-relaxed border-l-2 border-amber-400 pl-3.5 bg-slate-900/40 py-1.5 rounded-r-lg">
-                A secure and seamless platform to access digital assets, make fast payments, and grow your opportunities globally.
-            </p>
-
-            <!-- Action Buttons -->
-            <div class="flex gap-3 pt-1">
-                <a href="register.html" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 text-slate-950 font-extrabold text-xs shadow-[0_0_25px_rgba(245,158,11,0.35)] flex items-center justify-center gap-2">
-                    <span>Create Account →</span>
-                </a>
-                <a href="#services-section" class="px-4 py-3.5 rounded-xl cyber-card border-cyan-400/40 text-cyan-300 font-bold text-xs flex items-center justify-center hover:border-amber-400 transition">
-                    Explore Platform
-                </a>
-            </div>
-
-            <!-- 3D Holographic Digital Globe Visual -->
-            <div class="mt-4 cyber-card-gold rounded-3xl p-5 text-center relative overflow-hidden">
-                <div class="relative h-36 flex items-center justify-center">
-                    <div class="w-32 h-32 rounded-full border border-dashed border-amber-400/50 animate-logo-spin"></div>
-                    <div class="absolute w-24 h-24 rounded-full bg-gradient-to-b from-cyan-500/25 to-blue-950/70 border border-cyan-400/70 flex items-center justify-center shadow-[0_0_40px_rgba(6,182,212,0.45)]">
-                        <svg class="w-12 h-12 text-cyan-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="9" />
-                            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18" />
-                        </svg>
-                    </div>
-                    <div class="animate-float absolute top-2 left-6 w-9 h-9 rounded-full bg-gradient-to-br from-amber-300 to-amber-600 text-slate-950 font-black text-sm flex items-center justify-center shadow-lg border border-amber-200">₿</div>
-                    <div class="animate-float absolute top-3 right-6 w-8 h-8 rounded-full bg-gradient-to-br from-cyan-300 to-cyan-600 text-slate-950 font-black text-xs flex items-center justify-center shadow-lg border border-cyan-200" style="animation-delay: 0.8s;">Ξ</div>
-                    <div class="animate-float absolute bottom-2 right-10 w-7 h-7 rounded-full bg-gradient-to-br from-emerald-300 to-emerald-600 text-slate-950 font-black text-[11px] flex items-center justify-center shadow-lg border border-emerald-200" style="animation-delay: 1.4s;">₮</div>
-                </div>
-                <div class="w-40 h-2 mx-auto rounded-full bg-gradient-to-r from-transparent via-amber-400/70 to-transparent blur-[1px] mb-3"></div>
-                <div class="grid grid-cols-4 gap-1.5 text-[10px] font-extrabold relative z-10">
-                    <span class="bg-appbg/90 border border-amber-400/40 text-amber-300 py-2 rounded-xl">↓ Deposit</span>
-                    <span class="bg-appbg/90 border border-cyan-400/40 text-cyan-300 py-2 rounded-xl">↗ Trade</span>
-                    <span class="bg-appbg/90 border border-cyan-400/40 text-cyan-300 py-2 rounded-xl">⇄ Exchange</span>
-                    <span class="bg-appbg/90 border border-amber-400/40 text-amber-300 py-2 rounded-xl">↑ Withdraw</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- 03. LIVE MARKET PRICES -->
-        <section class="px-4 py-7 space-y-3.5 border-b border-cyan-500/15">
-            <div>
-                <span class="text-[10px] font-extrabold uppercase tracking-widest text-cyan-400 flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live Market Prices
-                </span>
-                <h2 class="text-xl font-black text-white mt-0.5">Top Cryptocurrencies</h2>
-                <p class="text-[11px] text-slate-400">Real-time market prices from trusted sources</p>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2.5">
-                <div class="cyber-card-gold rounded-2xl p-3">
-                    <div class="flex items-center justify-between text-[11px] font-extrabold text-white">
-                        <span>₿ BTC</span>
-                        <span class="text-emerald-400 text-[9px] bg-emerald-500/10 px-1.5 py-0.5 rounded">+1.24%</span>
-                    </div>
-                    <p class="text-xs font-black text-white mt-1.5">$104,352</p>
-                </div>
-                <div class="cyber-card rounded-2xl p-3">
-                    <div class="flex items-center justify-between text-[11px] font-extrabold text-white">
-                        <span>Ξ ETH</span>
-                        <span class="text-emerald-400 text-[9px] bg-emerald-500/10 px-1.5 py-0.5 rounded">+2.37%</span>
-                    </div>
-                    <p class="text-xs font-black text-white mt-1.5">$3,457.18</p>
-                </div>
-                <div class="cyber-card rounded-2xl p-3">
-                    <div class="flex items-center justify-between text-[11px] font-extrabold text-white">
-                        <span>⚡ SOL</span>
-                        <span class="text-emerald-400 text-[9px] bg-emerald-500/10 px-1.5 py-0.5 rounded">+3.18%</span>
-                    </div>
-                    <p class="text-xs font-black text-white mt-1.5">$245.36</p>
-                </div>
-            </div>
-
-            <div class="cyber-card rounded-2xl overflow-hidden text-xs">
-                <div class="grid grid-cols-12 bg-slate-900/95 px-3.5 py-2.5 text-[10px] font-extrabold uppercase tracking-wider text-cyan-300 border-b border-cyan-500/20">
-                    <span class="col-span-5">Coin</span>
-                    <span class="col-span-4 text-right">Price (USD)</span>
-                    <span class="col-span-3 text-right">24H</span>
-                </div>
-                <div class="divide-y divide-slate-800/70">
-                    <div class="grid grid-cols-12 px-3.5 py-2.5 items-center">
-                        <span class="col-span-5 font-bold text-white">1. BTC <span class="text-slate-400 font-normal text-[10px]">Bitcoin</span></span>
-                        <span class="col-span-4 text-right font-bold text-slate-100">$104,352.40</span>
-                        <span class="col-span-3 text-right text-emerald-400 font-extrabold text-[11px]">▲ +1.24%</span>
-                    </div>
-                    <div class="grid grid-cols-12 px-3.5 py-2.5 items-center">
-                        <span class="col-span-5 font-bold text-white">2. ETH <span class="text-slate-400 font-normal text-[10px]">Ethereum</span></span>
-                        <span class="col-span-4 text-right font-bold text-slate-100">$3,457.18</span>
-                        <span class="col-span-3 text-right text-emerald-400 font-extrabold text-[11px]">▲ +2.37%</span>
-                    </div>
-                    <div class="grid grid-cols-12 px-3.5 py-2.5 items-center">
-                        <span class="col-span-5 font-bold text-white">3. USDT <span class="text-slate-400 font-normal text-[10px]">Tether</span></span>
-                        <span class="col-span-4 text-right font-bold text-slate-100">$1.0002</span>
-                        <span class="col-span-3 text-right text-emerald-400 font-extrabold text-[11px]">▲ +0.01%</span>
-                    </div>
-                    <div class="grid grid-cols-12 px-3.5 py-2.5 items-center">
-                        <span class="col-span-5 font-bold text-white">4. BNB <span class="text-slate-400 font-normal text-[10px]">BNB</span></span>
-                        <span class="col-span-4 text-right font-bold text-slate-100">$704.90</span>
-                        <span class="col-span-3 text-right text-emerald-400 font-extrabold text-[11px]">▲ +0.92%</span>
-                    </div>
-                    <div class="grid grid-cols-12 px-3.5 py-2.5 items-center">
-                        <span class="col-span-5 font-bold text-white">5. SOL <span class="text-slate-400 font-normal text-[10px]">Solana</span></span>
-                        <span class="col-span-4 text-right font-bold text-slate-100">$245.36</span>
-                        <span class="col-span-3 text-right text-emerald-400 font-extrabold text-[11px]">▲ +3.18%</span>
-                    </div>
-                    <div class="grid grid-cols-12 px-3.5 py-2.5 items-center">
-                        <span class="col-span-5 font-bold text-white">6. XRP <span class="text-slate-400 font-normal text-[10px]">XRP</span></span>
-                        <span class="col-span-4 text-right font-bold text-slate-100">$2.48</span>
-                        <span class="col-span-3 text-right text-rose-400 font-extrabold text-[11px]">▼ -0.76%</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 04. OUR VISION & MISSION (9 Core Pillars) -->
-        <section id="vision-section" class="px-4 py-7 space-y-4 border-b border-cyan-500/15">
-            <div class="text-center space-y-1.5">
-                <span class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Our Vision & Mission</span>
-                <h2 class="text-xl font-black text-white">A Smarter, More Connected <span class="text-cyan-400">Digital Financial Future.</span></h2>
-                <p class="text-xs text-slate-400 leading-relaxed">
-                    Our vision is to make the world of digital assets more accessible, connected and easier to navigate through modern technology and a seamless digital experience.
-                </p>
-            </div>
-
-            <div class="cyber-card-gold rounded-2xl p-4 space-y-2.5">
-                <h3 class="text-xs font-black uppercase tracking-wider text-amber-400">Our Long-Term Vision & Mission</h3>
-                <p class="text-xs text-slate-200 leading-relaxed">
-                    We see a future where digital assets are easier to understand, explore and use. Our mission is to bring useful digital asset services, accessible information and modern technology together in one connected platform.
-                </p>
-                <div class="flex flex-wrap gap-1.5 pt-1 text-[10px] font-extrabold">
-                    <span class="bg-amber-500/15 border border-amber-400/40 text-amber-300 px-2.5 py-1 rounded-lg">✦ More Access</span>
-                    <span class="bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 px-2.5 py-1 rounded-lg">✦ More Innovation</span>
-                    <span class="bg-amber-500/15 border border-amber-400/40 text-amber-300 px-2.5 py-1 rounded-lg">✦ Stronger Community</span>
-                </div>
-            </div>
-
-            <h3 class="text-xs font-black uppercase tracking-widest text-center text-cyan-300">— Our 9 Core Pillars —</h3>
-            <div class="grid grid-cols-1 gap-2.5 text-xs">
-                <div class="cyber-card rounded-xl p-3.5 flex items-start gap-3">
-                    <span class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-400 font-black flex items-center justify-center shrink-0">01</span>
-                    <div><h4 class="font-extrabold text-white">Global Accessibility</h4><p class="text-[11px] text-slate-400 mt-0.5">Making digital asset services easier to access and navigate across borders.</p></div>
-                </div>
-                <div class="cyber-card rounded-xl p-3.5 flex items-start gap-3">
-                    <span class="w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-400 font-black flex items-center justify-center shrink-0">02</span>
-                    <div><h4 class="font-extrabold text-white">Continuous Innovation</h4><p class="text-[11px] text-slate-400 mt-0.5">Embracing modern technology to improve the digital asset experience.</p></div>
-                </div>
-                <div class="cyber-card rounded-xl p-3.5 flex items-start gap-3">
-                    <span class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-400 font-black flex items-center justify-center shrink-0">03</span>
-                    <div><h4 class="font-extrabold text-white">Transparency & Trust</h4><p class="text-[11px] text-slate-400 mt-0.5">Building clarity into platform experiences, information and user interactions.</p></div>
-                </div>
-                <div class="cyber-card rounded-xl p-3.5 flex items-start gap-3">
-                    <span class="w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-400 font-black flex items-center justify-center shrink-0">04</span>
-                    <div><h4 class="font-extrabold text-white">User-Centric Experience</h4><p class="text-[11px] text-slate-400 mt-0.5">Creating simple, intuitive and accessible digital experiences around user needs.</p></div>
-                </div>
-                <div class="cyber-card rounded-xl p-3.5 flex items-start gap-3">
-                    <span class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-400 font-black flex items-center justify-center shrink-0">05</span>
-                    <div><h4 class="font-extrabold text-white">A Connected Digital Ecosystem</h4><p class="text-[11px] text-slate-400 mt-0.5">Bringing digital asset services, information and technology together in one place.</p></div>
-                </div>
-                <div class="cyber-card rounded-xl p-3.5 flex items-start gap-3">
-                    <span class="w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-400 font-black flex items-center justify-center shrink-0">06</span>
-                    <div><h4 class="font-extrabold text-white">Technology-Driven Progress</h4><p class="text-[11px] text-slate-400 mt-0.5">Using evolving technology to create smoother, smarter digital experiences.</p></div>
-                </div>
-                <div class="cyber-card rounded-xl p-3.5 flex items-start gap-3">
-                    <span class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-400 font-black flex items-center justify-center shrink-0">07</span>
-                    <div><h4 class="font-extrabold text-white">Knowledge & Awareness</h4><p class="text-[11px] text-slate-400 mt-0.5">Encouraging users to explore digital assets through accessible information.</p></div>
-                </div>
-                <div class="cyber-card rounded-xl p-3.5 flex items-start gap-3">
-                    <span class="w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-400 font-black flex items-center justify-center shrink-0">08</span>
-                    <div><h4 class="font-extrabold text-white">Building a Global Community</h4><p class="text-[11px] text-slate-400 mt-0.5">Creating an inclusive digital environment where users connect and grow.</p></div>
-                </div>
-                <div class="cyber-card rounded-xl p-3.5 flex items-start gap-3">
-                    <span class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-400 font-black flex items-center justify-center shrink-0">09</span>
-                    <div><h4 class="font-extrabold text-white">Responsible Digital Growth</h4><p class="text-[11px] text-slate-400 mt-0.5">Promoting informed decisions and a clear understanding of digital asset risks.</p></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 05. QUICK ACCESS TO SERVICES -->
-        <section id="services-section" class="px-4 py-7 space-y-4 border-b border-cyan-500/15">
-            <div class="text-center space-y-1">
-                <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-[10px] font-extrabold uppercase tracking-widest text-cyan-400">Quick Access to Services</span>
-                <h2 class="text-xl font-black text-white">Everything You Need, Just <span class="text-amber-400">One Click Away.</span></h2>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 text-xs">
-                <div class="cyber-card rounded-2xl p-4 space-y-1.5">
-                    <h4 class="font-extrabold text-amber-400">🛒 Buy Crypto</h4>
-                    <p class="text-[11px] text-slate-400 leading-relaxed">Explore digital assets and access available purchase options.</p>
-                </div>
-                <div class="cyber-card rounded-2xl p-4 space-y-1.5">
-                    <h4 class="font-extrabold text-cyan-400">🏷️ Sell Crypto</h4>
-                    <p class="text-[11px] text-slate-400 leading-relaxed">Access available options to sell your digital assets.</p>
-                </div>
-                <div class="cyber-card rounded-2xl p-4 space-y-1.5">
-                    <h4 class="font-extrabold text-amber-400">💳 Deposit</h4>
-                    <p class="text-[11px] text-slate-400 leading-relaxed">Add funds to your account using supported deposit methods.</p>
-                </div>
-                <div class="cyber-card rounded-2xl p-4 space-y-1.5">
-                    <h4 class="font-extrabold text-cyan-400">📤 Withdraw</h4>
-                    <p class="text-[11px] text-slate-400 leading-relaxed">Access withdrawal options for eligible account balances.</p>
-                </div>
-                <div class="cyber-card rounded-2xl p-4 space-y-1.5">
-                    <h4 class="font-extrabold text-amber-400">🔄 Crypto Exchange</h4>
-                    <p class="text-[11px] text-slate-400 leading-relaxed">Explore available digital asset exchange options.</p>
-                </div>
-                <div class="cyber-card rounded-2xl p-4 space-y-1.5">
-                    <h4 class="font-extrabold text-cyan-400">📊 Explore Markets</h4>
-                    <p class="text-[11px] text-slate-400 leading-relaxed">Discover digital assets and explore market information.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 06. TRANSACTION - CRYPTO + FIAT -->
-        <section class="px-4 py-7 space-y-3.5 border-b border-cyan-500/15">
-            <div>
-                <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Transaction — Crypto + Fiat</span>
-                <h2 class="text-xl font-black text-white mt-0.5">Buy, Sell & Convert <span class="text-cyan-400">with Ease.</span></h2>
-            </div>
-            <div class="grid grid-cols-2 gap-3 text-xs">
-                <div class="cyber-card rounded-2xl p-3.5">
-                    <h4 class="font-extrabold text-cyan-300">⇄ Crypto to Fiat</h4>
-                    <p class="text-[11px] text-slate-400 mt-1.5">Convert supported crypto assets into INR, subject to availability.</p>
-                </div>
-                <div class="cyber-card-gold rounded-2xl p-3.5">
-                    <h4 class="font-extrabold text-amber-300">🪙 Fiat to Crypto</h4>
-                    <p class="text-[11px] text-slate-400 mt-1.5">Use supported INR payment methods to access digital assets.</p>
-                </div>
-                <div class="cyber-card-gold rounded-2xl p-3.5">
-                    <h4 class="font-extrabold text-amber-300">₹ UPI Payments</h4>
-                    <p class="text-[11px] text-slate-400 mt-1.5">INR Deposit & Withdrawal through UPI, subject to availability.</p>
-                </div>
-                <div class="cyber-card rounded-2xl p-3.5">
-                    <h4 class="font-extrabold text-cyan-300">📄 Transaction Records</h4>
-                    <p class="text-[11px] text-slate-400 mt-1.5">View deposits, withdrawals and conversion history clearly.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 07. ABOUT COINGROW365 -->
-        <section id="about-section" class="px-4 py-7 space-y-3.5 border-b border-cyan-500/15">
-            <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">About CoinGrow365</span>
-            <h2 class="text-xl font-black text-white">Get to Know <span class="text-cyan-400">CoinGrow365.</span></h2>
-            <p class="text-xs text-slate-300 leading-relaxed">
-                CoinGrow365 represents a modern approach to the evolving world of digital finance. Built around a distinct digital identity, the brand reflects a commitment to thoughtful development, professional standards and a forward-looking approach to the digital economy.
-            </p>
-            <div class="cyber-card-gold rounded-2xl p-4 space-y-1.5">
-                <h3 class="text-xs font-black uppercase tracking-wider text-cyan-400">Our Brand Philosophy</h3>
-                <p class="text-[11px] text-slate-300 leading-relaxed">
-                    We believe that a strong digital brand is built through consistency, clarity and thoughtful execution—maintaining a recognizable identity and communicating responsibly.
-                </p>
-            </div>
-        </section>
-
-        <!-- 08. HOW IT WORKS (7-Step Complete Platform Journey) -->
-        <section id="how-it-works-section" class="px-4 py-7 space-y-4 border-b border-cyan-500/15">
-            <div class="text-center">
-                <span class="text-[10px] font-extrabold uppercase tracking-widest text-cyan-400">How It Works</span>
-                <h2 class="text-xl font-black text-white mt-0.5">Your Complete Platform Journey in <span class="text-amber-400">7 Simple Steps</span></h2>
-            </div>
-
-            <div class="space-y-2.5 text-xs">
-                <div class="cyber-card rounded-2xl p-3.5 flex items-center gap-3.5">
-                    <span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-400 font-black flex items-center justify-center shrink-0">01</span>
-                    <div><h4 class="font-extrabold text-white">Create Your Account</h4><p class="text-[11px] text-slate-400">Register and set up your CoinGrow365 account.</p></div>
-                </div>
-                <div class="cyber-card rounded-2xl p-3.5 flex items-center gap-3.5">
-                    <span class="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-400 font-black flex items-center justify-center shrink-0">02</span>
-                    <div><h4 class="font-extrabold text-white">Access Your Dashboard</h4><p class="text-[11px] text-slate-400">Explore your personal dashboard and available platform options.</p></div>
-                </div>
-                <div class="cyber-card rounded-2xl p-3.5 flex items-center gap-3.5">
-                    <span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-400 font-black flex items-center justify-center shrink-0">03</span>
-                    <div><h4 class="font-extrabold text-white">Fund Your Account</h4><p class="text-[11px] text-slate-400">Add funds using supported payment methods, including Crypto & INR/UPI.</p></div>
-                </div>
-                <div class="cyber-card rounded-2xl p-3.5 flex items-center gap-3.5">
-                    <span class="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-400 font-black flex items-center justify-center shrink-0">04</span>
-                    <div><h4 class="font-extrabold text-white">Explore & Trade</h4><p class="text-[11px] text-slate-400">Explore digital assets and available buying, selling and exchange services.</p></div>
-                </div>
-                <div class="cyber-card rounded-2xl p-3.5 flex items-center gap-3.5">
-                    <span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-400 font-black flex items-center justify-center shrink-0">05</span>
-                    <div><h4 class="font-extrabold text-white">Monitor Your Portfolio</h4><p class="text-[11px] text-slate-400">Track asset values, trading activity and account performance.</p></div>
-                </div>
-                <div class="cyber-card rounded-2xl p-3.5 flex items-center gap-3.5">
-                    <span class="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-400/40 text-cyan-400 font-black flex items-center justify-center shrink-0">06</span>
-                    <div><h4 class="font-extrabold text-white">Track Your Activity</h4><p class="text-[11px] text-slate-400">Review transaction history, payment status and account activity.</p></div>
-                </div>
-                <div class="cyber-card rounded-2xl p-3.5 flex items-center gap-3.5">
-                    <span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-400 font-black flex items-center justify-center shrink-0">07</span>
-                    <div><h4 class="font-extrabold text-white">Withdraw Funds</h4><p class="text-[11px] text-slate-400">Request withdrawals through supported payment methods.</p></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 09. FINAL CALL TO ACTION -->
-        <section class="px-5 py-8 text-center space-y-3.5 cyber-grid-bg bg-gradient-to-b from-appbg to-[#071329]">
-            <span class="text-[10px] font-extrabold uppercase tracking-widest text-cyan-400">Your Digital Journey Starts Here</span>
-            <h2 class="text-2xl font-black text-white leading-tight">Ready to Explore the World of <span class="text-amber-400">Digital Assets?</span></h2>
-            <div class="flex gap-3 pt-1">
-                <a href="register.html" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs shadow-[0_0_25px_rgba(245,158,11,0.3)] flex items-center justify-center">
-                    Create Account Now
-                </a>
-                <a href="login.html" class="px-4 py-3.5 rounded-xl cyber-card border-cyan-400/40 text-cyan-300 font-bold text-xs flex items-center justify-center">
-                    Sign In
-                </a>
-            </div>
-        </section>
-
-        <!-- 10. LOCKED BLACK-CYAN FUTURISTIC FOOTER (Page 16 Reference) -->
-        <footer class="bg-[#03060e] border-t border-cyan-500/30 px-5 pt-7 pb-8 text-xs space-y-6">
-            <div class="text-center space-y-2">
-                <div class="inline-flex items-center gap-2 justify-center">
-                    <div class="w-8 h-8 rounded-full border-2 border-amber-400 flex items-center justify-center text-amber-400 font-black text-sm animate-logo-spin">C</div>
-                    <span class="text-lg font-extrabold text-white tracking-tight">COINGROW<span class="text-amber-400">365</span></span>
-                </div>
-                <p class="text-[10px] font-bold uppercase tracking-widest text-cyan-400">Modern Digital Asset Platform</p>
-                <p class="text-[11px] text-slate-400 leading-relaxed max-w-xs mx-auto">
-                    Explore a secure, transparent and user-focused digital asset ecosystem designed for a seamless platform experience.
-                </p>
-            </div>
-
-            <!-- 4 Locked Footer Panels -->
-            <div class="grid grid-cols-1 gap-3">
-                <div class="bg-cardbg/90 border border-cyan-500/20 rounded-2xl p-4 space-y-2">
-                    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400">Support & Contact</h4>
-                    <ul class="space-y-1.5 text-[11px] text-slate-300">
-                        <li>🎧 Contact Support — Get help from our support team</li>
-                        <li>✉️ Contact Email: <strong class="text-cyan-300">support@coingrow365.com</strong></li>
-                        <li>🎫 Submit a Request — Raise a support request anytime</li>
-                    </ul>
-                </div>
-
-                <div class="bg-cardbg/90 border border-cyan-500/20 rounded-2xl p-4 space-y-2">
-                    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400">Official Announcements</h4>
-                    <ul class="space-y-1.5 text-[11px] text-slate-300">
-                        <li>• Platform Updates — Latest features & improvements</li>
-                        <li>• Important Notices — Key information for all users</li>
-                        <li>• Service Announcements — New upcoming releases</li>
-                        <li>• Maintenance Updates — Scheduled service status</li>
-                    </ul>
-                </div>
-
-                <div class="bg-cardbg/90 border border-cyan-500/20 rounded-2xl p-4 space-y-2">
-                    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400">Legal & Policies</h4>
-                    <div class="grid grid-cols-2 gap-1.5 text-[11px] text-cyan-300 font-medium">
-                        <button onclick="openPolicyModal('Terms & Conditions')" class="text-left hover:underline">• Terms & Conditions</button>
-                        <button onclick="openPolicyModal('Privacy Policy')" class="text-left hover:underline">• Privacy Policy</button>
-                        <button onclick="openPolicyModal('Refund Policy')" class="text-left hover:underline">• Refund Policy</button>
-                        <button onclick="openPolicyModal('Risk Disclosure')" class="text-left hover:underline">• Risk Disclosure</button>
-                        <button onclick="openPolicyModal('AML & KYC Policy')" class="text-left hover:underline">• AML & KYC Policy</button>
-                        <button onclick="openPolicyModal('Cookie Policy')" class="text-left hover:underline">• Cookie Policy</button>
-                    </div>
-                </div>
-
-                <div class="bg-cardbg/90 border border-cyan-500/20 rounded-2xl p-4 space-y-2.5">
-                    <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400">Newsletter — Stay Updated</h4>
-                    <p class="text-[11px] text-slate-400">Subscribe to receive the latest platform news, updates and important announcements.</p>
-                    <div class="flex gap-2">
-                        <input type="email" id="newsletter-email" placeholder="Enter your email address" class="flex-1 bg-appbg border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none">
-                        <button onclick="subscribeNewsletter()" class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs">Subscribe</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Language & Social Links -->
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-800">
-                <div class="text-[11px] text-slate-400">
-                    Language: <span class="text-white font-bold bg-cardbg border border-slate-700 px-2.5 py-1 rounded-lg ml-1">English</span>
-                </div>
-                <div class="flex items-center gap-1.5">
-                    <span class="text-[11px] text-slate-400 mr-0.5">Follow Us:</span>
-                    <a href="#top" aria-label="X" class="w-8 h-8 rounded-lg bg-cardbg border border-cyan-500/35 text-white text-xs font-extrabold flex items-center justify-center">𝕏</a>
-                    <a href="#top" aria-label="Facebook" class="w-8 h-8 rounded-lg bg-cardbg border border-cyan-500/35 text-white text-xs font-extrabold flex items-center justify-center">f</a>
-                    <a href="#top" aria-label="LinkedIn" class="w-8 h-8 rounded-lg bg-cardbg border border-cyan-500/35 text-white text-xs font-extrabold flex items-center justify-center">in</a>
-                    <a href="#top" aria-label="Telegram" class="w-8 h-8 rounded-lg bg-cardbg border border-cyan-500/35 text-cyan-300 flex items-center justify-center">
-                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-                    </a>
-                </div>
-            </div>
-
-            <div class="text-center space-y-2.5 pt-2 border-t border-slate-800/80">
-                <p class="text-[11px] font-semibold text-slate-300">© 2026 CoinGrow365. All Rights Reserved.</p>
-                <p class="text-[10px] text-slate-500 leading-relaxed">
-                    Risk Disclaimer: Digital asset activities involve market risks, including potential loss. Please review applicable risk disclosures before using platform services.
-                </p>
-                <a href="#top" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-cardbg border border-cyan-500/30 text-cyan-300 text-[11px] font-bold">
-                    ↑ Back to Top
-                </a>
-            </div>
-        </footer>
+  <!-- FIXED 3D ROTATING BACKGROUND -->
+  <div id="bg-stage">
+    <div class="wireframe-grid"></div>
+    <div class="ambient-glow"></div>
+    <div class="scene-3d">
+      <div class="geo-ring"></div>
+      <div class="geo-ring r2"></div>
+      <div class="geo-cube"></div>
+      <div class="geo-cube c2"></div>
+      <div class="geo-core"></div>
     </div>
+  </div>
 
-    <!-- Legal & Policy Reader Modal -->
-    <div id="policy-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-cardbg border border-cyan-500/40 rounded-2xl w-full max-w-md p-5 space-y-3">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-2.5">
-                <h3 id="policy-modal-title" class="text-sm font-extrabold text-amber-400">Terms & Conditions</h3>
-                <button onclick="document.getElementById('policy-modal').classList.add('hidden')" class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center">✕</button>
-            </div>
-            <p id="policy-modal-body" class="text-xs text-slate-300 leading-relaxed max-h-60 overflow-y-auto"></p>
-            <button onclick="document.getElementById('policy-modal').classList.add('hidden')" class="w-full py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-extrabold text-xs">I Understand</button>
-        </div>
+  <!-- STICKY HEADER -->
+  <header>
+    <a href="#sec-01" class="brand">
+      <div class="logo-3d"><div class="logo-inner">C</div></div>
+      <span class="brand-name">BRAND</span>
+    </a>
+    <div class="header-actions">
+      <a href="#login" class="btn-sm btn-outline">Login</a>
+      <a href="#signup" class="btn-sm btn-gold">Get Started</a>
     </div>
+  </header>
 
-    <script>
-        function toggleNavDrawer() {
-            document.getElementById('nav-drawer-overlay').classList.toggle('hidden');
-        }
+  <!-- 12 CONTENT-DRIVEN LANDING SECTIONS -->
+  <main>
 
-        function openPolicyModal(title) {
-            const policies = {
-                'Terms & Conditions': 'These Terms & Conditions govern your access to and use of CoinGrow365 digital asset services, account security, and transaction rules.',
-                'Privacy Policy': 'CoinGrow365 respects your privacy and protects your personal and verification data using industry-standard encryption.',
-                'Refund Policy': 'Blockchain transactions are irreversible once confirmed on-chain. Eligible fiat/platform disputes are reviewed per compliance guidelines.',
-                'Risk Disclosure': 'Digital asset activities involve market volatility and risk of financial loss. Users should make informed decisions based on their risk tolerance.',
-                'AML & KYC Policy': 'CoinGrow365 enforces Anti-Money Laundering (AML) and Know Your Customer (KYC) verification to maintain a safe ecosystem.',
-                'Cookie Policy': 'We use essential cookies to keep your session secure, remember language preferences, and improve platform performance.'
-            };
-            document.getElementById('policy-modal-title').innerText = title;
-            document.getElementById('policy-modal-body').innerText = policies[title] || '';
-            document.getElementById('policy-modal').classList.remove('hidden');
-        }
+    <!-- SECTION 01: HERO -->
+    <section id="sec-01" data-theme="hero">
+      <span class="pill-badge">01 • Next-Gen Web3 Ecosystem</span>
+      <h1>Secure. Decentralized. <span class="highlight-gold">The Future of Digital Assets.</span></h1>
+      <p class="lead-text">Built specifically for seamless mobile access. Track markets, manage digital assets, and connect globally in one unified interface.</p>
+      <div class="cta-row">
+        <a href="#signup" class="btn-gold">Create Account →</a>
+        <a href="#sec-05" class="btn-outline">How It Works</a>
+      </div>
+    </section>
 
-        function subscribeNewsletter() {
-            const email = document.getElementById('newsletter-email').value;
-            if (!email) {
-                showToast('Please enter your email address');
-                return;
-            }
-            document.getElementById('newsletter-email').value = '';
-            showToast('Subscribed to CoinGrow365 updates!');
-        }
+    <!-- SECTION 02: PLATFORM OVERVIEW -->
+    <section id="sec-02" data-theme="overview">
+      <span class="pill-badge">02 • Platform Overview</span>
+      <h2>One Vision. <span class="highlight-teal">Unified Mobile Access.</span></h2>
+      <p class="lead-text">Engineered from the ground up so every core tool—from portfolio tracking to instant settlement—stays one tap away on your smartphone.</p>
+      <div class="glass-card">
+        <div class="card-title">All-in-One Mobile Architecture</div>
+        <div class="card-desc">Zero desktop dependency. Lightweight dark interface designed for fast execution even on mobile networks.</div>
+      </div>
+    </section>
 
-        function showToast(msg) {
-            const box = document.getElementById('toast-box');
-            const toast = document.createElement('div');
-            toast.className = 'bg-cardbg/95 backdrop-blur border border-cyan-400 text-cyan-200 px-4 py-2.5 rounded-2xl shadow-xl text-xs font-semibold text-center';
-            toast.innerText = msg;
-            box.appendChild(toast);
-            setTimeout(() => toast.remove(), 2500);
+    <!-- SECTION 03: OUR VISION -->
+    <section id="sec-03" data-theme="vision">
+      <span class="pill-badge">03 • Our Vision</span>
+      <h2>Shaping Transparent <span class="highlight-gold">Digital Finance.</span></h2>
+      <div class="glass-card">
+        <div class="num-row">
+          <div class="num-badge num-teal">01</div>
+          <div>
+            <div class="card-title">Open Financial Access</div>
+            <div class="card-desc">Removing technical barriers so everyday users can interact with digital assets securely.</div>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card">
+        <div class="num-row">
+          <div class="num-badge num-gold">02</div>
+          <div>
+            <div class="card-title">Long-Term Ecosystem Utility</div>
+            <div class="card-desc">Focusing on real wallet utility, transparent records, and sustainable network participation.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: OUR MISSION (MATCHING YOUR SCREENSHOT CARDS) -->
+    <section id="sec-04" data-theme="mission">
+      <span class="pill-badge">04 • Core Principles</span>
+      <h2>Driven by <span class="highlight-teal">Clarity & Progress.</span></h2>
+      <div class="glass-card">
+        <div class="num-row">
+          <div class="num-badge num-teal">03</div>
+          <div>
+            <div class="card-title">Technology-Driven Progress</div>
+            <div class="card-desc">Using evolving technology to create smoother, smarter digital experiences.</div>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card">
+        <div class="num-row">
+          <div class="num-badge num-gold">04</div>
+          <div>
+            <div class="card-title">Knowledge & Awareness</div>
+            <div class="card-desc">Encouraging users to explore digital assets through accessible information.</div>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card">
+        <div class="num-row">
+          <div class="num-badge num-teal">05</div>
+          <div>
+            <div class="card-title">Building a Global Community</div>
+            <div class="card-desc">Creating an inclusive digital environment where users connect and grow.</div>
+          </div>
+        </div>
+      </div>
+      <div class="glass-card">
+        <div class="num-row">
+          <div class="num-badge num-gold">06</div>
+          <div>
+            <div class="card-title">Responsible Digital Growth</div>
+            <div class="card-desc">Promoting informed decisions and a clear understanding of digital asset risks.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: HOW IT WORKS -->
+    <section id="sec-05" data-theme="how">
+      <span class="pill-badge">05 • How It Works</span>
+      <h2>Get Started in <span class="highlight-gold">3 Simple Steps.</span></h2>
+      <div class="glass-card">
+        <div class="card-title">Step 1 — Register & Verify</div>
+        <div class="card-desc">Sign up with your mobile number and email, protected by OTP and 2FA verification.</div>
+      </div>
+      <div class="glass-card">
+        <div class="card-title">Step 2 — Fund Your Wallet</div>
+        <div class="card-desc">Tap the top balance bar anytime to deposit supported digital assets seamlessly.</div>
+      </div>
+      <div class="glass-card">
+        <div class="card-title">Step 3 — Track & Manage</div>
+        <div class="card-desc">Monitor live asset performance, referral milestones, and account history in real time.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: QUICK ACCESS SERVICES -->
+    <section id="sec-06" data-theme="services">
+      <span class="pill-badge">06 • Quick Access to Services</span>
+      <h2>Everything You Need, Just <span class="highlight-gold">One Click Away.</span></h2>
+      <div class="grid-2">
+        <div class="glass-card">
+          <div class="card-title highlight-gold">Buy Crypto</div>
+          <div class="card-desc">Explore digital assets and access available purchase options.</div>
+        </div>
+        <div class="glass-card">
+          <div class="card-title highlight-teal">Sell Crypto</div>
+          <div class="card-desc">Access available options to sell your digital assets smoothly.</div>
+        </div>
+        <div class="glass-card">
+          <div class="card-title highlight-gold">Deposit</div>
+          <div class="card-desc">Add funds to your account using supported deposit networks.</div>
+        </div>
+        <div class="glass-card">
+          <div class="card-title highlight-teal">Withdraw</div>
+          <div class="card-desc">Access withdrawal options for eligible account balances.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: LIVE MARKET PULSE -->
+    <section id="sec-07" data-theme="market">
+      <span class="pill-badge">07 • Live Market Pulse</span>
+      <h2>Real-Time <span class="highlight-teal">Asset Tracking.</span></h2>
+      <p class="lead-text">Stay updated with live market prices directly from your home screen.</p>
+      <div class="ticker-item">
+        <strong>Bitcoin (BTC)</strong>
+        <span>$96,420.00 <span class="price-up">+2.4%</span></span>
+      </div>
+      <div class="ticker-item">
+        <strong>Ethereum (ETH)</strong>
+        <span>$3,410.50 <span class="price-up">+1.8%</span></span>
+      </div>
+      <div class="ticker-item">
+        <strong>Tether (USDT)</strong>
+        <span>$1.00 <span class="price-up">Stable</span></span>
+      </div>
+    </section>
+
+    <!-- SECTION 08: GLOBAL NETWORK -->
+    <section id="sec-08" data-theme="global">
+      <span class="pill-badge">08 • Global Connectivity</span>
+      <h2>Borderless Access <span class="highlight-gold">Worldwide.</span></h2>
+      <div class="grid-2">
+        <div class="glass-card">
+          <div class="card-title highlight-teal">120+ Countries</div>
+          <div class="card-desc">International country-code support with instant onboarding.</div>
+        </div>
+        <div class="glass-card">
+          <div class="card-title highlight-gold">24/7 Availability</div>
+          <div class="card-desc">Round-the-clock wallet access and live assistance desk.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 09: REFERRAL & COMMUNITY -->
+    <section id="sec-09" data-theme="referral">
+      <span class="pill-badge">09 • Community & Leaderboard</span>
+      <h2>Grow Together with <span class="highlight-teal">Network Rewards.</span></h2>
+      <div class="glass-card">
+        <div class="card-title">Multi-Level Community Structure</div>
+        <div class="card-desc">Invite verified partners using your personal referral link and track weekly community leaderboards inside your dashboard.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: SECURITY ARCHITECTURE -->
+    <section id="sec-10" data-theme="security">
+      <span class="pill-badge">10 • Security & Protection</span>
+      <h2>Multi-Layered <span class="highlight-gold">Account Defense.</span></h2>
+      <div class="glass-card">
+        <div class="card-title">OTP & 2FA Authentication</div>
+        <div class="card-desc">Every login and withdrawal request is protected with multi-factor verification and encrypted session tokens.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 11: INFRASTRUCTURE -->
+    <section id="sec-11" data-theme="infra">
+      <span class="pill-badge">11 • Cloud Infrastructure</span>
+      <h2>High-Speed Sync & <span class="highlight-teal">99.9% Uptime.</span></h2>
+      <div class="glass-card">
+        <div class="card-title">Distributed Node Architecture</div>
+        <div class="card-desc">Real-time database synchronization ensures your portfolio balance and transaction logs update instantaneously.</div>
+      </div>
+    </section>
+
+    <!-- SECTION 12: POLICIES, CONTACT & FOOTER -->
+    <section id="sec-12" data-theme="footer" style="border-bottom: none;">
+      <span class="pill-badge">12 • Policies & Support</span>
+      <h2>Transparency & <span class="highlight-gold">Compliance.</span></h2>
+      <p class="lead-text">Digital assets involve market risk. Please review our platform guidelines and policies before participating.</p>
+
+      <div class="policy-links">
+        <a href="#terms">Terms of Service</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#risk">Risk Disclosure</a>
+        <a href="#aml">AML / KYC Policy</a>
+        <a href="#refund">Withdrawal Policy</a>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-title">Contact & Live Support</div>
+        <div class="card-desc">Email: support@yourdomain.com • 24/7 In-App Live Chat</div>
+        <div class="social-row">
+          <a href="#" class="social-pill">Telegram</a>
+          <a href="#" class="social-pill">X (Twitter)</a>
+          <a href="#" class="social-pill">Instagram</a>
+        </div>
+      </div>
+
+      <div class="copyright">© 2026 BRAND. All rights reserved.</div>
+    </section>
+
+  </main>
+
+  <!-- SCROLL-BASED 3D BACKGROUND SWITCHER -->
+  <script>
+    const sections = document.querySelectorAll('section[data-theme]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          document.body.setAttribute('data-theme', entry.target.getAttribute('data-theme'));
         }
-    </script>
+      });
+    }, { threshold: 0.45 });
+
+    sections.forEach(sec => observer.observe(sec));
+  </script>
 </body>
 </html>
