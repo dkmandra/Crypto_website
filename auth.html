@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Account Access — BRAND365</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #04070f;
+      --card-bg: rgba(10, 18, 34, 0.86);
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --teal: #14b8a6;
+      --teal-light: #2dd4bf;
+      --teal-soft: rgba(20, 184, 166, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { min-height: 100vh; font-family: 'Inter', sans-serif; background: var(--bg-base); color: var(--text-main); overflow-x: hidden; }
+    #bg-stage { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at 50% 15%, #0c1a32 0%, #050914 68%, #03050a 100%); }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(4, 7, 15, 0.9); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .header-inner { max-width: 980px; margin: 0 auto; padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--text-main); font-weight: 800; font-size: 16px; }
+    .brand span { color: var(--gold); }
+    .back-link { text-decoration: none; color: var(--teal-light); font-size: 12.5px; font-weight: 700; padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(45,212,191,0.35); background: rgba(20,184,166,0.1); }
+    main { position: relative; z-index: 10; min-height: calc(100vh - 60px); display: grid; place-items: center; padding: 20px 14px; }
+    .auth-card { width: 100%; max-width: 450px; background: var(--card-bg); border: 1px solid rgba(45,212,191,0.25); border-radius: 18px; padding: 22px 18px; }
+    .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(4,7,15,0.75); padding: 5px; border-radius: 12px; margin-bottom: 18px; }
+    .mode-tab { padding: 10px; border: none; border-radius: 9px; background: transparent; color: var(--text-muted); font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .mode-tab.active { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #04070f; }
+    h1 { font-size: 22px; font-weight: 800; margin-bottom: 5px; }
+    .sub { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; }
+    .field { margin-bottom: 13px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
+    .input, .select-code { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: rgba(5,10,22,0.88); color: var(--text-main); font-size: 14px; outline: none; }
+    .phone-row { display: grid; grid-template-columns: 112px 1fr; gap: 8px; }
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-wrap .input { padding-right: 54px; }
+    .pw-toggle { position: absolute; right: 10px; background: none; border: none; color: var(--teal-light); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .method-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .method-chip { padding: 9px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); color: var(--text-muted); font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
+    .method-chip.active { border-color: var(--teal-light); background: var(--teal-soft); color: var(--teal-light); }
+    .otp-bar { display: flex; gap: 8px; }
+    .otp-bar .input { letter-spacing: 3px; font-weight: 700; text-align: center; }
+    .btn { width: 100%; padding: 12px 14px; border-radius: 11px; border: none; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #04070f; }
+    .btn-teal { width: auto; padding: 11px 12px; font-size: 12px; background: var(--teal-soft); border: 1px solid rgba(45,212,191,0.42); color: var(--teal-light); white-space: nowrap; }
+    .status-msg { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; display: none; }
+    .status-msg.show { display: block; }
+    .status-msg.err { background: rgba(244,63,94,0.12); color: #fda4af; }
+    .status-msg.ok { background: rgba(16,185,129,0.12); color: #6ee7b7; }
+    .meta-row { margin-top: 14px; display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
+    .meta-row a { color: var(--gold-light); text-decoration: none; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div id="bg-stage" aria-hidden="true"></div>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand" data-admin-key="brand.homeUrl">
+        <span data-admin-key="brand.name">BRAND<span>365</span></span>
+      </a>
+      <a href="index.html" class="back-link" data-admin-link="landing">← Landing Page</a>
+    </div>
+  </header>
+  <main>
+    <section class="auth-card">
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active" id="tabLogin" onclick="switchMode('login')">Login</button>
+        <button type="button" class="mode-tab" id="tabRegister" onclick="switchMode('register')">Create Account</button>
+      </div>
+      <h1 id="authHeading">Sign In to Your Account</h1>
+      <p class="sub" id="authSub">Separate contact verification with OTP / 2FA protection.</p>
+      <form id="authForm" novalidate>
+        <div class="field hidden" id="nameField">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" class="input" placeholder="Enter your full name" />
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" class="input" placeholder="name@example.com" required />
+        </div>
+        <div class="field">
+          <label for="mobile">Mobile Number</label>
+          <div class="phone-row">
+            <select id="countryCode" class="select-code">
+              <option value="+91" selected>🇮🇳 +91</option>
+              <option value="+1">🇺🇸 +1</option>
+              <option value="+44">🇬🇧 +44</option>
+              <option value="+971">🇦🇪 +971</option>
+              <option value="+65">🇸🇬 +65</option>
+            </select>
+            <input type="tel" id="mobile" class="input" placeholder="10-digit mobile number" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="password" class="input" placeholder="Minimum 8 characters" required />
+            <button type="button" class="pw-toggle" onclick="togglePw('password', this)">Show</button>
+          </div>
+        </div>
+        <div class="field hidden" id="confirmField">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="confirmPassword" class="input" placeholder="Re-enter password" />
+            <button type="button" class="pw-toggle" onclick="togglePw('confirmPassword', this)">Show</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Verification Method</label>
+          <div class="method-row">
+            <button type="button" class="method-chip active" onclick="selectMethod('otp', this)">Email / SMS OTP</button>
+            <button type="button" class="method-chip" onclick="selectMethod('2fa', this)">Authenticator 2FA</button>
+          </div>
+          <div class="otp-bar">
+            <input type="text" id="otpCode" class="input" maxlength="6" inputmode="numeric" placeholder="6-digit code" required />
+            <button type="button" class="btn-teal" id="sendOtpBtn" onclick="sendCode()">Send OTP</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-gold" id="submitBtn">Verify &amp; Login</button>
+        <div class="status-msg" id="statusMsg"></div>
+      </form>
+      <div class="meta-row">
+        <span data-admin-key="support.emailText">support@yourdomain.com</span>
+        <a href="index.html#sec-08">Need Help? FAQ</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    window.SITE_CONFIG = Object.assign({
+      brand: { nameHtml: 'BRAND<span>365</span>', homeUrl: 'index.html' },
+      support: { email: 'support@yourdomain.com' },
+      auth: { landingUrl: 'index.html', dashboardUrl: 'dashboard.html', otpEndpoint: '' }
+    }, window.SITE_CONFIG || {});
+    (function(cfg){
+      document.querySelectorAll('[data-admin-key="brand.name"]').forEach(el => el.innerHTML = cfg.brand.nameHtml);
+      document.querySelectorAll('[data-admin-key="brand.homeUrl"]').forEach(el => el.href = cfg.brand.homeUrl);
+      document.querySelectorAll('[data-admin-key="support.emailText"]').forEach(el => el.textContent = cfg.support.email);
+      document.querySelectorAll('[data-admin-link="landing"]').forEach(el => el.href = cfg.auth.landingUrl);
+    })(window.SITE_CONFIG);
+
+    let mode = 'login', method = 'otp', cooldown = 0;
+    function switchMode(next) {
+      mode = next;
+      const isReg = mode === 'register';
+      document.getElementById('tabLogin').classList.toggle('active', !isReg);
+      document.getElementById('tabRegister').classList.toggle('active', isReg);
+      document.getElementById('nameField').classList.toggle('hidden', !isReg);
+      document.getElementById('confirmField').classList.toggle('hidden', !isReg);
+      document.getElementById('authHeading').textContent = isReg ? 'Create Your Account' : 'Sign In to Your Account';
+      document.getElementById('submitBtn').textContent = isReg ? 'Verify & Create Account' : 'Verify & Login';
+      clearStatus();
+    }
+    function selectMethod(next, el) {
+      method = next;
+      document.querySelectorAll('.method-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('sendOtpBtn').textContent = method === '2fa' ? 'App 2FA' : 'Send OTP';
+    }
+    function togglePw(id, btn) {
+      const inp = document.getElementById(id);
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Hide' : 'Show';
+    }
+    function showStatus(type, text) {
+      const b = document.getElementById('statusMsg');
+      b.className = `status-msg show ${type}`;
+      b.textContent = text;
+    }
+    function clearStatus() { const b = document.getElementById('statusMsg'); b.className = 'status-msg'; b.textContent = ''; }
+    function sendCode() {
+      if (cooldown > 0) return;
+      const email = document.getElementById('email').value.trim();
+      const mobile = document.getElementById('mobile').value.trim();
+      if (!email || mobile.replace(/\D/g,'').length < 7) return showStatus('err', 'Enter both email and mobile number first.');
+      if (method === '2fa') return showStatus('ok', 'Enter the 6-digit code from your authenticator app.');
+      showStatus('ok', `OTP sent to ${email} and ${document.getElementById('countryCode').value} ${mobile}.`);
+      cooldown = 30;
+      const btn = document.getElementById('sendOtpBtn');
+      const t = setInterval(() => { cooldown--; btn.textContent = cooldown > 0 ? `${cooldown}s` : 'Send OTP'; if (cooldown <= 0) clearInterval(t); }, 1000);
+    }
+    document.getElementById('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const mobile = document.getElementById('mobile').value.trim();
+      const pw = document.getElementById('password').value;
+      const cpw = document.getElementById('confirmPassword').value;
+      const otp = document.getElementById('otpCode').value.trim();
+      if (mode === 'register' && name.length < 2) return showStatus('err', 'Enter your full name.');
+      if (!email.includes('@')) return showStatus('err', 'Enter a valid email.');
+      if (mobile.replace(/\D/g,'').length < 7) return showStatus('err', 'Enter a valid mobile number.');
+      if (pw.length < 8) return showStatus('err', 'Password must be at least 8 characters.');
+      if (mode === 'register' && pw !== cpw) return showStatus('err', 'Passwords do not match.');
+      if (!/^\d{6}$/.test(otp)) return showStatus('err', 'Enter a valid 6-digit code.');
+      showStatus('ok', `${mode === 'register' ? 'Account verified' : 'Login verified'} via ${method.toUpperCase()}. Connect auth backend for ${window.SITE_CONFIG.auth.dashboardUrl}.`);
+    });
+    if (window.location.hash === '#register') switchMode('register');
+  </script>
+</body>
+</html>
