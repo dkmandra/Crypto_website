@@ -37,7 +37,7 @@
     .field { margin-bottom: 13px; }
     label { display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
     .input, .select-code { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: rgba(5,10,22,0.88); color: var(--text-main); font-size: 14px; outline: none; }
-    .phone-row { display: grid; grid-template-columns: 112px 1fr; gap: 8px; }
+    .phone-row { display: grid; grid-template-columns: 116px 1fr; gap: 8px; }
     .pw-wrap { position: relative; display: flex; align-items: center; }
     .pw-wrap .input { padding-right: 54px; }
     .pw-toggle { position: absolute; right: 10px; background: none; border: none; color: var(--teal-light); font-size: 11.5px; font-weight: 700; cursor: pointer; }
@@ -88,13 +88,7 @@
         <div class="field">
           <label for="mobile">Mobile Number</label>
           <div class="phone-row">
-            <select id="countryCode" class="select-code">
-              <option value="+91" selected>🇮🇳 +91</option>
-              <option value="+1">🇺🇸 +1</option>
-              <option value="+44">🇬🇧 +44</option>
-              <option value="+971">🇦🇪 +971</option>
-              <option value="+65">🇸🇬 +65</option>
-            </select>
+            <select id="countryCode" class="select-code" aria-label="Country Flag and Dial Code"></select>
             <input type="tel" id="mobile" class="input" placeholder="10-digit mobile number" required />
           </div>
         </div>
@@ -144,6 +138,74 @@
       document.querySelectorAll('[data-admin-key="support.emailText"]').forEach(el => el.textContent = cfg.support.email);
       document.querySelectorAll('[data-admin-link="landing"]').forEach(el => el.href = cfg.auth.landingUrl);
     })(window.SITE_CONFIG);
+
+    const GLOBAL_COUNTRIES = [
+      ["🇮🇳","+91","India"],["🇺🇸","+1","United States"],["🇬🇧","+44","United Kingdom"],
+      ["🇦🇪","+971","United Arab Emirates"],["🇸🇬","+65","Singapore"],["🇨🇦","+1","Canada"],
+      ["🇦🇺","+61","Australia"],["🇩🇪","+49","Germany"],["🇫🇷","+33","France"],
+      ["🇯🇵","+81","Japan"],["🇰🇷","+82","South Korea"],["🇸🇦","+966","Saudi Arabia"],
+      ["🇶🇦","+974","Qatar"],["🇰🇼","+965","Kuwait"],["🇴🇲","+968","Oman"],
+      ["🇧🇭","+973","Bahrain"],["🇲🇾","+60","Malaysia"],["🇮🇩","+62","Indonesia"],
+      ["🇹🇭","+66","Thailand"],["🇻🇳","+84","Vietnam"],["🇵🇭","+63","Philippines"],
+      ["🇧🇩","+880","Bangladesh"],["🇳🇵","+977","Nepal"],["🇱🇰","+94","Sri Lanka"],
+      ["🇵🇰","+92","Pakistan"],["🇦🇫","+93","Afghanistan"],["🇧🇹","+975","Bhutan"],
+      ["🇲🇻","+960","Maldives"],["🇲🇲","+95","Myanmar"],["🇰🇭","+855","Cambodia"],
+      ["🇱🇦","+856","Laos"],["🇧🇳","+673","Brunei"],["🇹🇼","+886","Taiwan"],
+      ["🇭🇰","+852","Hong Kong"],["🇲🇴","+853","Macau"],["🇨🇳","+86","China"],
+      ["🇲🇳","+976","Mongolia"],["🇰🇿","+7","Kazakhstan"],["🇺🇿","+998","Uzbekistan"],
+      ["🇹🇲","+993","Turkmenistan"],["🇰🇬","+996","Kyrgyzstan"],["🇹🇯","+992","Tajikistan"],
+      ["🇷🇺","+7","Russia"],["🇺🇦","+380","Ukraine"],["🇧🇾","+375","Belarus"],
+      ["🇵🇱","+48","Poland"],["🇮🇹","+39","Italy"],["🇪🇸","+34","Spain"],
+      ["🇳🇱","+31","Netherlands"],["🇧🇪","+32","Belgium"],["🇨🇭","+41","Switzerland"],
+      ["🇦🇹","+43","Austria"],["🇸🇪","+46","Sweden"],["🇳🇴","+47","Norway"],
+      ["🇩🇰","+45","Denmark"],["🇫🇮","+358","Finland"],["🇮🇪","+353","Ireland"],
+      ["🇵🇹","+351","Portugal"],["🇬🇷","+30","Greece"],["🇹🇷","+90","Turkey"],
+      ["🇮🇱","+972","Israel"],["🇯🇴","+962","Jordan"],["🇱🇧","+961","Lebanon"],
+      ["🇮🇶","+964","Iraq"],["🇮🇷","+98","Iran"],["🇾🇪","+967","Yemen"],
+      ["🇪🇬","+20","Egypt"],["🇿🇦","+27","South Africa"],["🇳🇬","+234","Nigeria"],
+      ["🇰🇪","+254","Kenya"],["🇬🇭","+233","Ghana"],["🇪🇹","+251","Ethiopia"],
+      ["🇹🇿","+255","Tanzania"],["🇺🇬","+256","Uganda"],["🇲🇦","+212","Morocco"],
+      ["🇩🇿","+213","Algeria"],["🇹🇳","+216","Tunisia"],["🇱🇾","+218","Libya"],
+      ["🇸🇩","+249","Sudan"],["🇸🇳","+221","Senegal"],["🇨🇮","+225","Ivory Coast"],
+      ["🇨🇲","+237","Cameroon"],["🇿🇼","+263","Zimbabwe"],["🇿🇲","+260","Zambia"],
+      ["🇲🇺","+230","Mauritius"],["🇧🇷","+55","Brazil"],["🇲🇽","+52","Mexico"],
+      ["🇦🇷","+54","Argentina"],["🇨🇴","+57","Colombia"],["🇨🇱","+56","Chile"],
+      ["🇵🇪","+51","Peru"],["🇻🇪","+58","Venezuela"],["🇪🇨","+593","Ecuador"],
+      ["🇧🇴","+591","Bolivia"],["🇵🇾","+595","Paraguay"],["🇺🇾","+598","Uruguay"],
+      ["🇨🇷","+506","Costa Rica"],["🇵🇦","+507","Panama"],["🇬🇹","+502","Guatemala"],
+      ["🇩🇴","+1","Dominican Republic"],["🇯🇲","+1","Jamaica"],["🇹🇹","+1","Trinidad & Tobago"],
+      ["🇳🇿","+64","New Zealand"],["🇫🇯","+679","Fiji"],["🇵🇬","+675","Papua New Guinea"],
+      ["🇨🇿","+420","Czech Republic"],["🇸🇰","+421","Slovakia"],["🇭🇺","+36","Hungary"],
+      ["🇷🇴","+40","Romania"],["🇧🇬","+359","Bulgaria"],["🇭🇷","+385","Croatia"],
+      ["🇷🇸","+381","Serbia"],["🇸🇮","+386","Slovenia"],["🇧🇦","+387","Bosnia"],
+      ["🇦🇱","+355","Albania"],["🇲🇰","+389","North Macedonia"],["🇲🇪","+382","Montenegro"],
+      ["🇱🇹","+370","Lithuania"],["🇱🇻","+371","Latvia"],["🇪🇪","+372","Estonia"],
+      ["🇮🇸","+354","Iceland"],["🇱🇺","+352","Luxembourg"],["🇲🇹","+356","Malta"],
+      ["🇨🇾","+357","Cyprus"],["🇬🇪","+995","Georgia"],["🇦🇲","+374","Armenia"],
+      ["🇦🇿","+994","Azerbaijan"]
+    ];
+
+    (function initGlobalCountries() {
+      const sel = document.getElementById('countryCode');
+      if (!sel) return;
+      const setCompact = () => Array.from(sel.options).forEach(o => { o.textContent = `${o.dataset.flag} ${o.value}`; });
+      const setExpanded = () => Array.from(sel.options).forEach(o => { o.textContent = `${o.dataset.flag} ${o.dataset.name} (${o.value})`; });
+
+      GLOBAL_COUNTRIES.forEach(([flag, code, name], idx) => {
+        const opt = document.createElement('option');
+        opt.value = code;
+        opt.dataset.flag = flag;
+        opt.dataset.name = name;
+        opt.textContent = `${flag} ${code}`;
+        if (idx === 0) opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      sel.addEventListener('focus', setExpanded);
+      sel.addEventListener('mousedown', setExpanded);
+      sel.addEventListener('blur', setCompact);
+      sel.addEventListener('change', () => { setCompact(); sel.blur(); });
+    })();
 
     let mode = 'login', method = 'otp', cooldown = 0;
     function switchMode(next) {
