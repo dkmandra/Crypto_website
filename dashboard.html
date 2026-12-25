@@ -10,27 +10,25 @@
   <style>
     :root {
       --bg-base: #03060d;
-      --bg-elevated: rgba(9, 15, 29, 0.82);
-      --glass: rgba(13, 22, 41, 0.68);
-      --glass-strong: rgba(10, 17, 33, 0.92);
+      --glass: rgba(13, 22, 41, 0.72);
+      --glass-dark: rgba(7, 13, 26, 0.92);
       --border: rgba(255, 255, 255, 0.08);
-      --border-gold: rgba(245, 158, 11, 0.35);
-      --border-teal: rgba(20, 184, 166, 0.35);
+      --border-gold: rgba(245, 158, 11, 0.38);
+      --border-teal: rgba(20, 184, 166, 0.38);
       --gold: #f59e0b;
       --gold-light: #fbbf24;
       --gold-soft: rgba(245, 158, 11, 0.14);
       --teal: #14b8a6;
       --teal-light: #2dd4bf;
       --teal-soft: rgba(20, 184, 166, 0.14);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.14);
       --green: #10b981;
       --green-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --radius-lg: 18px;
       --radius-md: 13px;
-      --radius-sm: 9px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -44,7 +42,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 3D Perspective Wireframe Grid + Ambient Glow */
+    /* 3D Perspective Wireframe Background */
     .bg-stage {
       position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
       background:
@@ -55,87 +53,72 @@
     .wireframe-grid {
       position: absolute; inset: -40% -30% -10% -30%;
       background-image:
-        linear-gradient(rgba(45, 212, 191, 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+        linear-gradient(rgba(45, 212, 191, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(45, 212, 191, 0.055) 1px, transparent 1px);
       background-size: 38px 38px;
       transform: perspective(520px) rotateX(62deg);
       transform-origin: center top;
-      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.18) 55%, transparent 92%);
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.18) 55%, transparent 92%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.16) 55%, transparent 92%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.16) 55%, transparent 92%);
       animation: gridDrift 22s linear infinite;
     }
-    @keyframes gridDrift {
-      from { background-position: 0 0; }
-      to { background-position: 0 76px; }
-    }
+    @keyframes gridDrift { from { background-position: 0 0; } to { background-position: 0 76px; } }
 
-    /* Live Profit Notification Toast */
+    /* Live Toast */
     .live-toast {
-      position: fixed; top: 68px; left: 50%; transform: translate(-50%, -18px);
-      z-index: 90; width: calc(100% - 28px); max-width: 420px;
-      background: rgba(8, 16, 31, 0.96);
-      border: 1px solid var(--border-teal);
-      backdrop-filter: blur(16px);
-      border-radius: 14px; padding: 10px 13px;
+      position: fixed; top: 14px; left: 50%; transform: translate(-50%, -20px);
+      z-index: 120; width: calc(100% - 28px); max-width: 420px;
+      background: rgba(8, 16, 31, 0.96); border: 1px solid var(--border-teal);
+      backdrop-filter: blur(16px); border-radius: 14px; padding: 10px 13px;
       display: flex; align-items: center; gap: 10px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
-      opacity: 0; pointer-events: none; transition: 0.3s ease;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.7);
+      opacity: 0; pointer-events: none; transition: 0.28s ease;
     }
     .live-toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
-    .toast-dot {
-      width: 9px; height: 9px; border-radius: 50%; background: var(--teal-light);
-      box-shadow: 0 0 10px var(--teal-light); flex-shrink: 0;
-    }
+    .toast-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--teal-light); box-shadow: 0 0 10px var(--teal-light); flex-shrink: 0; }
     .toast-body { font-size: 12px; line-height: 1.35; color: #e2e8f0; flex: 1; }
     .toast-body strong { color: var(--gold-light); }
 
-    /* Sticky Top Header */
-    header {
+    /* Home-Only Visibility Helper */
+    .home-only { display: block; }
+    body.not-home .home-only { display: none !important; }
+
+    /* Sticky Top Header (HOME ONLY) */
+    header.home-header {
       position: sticky; top: 0; z-index: 40;
-      background: rgba(3, 6, 13, 0.88);
-      backdrop-filter: blur(18px);
+      background: rgba(3, 6, 13, 0.88); backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
       max-width: 560px; margin: 0 auto; padding: 9px 12px;
       display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px;
     }
-
-    /* 360 Rotating Logo */
-    .brand {
-      display: inline-flex; align-items: center; gap: 7px;
-      text-decoration: none; color: var(--text-main);
-    }
+    .brand { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; color: var(--text-main); }
     .logo-3d {
       width: 28px; height: 28px; border-radius: 8px;
       background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(20,184,166,0.2));
-      border: 1.5px solid var(--gold);
-      display: grid; place-items: center; flex-shrink: 0;
+      border: 1.5px solid var(--gold); display: grid; place-items: center; flex-shrink: 0;
       font-size: 10px; font-weight: 800; color: var(--gold-light);
-      box-shadow: 0 0 14px rgba(245, 158, 11, 0.25);
+      box-shadow: 0 0 14px rgba(245,158,11,0.25);
       animation: rotate360 9s linear infinite;
     }
-    @keyframes rotate360 {
-      0% { transform: perspective(200px) rotateY(0deg); }
-      100% { transform: perspective(200px) rotateY(360deg); }
-    }
-    .brand-name { font-size: 12.5px; font-weight: 800; letter-spacing: 0.2px; white-space: nowrap; }
+    @keyframes rotate360 { 0% { transform: perspective(200px) rotateY(0deg); } 100% { transform: perspective(200px) rotateY(360deg); } }
+    .brand-name { font-size: 12.5px; font-weight: 800; white-space: nowrap; }
     .brand-name span { color: var(--gold-light); }
 
-    /* Center Balance Pill + Eye + '+' */
     .balance-pill {
       display: inline-flex; align-items: center; gap: 6px;
       background: linear-gradient(180deg, rgba(16, 26, 48, 0.96), rgba(9, 15, 29, 0.96));
-      border: 1px solid var(--border-gold);
-      border-radius: 999px; padding: 4px 5px 4px 10px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+      border: 1px solid var(--border-gold); border-radius: 999px;
+      padding: 4px 5px 4px 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
     }
-    .bal-group { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; }
+    .bal-group { display: flex; flex-direction: column; line-height: 1.05; }
     .bal-lbl { font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
     .bal-val { font-size: 13px; font-weight: 800; color: var(--gold-light); font-variant-numeric: tabular-nums; }
     .eye-btn {
       width: 24px; height: 24px; border-radius: 50%; border: none;
-      background: rgba(255,255,255,0.05); color: var(--text-muted);
+      background: rgba(255,255,255,0.06); color: var(--text-muted);
       display: grid; place-items: center; cursor: pointer;
     }
     .eye-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
@@ -144,10 +127,8 @@
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
       color: #04070f; font-size: 17px; font-weight: 800; line-height: 1;
       display: grid; place-items: center; cursor: pointer;
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
     }
 
-    /* Header Right Icons: Bell + Support */
     .header-actions { justify-self: end; display: flex; align-items: center; gap: 6px; }
     .icon-btn {
       position: relative; width: 32px; height: 32px; border-radius: 10px;
@@ -160,7 +141,7 @@
       border-radius: 50%; background: var(--gold-light); box-shadow: 0 0 8px var(--gold);
     }
 
-    /* Slide Notice Bar */
+    /* Slide Notice (HOME ONLY) */
     .notice-wrap { max-width: 560px; margin: 10px auto 0; padding: 0 12px; position: relative; z-index: 10; }
     .notice-bar {
       display: flex; align-items: center; gap: 8px;
@@ -169,146 +150,272 @@
       padding: 7px 11px; overflow: hidden;
     }
     .notice-tag {
-      background: var(--gold-soft); color: var(--gold-light);
-      border: 1px solid var(--border-gold);
+      background: var(--gold-soft); color: var(--gold-light); border: 1px solid var(--border-gold);
       font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 6px; flex-shrink: 0;
     }
     .notice-track { overflow: hidden; white-space: nowrap; flex: 1; }
-    .notice-text {
-      display: inline-block; font-size: 11.5px; color: #e2e8f0;
-      padding-left: 100%; animation: marquee 22s linear infinite;
-    }
+    .notice-text { display: inline-block; font-size: 11.5px; color: #e2e8f0; padding-left: 100%; animation: marquee 22s linear infinite; }
     @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-    /* Main Content Area */
-    main {
+    /* Compact Subpage Header for Non-Home Tabs */
+    .subpage-head {
+      display: none; max-width: 560px; margin: 0 auto; padding: 14px 14px 4px;
       position: relative; z-index: 10;
-      max-width: 560px; margin: 0 auto;
-      padding: 12px 12px 88px;
     }
+    body.not-home .subpage-head { display: flex; align-items: center; justify-content: space-between; }
+    .subpage-title { font-size: 18px; font-weight: 800; letter-spacing: -0.2px; }
+
+    /* Main Layout */
+    main { position: relative; z-index: 10; max-width: 560px; margin: 0 auto; padding: 12px 12px 92px; }
     .tab-panel { display: none; animation: fadeIn 0.22s ease; }
     .tab-panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Glass Cards */
+    /* Cards */
     .card {
       background: var(--glass); backdrop-filter: blur(14px);
       border: 1px solid var(--border); border-radius: var(--radius-lg);
       padding: 14px; margin-bottom: 12px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.05);
     }
     .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .card-title { font-size: 14px; font-weight: 800; color: var(--text-main); }
+    .card-title { font-size: 14px; font-weight: 800; }
     .card-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
 
-    /* Home 2x2 Grid */
+    /* Home KPI Grid */
     .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .kpi-card {
-      background: linear-gradient(160deg, rgba(16, 26, 48, 0.88), rgba(7, 13, 26, 0.92));
-      border: 1px solid var(--border); border-radius: 16px; padding: 13px;
-      position: relative; overflow: hidden;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
-    }
-    .kpi-card::after {
-      content: ""; position: absolute; top: -22px; right: -22px; width: 64px; height: 64px;
-      border-radius: 50%; background: radial-gradient(circle, rgba(245,158,11,0.12), transparent 70%);
-      pointer-events: none;
+      background: linear-gradient(160deg, rgba(16, 26, 48, 0.9), rgba(7, 13, 26, 0.94));
+      border: 1px solid var(--border); border-radius: 16px; padding: 13px; position: relative; overflow: hidden;
     }
     .kpi-label { font-size: 11px; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; }
-    .kpi-val { font-size: 17px; font-weight: 800; color: var(--text-main); font-variant-numeric: tabular-nums; }
+    .kpi-val { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .kpi-val.gold { color: var(--gold-light); }
     .kpi-val.teal { color: var(--teal-light); }
     .countdown-chip {
-      margin-top: 7px; display: inline-flex; align-items: center; gap: 5px;
-      font-size: 10.5px; font-weight: 700; color: var(--teal-light);
+      margin-top: 7px; display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10px; font-weight: 700; color: var(--teal-light);
       background: var(--teal-soft); border: 1px solid var(--border-teal);
       padding: 3px 7px; border-radius: 7px; font-variant-numeric: tabular-nums;
     }
     .kpi-meta { margin-top: 6px; font-size: 10.5px; color: var(--text-muted); }
+    .prog-track { width: 100%; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 7px; }
+    .prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--teal), var(--gold-light)); transition: width 0.4s ease; }
 
-    /* Progress Bar */
-    .prog-track {
-      width: 100%; height: 7px; border-radius: 999px;
-      background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 8px;
-    }
-    .prog-fill {
-      height: 100%; border-radius: 999px;
-      background: linear-gradient(90deg, var(--teal), var(--gold-light));
-      transition: width 0.4s ease;
-    }
-
-    /* Quick Actions Row */
+    /* Quick Actions */
     .qa-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
     .qa-btn {
-      background: var(--glass); border: 1px solid var(--border);
-      border-radius: 13px; padding: 10px 6px;
+      background: var(--glass); border: 1px solid var(--border); border-radius: 13px; padding: 10px 6px;
       display: flex; flex-direction: column; align-items: center; gap: 5px;
       color: var(--text-main); font-size: 11px; font-weight: 700; cursor: pointer;
     }
-    .qa-icon {
-      width: 30px; height: 30px; border-radius: 9px;
-      background: var(--gold-soft); color: var(--gold-light);
-      display: grid; place-items: center;
-    }
+    .qa-icon { width: 30px; height: 30px; border-radius: 9px; background: var(--gold-soft); color: var(--gold-light); display: grid; place-items: center; }
     .qa-btn:nth-child(even) .qa-icon { background: var(--teal-soft); color: var(--teal-light); }
     .qa-icon svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
 
-    /* Live Crypto Prices */
-    .crypto-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    /* Thin Right-to-Left Live Crypto Ticker Strip */
+    .ticker-strip {
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(90deg, rgba(10, 19, 36, 0.94), rgba(14, 26, 48, 0.92));
+      border: 1px solid var(--border-gold); border-radius: 12px;
+      padding: 8px 10px; margin-bottom: 12px; overflow: hidden;
     }
-    .crypto-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .coin-left { display: flex; align-items: center; gap: 9px; }
-    .coin-badge {
-      width: 30px; height: 30px; border-radius: 9px;
-      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
-      display: grid; place-items: center; font-size: 11px; font-weight: 800; color: var(--gold-light);
+    .ticker-live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 8px var(--green); flex-shrink: 0;
     }
-    .coin-sym { font-size: 13px; font-weight: 700; }
-    .coin-name { font-size: 10.5px; color: var(--text-muted); }
-    .coin-right { text-align: right; font-variant-numeric: tabular-nums; }
-    .coin-price { font-size: 13px; font-weight: 700; }
-    .coin-chg { font-size: 10.5px; font-weight: 700; }
+    .ticker-viewport { overflow: hidden; flex: 1; white-space: nowrap; }
+    .ticker-track {
+      display: inline-flex; align-items: center; gap: 18px;
+      animation: tickerRTL 24s linear infinite;
+    }
+    @keyframes tickerRTL {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .tick-item { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .tick-sym { color: var(--gold-light); }
     .up { color: var(--green); }
     .down { color: var(--danger); }
 
-    /* Segmented Switch Tabs (Plans) */
+    /* Recent Platform Activity (Home Bottom Content) */
+    .activity-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12px;
+    }
+    .activity-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .act-left { display: flex; align-items: center; gap: 9px; }
+    .act-ico {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: var(--teal-soft); color: var(--teal-light);
+      display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0;
+    }
+    .act-ico.gold { background: var(--gold-soft); color: var(--gold-light); }
+
+    /* Segmented Tabs (Plans) */
     .seg-tabs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-      background: rgba(6, 11, 22, 0.9); border: 1px solid var(--border);
+      background: rgba(6, 11, 22, 0.92); border: 1px solid var(--border);
       border-radius: 12px; padding: 4px; margin-bottom: 12px;
     }
     .seg-btn {
       padding: 9px; border-radius: 9px; border: none; background: transparent;
       color: var(--text-muted); font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
-    .seg-btn.active {
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      color: #04070f;
-    }
+    .seg-btn.active { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #04070f; }
 
-    /* Plan Card */
+    /* Upgraded Premium Plan Cards with Metallic Rank Badges */
     .plan-card {
-      background: linear-gradient(165deg, rgba(16, 27, 50, 0.85), rgba(8, 14, 28, 0.92));
-      border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 11px;
+      position: relative; overflow: hidden; border-radius: 18px; padding: 15px; margin-bottom: 13px;
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.48), inset 0 1px 0 rgba(255,255,255,0.08);
     }
-    .plan-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .plan-name { font-size: 15px; font-weight: 800; }
-    .plan-rate {
-      font-size: 12px; font-weight: 800; color: var(--gold-light);
-      background: var(--gold-soft); border: 1px solid var(--border-gold);
-      padding: 4px 9px; border-radius: 999px;
+    .plan-card::before {
+      content: ""; position: absolute; top: -40px; right: -40px; width: 130px; height: 130px;
+      border-radius: 50%; filter: blur(18px); opacity: 0.25; pointer-events: none;
     }
+    .plan-bronze { background: linear-gradient(155deg, rgba(46, 29, 18, 0.92), rgba(10, 14, 24, 0.96)); border-color: rgba(217, 119, 6, 0.42); }
+    .plan-bronze::before { background: #d97706; }
+    .plan-silver { background: linear-gradient(155deg, rgba(30, 41, 59, 0.92), rgba(9, 14, 26, 0.96)); border-color: rgba(148, 163, 184, 0.45); }
+    .plan-silver::before { background: #cbd5e1; }
+    .plan-gold { background: linear-gradient(155deg, rgba(52, 37, 10, 0.94), rgba(10, 15, 28, 0.96)); border-color: rgba(251, 191, 36, 0.52); }
+    .plan-gold::before { background: #fbbf24; }
+    .plan-vip { background: linear-gradient(155deg, rgba(16, 48, 56, 0.94), rgba(18, 12, 38, 0.96)); border-color: rgba(45, 212, 191, 0.55); }
+    .plan-vip::before { background: #2dd4bf; }
+
+    .rank-ribbon {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+      letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 9px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+    }
+    .rank-ribbon svg { width: 13px; height: 13px; fill: currentColor; }
+    .rb-bronze { background: linear-gradient(135deg, #f59e0b, #92400e); color: #fff7ed; }
+    .rb-silver { background: linear-gradient(135deg, #f1f5f9, #64748b); color: #0f172a; }
+    .rb-gold { background: linear-gradient(135deg, #fef08a, #d97706); color: #1c1917; }
+    .rb-vip { background: linear-gradient(135deg, #5eead4, #3b82f6); color: #04101c; }
+
+    .plan-top { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 11px; }
+    .plan-name { font-size: 16px; font-weight: 800; }
+    .plan-rate { font-size: 18px; font-weight: 800; color: var(--gold-light); line-height: 1; }
+    .plan-rate small { display: block; font-size: 9.5px; font-weight: 600; color: var(--text-muted); text-align: right; margin-top: 2px; }
     .plan-specs {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      background: rgba(4, 8, 18, 0.65); border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 11px; padding: 10px; margin-bottom: 11px;
+      background: rgba(3, 7, 16, 0.62); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px; padding: 10px; margin-bottom: 12px;
     }
-    .spec-k { font-size: 10.5px; color: var(--text-muted); }
+    .spec-k { font-size: 10px; color: var(--text-muted); }
     .spec-v { font-size: 12.5px; font-weight: 700; margin-top: 2px; }
 
-    /* Buttons & Inputs */
+    /* Promotion: QR + Compact Social Icons + Clickable Levels */
+    .ref-hero-row { display: flex; gap: 11px; align-items: center; margin-top: 10px; }
+    .mini-qr {
+      width: 78px; height: 78px; background: #fff; border-radius: 11px;
+      padding: 5px; flex-shrink: 0; display: grid; place-items: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+    .social-icon-row { display: flex; align-items: center; gap: 10px; margin-top: 11px; }
+    .soc-circle {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06); color: var(--text-main);
+      display: grid; place-items: center; cursor: pointer; transition: 0.2s;
+    }
+    .soc-circle:active { transform: scale(0.92); }
+    .soc-circle svg { width: 18px; height: 18px; fill: currentColor; }
+    .soc-wa { color: #25d366; border-color: rgba(37, 211, 102, 0.35); background: rgba(37, 211, 102, 0.12); }
+    .soc-tg { color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.12); }
+    .soc-x  { color: #f8fafc; border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); }
+    .soc-fb { color: #60a5fa; border-color: rgba(96, 165, 250, 0.35); background: rgba(96, 165, 250, 0.12); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-mini {
+      background: rgba(5, 10, 22, 0.85); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 6px; text-align: center;
+    }
+    .stat-mini.clickable { cursor: pointer; border-color: var(--border-teal); }
+    .stat-mini-v { font-size: 15px; font-weight: 800; color: var(--gold-light); }
+    .stat-mini-k { font-size: 10px; color: var(--text-muted); margin-top: 3px; }
+
+    .level-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 8px; border-radius: 10px; cursor: pointer;
+      border-bottom: 1px solid rgba(255,255,255,0.05); transition: background 0.15s;
+    }
+    .level-row:active { background: rgba(255,255,255,0.05); }
+    .level-row:last-child { border-bottom: none; }
+
+    /* ================= MY ACCOUNT (BINANCE-STYLE CLEAN APP UI) ================= */
+    .profile-hero {
+      background: linear-gradient(150deg, rgba(16, 28, 52, 0.92), rgba(7, 13, 26, 0.95));
+      border: 1px solid var(--border-gold); border-radius: 18px; padding: 14px; margin-bottom: 10px;
+    }
+    .prof-top { display: flex; align-items: center; gap: 12px; }
+    .avatar-wrap { position: relative; width: 56px; height: 56px; flex-shrink: 0; cursor: pointer; }
+    .avatar-img {
+      width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--gold-light); background: #0f172a;
+      display: grid; place-items: center; font-size: 18px; font-weight: 800; color: var(--gold-light);
+    }
+    .avatar-cam {
+      position: absolute; bottom: -2px; right: -2px; width: 21px; height: 21px;
+      border-radius: 50%; background: var(--gold-light); color: #04070f;
+      border: 2px solid #070d1a; display: grid; place-items: center;
+    }
+    .avatar-cam svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 2.4; }
+    .prof-info { flex: 1; min-width: 0; }
+    .prof-name { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .prof-meta-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 3px; font-size: 11.5px; color: var(--text-muted); }
+    .inline-ico-btn {
+      background: rgba(255,255,255,0.08); border: none; color: var(--teal-light);
+      width: 22px; height: 22px; border-radius: 6px; display: inline-grid; place-items: center; cursor: pointer;
+      vertical-align: middle;
+    }
+    .inline-ico-btn svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+
+    /* Thin Total Balance Strip */
+    .bal-strip {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(9, 16, 32, 0.92); border: 1px solid var(--border);
+      border-radius: 13px; padding: 11px 14px; margin-bottom: 10px;
+    }
+    .bal-strip-lbl { font-size: 12.5px; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 7px; }
+    .bal-strip-amt { font-size: 18px; font-weight: 800; color: var(--gold-light); font-variant-numeric: tabular-nums; }
+
+    /* Side-by-Side Deposit | Swap | Withdraw */
+    .wallet-btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .w-act-btn {
+      padding: 11px 6px; border-radius: 12px; border: none; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    .w-dep { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #04070f; }
+    .w-swap { background: var(--teal-soft); border: 1px solid var(--border-teal); color: var(--teal-light); }
+    .w-wd { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: var(--text-main); }
+
+    /* Clean Serial App Menu */
+    .app-menu {
+      background: var(--glass); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; margin-bottom: 14px;
+    }
+    .menu-row {
+      width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 14px; color: var(--text-main); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
+    }
+    .menu-row:last-child { border-bottom: none; }
+    .menu-row:active { background: rgba(255,255,255,0.04); }
+    .menu-left { display: flex; align-items: center; gap: 11px; }
+    .menu-ico {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: rgba(255,255,255,0.06); color: var(--gold-light);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .menu-row:nth-child(even) .menu-ico { color: var(--teal-light); }
+    .menu-ico svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .menu-txt { font-size: 13.5px; font-weight: 700; }
+    .menu-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+    .menu-right { display: flex; align-items: center; gap: 7px; color: var(--text-muted); font-size: 15px; font-weight: 700; }
+
+    /* Shared UI Controls */
     .btn {
       width: 100%; padding: 11px 14px; border-radius: 11px; border: none;
       font-size: 13px; font-weight: 800; cursor: pointer;
@@ -318,44 +425,26 @@
     .btn-teal { background: var(--teal-soft); border: 1px solid var(--border-teal); color: var(--teal-light); }
     .btn-ghost { background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text-main); }
     .btn-danger { background: var(--danger-soft); border: 1px solid rgba(239,68,68,0.35); color: #fca5a5; }
-    .btn-sm { width: auto; padding: 6px 11px; font-size: 11.5px; border-radius: 8px; }
+    .btn-sm { width: auto; padding: 6px 10px; font-size: 11px; border-radius: 8px; }
 
     .input, .select {
       width: 100%; padding: 10px 12px; border-radius: 10px;
       border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(4, 8, 18, 0.92); color: var(--text-main);
+      background: rgba(4, 8, 18, 0.94); color: var(--text-main);
       font-size: 13px; outline: none; margin-bottom: 9px;
     }
     .input:focus, .select:focus { border-color: var(--teal-light); }
     .inline-row { display: flex; gap: 8px; align-items: center; }
     .inline-row .input { margin-bottom: 0; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
-    /* Badges */
     .badge {
       display: inline-flex; align-items: center; gap: 4px;
-      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
       background: var(--teal-soft); color: var(--teal-light); border: 1px solid var(--border-teal);
     }
     .badge.gold { background: var(--gold-soft); color: var(--gold-light); border-color: var(--border-gold); }
     .badge.green { background: var(--green-soft); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
     .badge.danger { background: var(--danger-soft); color: #fca5a5; border-color: rgba(239,68,68,0.35); }
-
-    /* Promotion: Social Share & Level List */
-    .social-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-    .social-btn {
-      padding: 9px 6px; border-radius: 10px; border: 1px solid var(--border);
-      background: rgba(255,255,255,0.05); color: var(--text-main);
-      font-size: 11px; font-weight: 700; cursor: pointer; text-align: center;
-    }
-    .stat-mini {
-      background: rgba(5, 10, 22, 0.8); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 8px; text-align: center;
-    }
-    .stat-mini.clickable { cursor: pointer; border-color: var(--border-teal); }
-    .stat-mini-v { font-size: 15px; font-weight: 800; color: var(--gold-light); }
-    .stat-mini-k { font-size: 10px; color: var(--text-muted); margin-top: 3px; }
 
     .list-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -364,22 +453,14 @@
     .list-row:last-child { border-bottom: none; padding-bottom: 0; }
     .list-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-    /* Toggle Switch */
     .switch-wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .switch { position: relative; width: 42px; height: 24px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute; inset: 0; border-radius: 999px; cursor: pointer;
-      background: rgba(255,255,255,0.14); transition: 0.25s;
-    }
-    .slider::before {
-      content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px;
-      border-radius: 50%; background: #fff; transition: 0.25s;
-    }
+    .slider { position: absolute; inset: 0; border-radius: 999px; cursor: pointer; background: rgba(255,255,255,0.14); transition: 0.25s; }
+    .slider::before { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: 0.25s; }
     .switch input:checked + .slider { background: var(--teal); }
     .switch input:checked + .slider::before { transform: translateX(18px); }
 
-    /* Filter Chips (Transaction History) */
     .chip-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
     .chip {
       padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
@@ -388,10 +469,16 @@
     }
     .chip.active { background: var(--gold-soft); border-color: var(--border-gold); color: var(--gold-light); }
 
-    /* 4-Tab Sticky Bottom Navigation */
+    .preview-box {
+      background: rgba(4, 9, 20, 0.88); border: 1px solid var(--border-teal);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 12px;
+    }
+    .preview-line { display: flex; justify-content: space-between; padding: 3px 0; }
+
+    /* Sticky 4-Tab Bottom Navigation */
     nav.footer-nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
-      background: rgba(3, 6, 13, 0.94); backdrop-filter: blur(18px);
+      background: rgba(3, 6, 13, 0.95); backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
       padding-bottom: env(safe-area-inset-bottom);
     }
@@ -404,63 +491,108 @@
     .nav-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; }
     .nav-btn.active { color: var(--gold-light); }
 
-    /* Modals / Drawers */
+    /* Modals & Full-Screen Special Offer Overlay */
     .modal-bg {
-      position: fixed; inset: 0; z-index: 70;
-      background: rgba(2, 4, 10, 0.8); backdrop-filter: blur(8px);
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(2, 4, 10, 0.84); backdrop-filter: blur(8px);
       display: none; place-items: center; padding: 14px;
     }
     .modal-bg.open { display: grid; }
     .modal-box {
-      width: 100%; max-width: 420px; max-height: 86vh; overflow-y: auto;
+      width: 100%; max-width: 430px; max-height: 86vh; overflow-y: auto;
       background: #091122; border: 1px solid var(--border-gold);
       border-radius: 18px; padding: 16px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.78);
     }
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .close-btn {
-      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
-      background: rgba(255,255,255,0.05); color: var(--text-muted); font-size: 18px; cursor: pointer;
+      width: 30px; height: 30px; border-radius: 9px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06); color: var(--text-main); font-size: 18px; cursor: pointer;
+      display: grid; place-items: center;
     }
-    .qr-box {
-      width: 148px; height: 148px; margin: 8px auto 10px; padding: 10px;
-      background: #fff; border-radius: 14px; display: grid; place-items: center;
+    .qr-box { width: 148px; height: 148px; margin: 8px auto 10px; padding: 10px; background: #fff; border-radius: 14px; display: grid; place-items: center; }
+
+    /* Full-Screen Special Offer Popup (Home) */
+    .offer-overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(2, 5, 12, 0.92); backdrop-filter: blur(12px);
+      display: none; place-items: center; padding: 18px;
     }
-    .preview-box {
-      background: rgba(4, 9, 20, 0.85); border: 1px solid var(--border-teal);
-      border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 12px;
+    .offer-overlay.open { display: grid; }
+    .offer-card {
+      position: relative; width: 100%; max-width: 400px;
+      background: linear-gradient(160deg, #13213e, #060b16);
+      border: 1.5px solid var(--gold-light); border-radius: 22px; overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.85), 0 0 40px rgba(245,158,11,0.22);
     }
-    .preview-line { display: flex; justify-content: space-between; padding: 3px 0; }
+    .offer-close {
+      position: absolute; top: 12px; right: 12px; z-index: 5;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(3, 6, 13, 0.8); border: 1px solid rgba(255,255,255,0.25);
+      color: #fff; font-size: 20px; line-height: 1; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .offer-banner {
+      height: 185px; width: 100%; position: relative;
+      background: radial-gradient(circle at 25% 25%, rgba(251,191,36,0.38), transparent 55%),
+                  radial-gradient(circle at 80% 70%, rgba(20,184,166,0.35), transparent 55%),
+                  linear-gradient(135deg, #0f1b33, #050a14);
+      display: grid; place-items: center; overflow: hidden;
+    }
+    .offer-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .offer-body { padding: 18px; text-align: center; }
+    .offer-title { font-size: 19px; font-weight: 800; color: var(--gold-light); margin: 8px 0 6px; }
+    .offer-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.5; margin-bottom: 14px; }
+
+    /* Swap Flip Button */
+    .swap-flip-wrap { display: flex; justify-content: center; margin: -4px 0 6px; }
+    .swap-flip-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--gold-soft); border: 1px solid var(--border-gold);
+      color: var(--gold-light); font-size: 16px; font-weight: 800; cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <div class="bg-stage" aria-hidden="true">
-    <div class="wireframe-grid"></div>
-  </div>
+  <div class="bg-stage" aria-hidden="true"><div class="wireframe-grid"></div></div>
 
-  <!-- Live Profit / Event Notification Toast -->
+  <!-- Live Notification Toast -->
   <div class="live-toast" id="liveToast" role="status" aria-live="polite">
     <span class="toast-dot"></span>
-    <div class="toast-body" id="liveToastMsg">Daily profit cycle active.</div>
+    <div class="toast-body" id="liveToastMsg">Welcome to COINGROW365.</div>
   </div>
 
-  <!-- TOP HEADER -->
-  <header>
+  <!-- FULL-SCREEN SPECIAL OFFER POPUP (HOME ONLY, ADMIN CONTROLLED) -->
+  <div class="offer-overlay" id="specialOfferOverlay">
+    <div class="offer-card">
+      <button type="button" class="offer-close" onclick="closeOffer()" aria-label="Close Offer">&times;</button>
+      <div class="offer-banner" id="offerMediaBox"></div>
+      <div class="offer-body">
+        <span class="badge gold" id="offerBadge">LIMITED SPECIAL OFFER</span>
+        <div class="offer-title" id="offerTitle">Festival Staking Bonus +5%</div>
+        <div class="offer-desc" id="offerDesc">Activate any USDT Staking Plan this week and receive an instant 5% bonus credited directly to your yield wallet.</div>
+        <a href="#" id="offerCta" class="btn btn-gold" style="text-decoration:none;" onclick="handleOfferCta(event)">Claim Offer Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP HEADER (VISIBLE ONLY ON HOME TAB) -->
+  <header class="home-header home-only">
     <div class="header-inner">
       <a href="index.html" class="brand" data-admin-key="brand.homeUrl">
         <span class="logo-3d">365</span>
         <span class="brand-name" data-admin-key="brand.name">COINGROW<span>365</span></span>
       </a>
 
-      <div class="balance-pill" role="region" aria-label="Total Balance">
+      <div class="balance-pill">
         <div class="bal-group">
-          <span class="bal-lbl">Balance</span>
+          <span class="bal-lbl">USDT Bal</span>
           <span class="bal-val" id="hdrBalance">$0.00</span>
         </div>
-        <button type="button" class="eye-btn" id="eyeToggleBtn" onclick="toggleBalanceVisibility()" aria-label="Hide or Show Balance">
+        <button type="button" class="eye-btn" onclick="toggleBalanceVisibility()" aria-label="Hide or Show Balance">
           <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
-        <button type="button" class="plus-btn" onclick="openModal('depositModal')" aria-label="Deposit Funds">+</button>
+        <button type="button" class="plus-btn" onclick="openModal('depositModal')" aria-label="Deposit">+</button>
       </div>
 
       <div class="header-actions">
@@ -475,16 +607,22 @@
     </div>
   </header>
 
-  <!-- SLIDE NOTICE -->
-  <div class="notice-wrap">
+  <!-- SLIDE NOTICE (VISIBLE ONLY ON HOME TAB) -->
+  <div class="notice-wrap home-only">
     <div class="notice-bar">
       <span class="notice-tag">NOTICE</span>
       <div class="notice-track">
         <span class="notice-text" id="slideNoticeText">
-          Welcome to COINGROW365 • Next automated 24h staking payout runs daily • Complete KYC &amp; 2FA in My Account for priority withdrawals • Weekly Referral Leaderboard resets every Sunday 00:00 UTC.
+          Welcome to COINGROW365 • Automated 24h USDT staking payouts active • Swap Crypto to USDT at 0% fee or INR ↔ Crypto at real-time market price in My Account!
         </span>
       </div>
     </div>
+  </div>
+
+  <!-- COMPACT SUBPAGE TITLE (PLANS / PROMOTION / MY ACCOUNT) -->
+  <div class="subpage-head">
+    <div class="subpage-title" id="subpageTitle">Plans</div>
+    <span class="badge gold" id="subpageBadge">USDT Plans</span>
   </div>
 
   <main>
@@ -492,28 +630,25 @@
     <section class="tab-panel active" id="panel-home">
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-label">Active Investment / Staking</div>
+          <div class="kpi-label">Active Staking (USDT)</div>
           <div class="kpi-val gold" id="homeActiveAmt">$0.00</div>
           <div class="countdown-chip">Next Payout: <span id="homeCountdown">23:59:59</span></div>
         </div>
-
         <div class="kpi-card">
           <div class="kpi-label">Total Earned</div>
           <div class="kpi-val teal" id="homeEarned">$0.00</div>
           <div class="kpi-meta">Daily + Referral Yield</div>
         </div>
-
         <div class="kpi-card">
           <div class="kpi-label">Referral Team</div>
           <div class="kpi-val" id="homeTeamCount">0 Members</div>
           <div class="kpi-meta">10-Level Active Network</div>
         </div>
-
         <div class="kpi-card">
           <div class="kpi-label">Portfolio Progress</div>
           <div class="kpi-val" id="homeProgPct">0%</div>
-          <div class="prog-track"><div class="prog-fill" id="homeProgFill" style="width: 0%;"></div></div>
-          <div class="kpi-meta" id="homeProgText">Cycle Target: 200%</div>
+          <div class="prog-track"><div class="prog-fill" id="homeProgFill" style="width:0%;"></div></div>
+          <div class="kpi-meta">Cycle Target: 200%</div>
         </div>
       </div>
 
@@ -537,16 +672,24 @@
         </button>
       </div>
 
-      <!-- Live Crypto Prices -->
+      <!-- Thin Right-to-Left Live Crypto Price Ticker -->
+      <div class="ticker-strip" aria-label="Live Crypto Prices">
+        <span class="ticker-live-dot"></span>
+        <div class="ticker-viewport">
+          <div class="ticker-track" id="cryptoTickerTrack"></div>
+        </div>
+      </div>
+
+      <!-- Home Bottom Content: Live Platform Activity & Payouts -->
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">Live Crypto Prices</div>
-            <div class="card-sub">Real-time market reference (USDT pairs)</div>
+            <div class="card-title">Live Platform Activity</div>
+            <div class="card-sub">Recent verified payouts &amp; active USDT stakes</div>
           </div>
-          <span class="badge green">LIVE</span>
+          <span class="badge green">LIVE FEED</span>
         </div>
-        <div id="cryptoList"></div>
+        <div id="liveFeedList"></div>
       </div>
     </section>
 
@@ -556,7 +699,6 @@
         <button type="button" class="seg-btn active" id="segAll" onclick="switchPlanSub('all')">All Plans</button>
         <button type="button" class="seg-btn" id="segActive" onclick="switchPlanSub('active')">My Active Plans</button>
       </div>
-
       <div id="plansAllView"></div>
       <div id="plansActiveView" style="display:none;"></div>
     </section>
@@ -564,36 +706,53 @@
     <!-- ================= TAB 3: PROMOTION ================= -->
     <section class="tab-panel" id="panel-promotion">
       <div class="card">
-        <div class="card-title">Referral Link &amp; Code</div>
-        <div class="card-sub">Invite partners and earn across 10 commission levels.</div>
-
-        <div style="margin-top:10px;">
-          <div class="spec-k" style="margin-bottom:4px;">Referral Code</div>
-          <div class="inline-row" style="margin-bottom:9px;">
-            <input type="text" class="input" id="refCodeBox" readonly />
-            <button type="button" class="btn btn-teal btn-sm" onclick="copyText('refCodeBox', 'Referral code copied!')">Copy</button>
+        <div class="card-head" style="margin-bottom:4px;">
+          <div>
+            <div class="card-title">Referral Link, Code &amp; QR</div>
+            <div class="card-sub">Scan or share to earn across 10 levels</div>
           </div>
+          <span class="badge gold">10 Levels</span>
+        </div>
 
-          <div class="spec-k" style="margin-bottom:4px;">Referral Link</div>
-          <div class="inline-row">
-            <input type="text" class="input" id="refLinkBox" readonly />
-            <button type="button" class="btn btn-gold btn-sm" onclick="copyText('refLinkBox', 'Referral link copied!')">Copy</button>
+        <div class="ref-hero-row">
+          <div class="mini-qr" id="promoQrBox" title="Referral QR Code"></div>
+          <div style="flex:1;min-width:0;">
+            <div class="spec-k" style="margin-bottom:3px;">Referral Code</div>
+            <div class="inline-row" style="margin-bottom:7px;">
+              <input type="text" class="input" id="refCodeBox" readonly style="padding:7px 9px;font-size:12px;" />
+              <button type="button" class="btn btn-teal btn-sm" onclick="copyText('refCodeBox', 'Referral code copied!')">Copy</button>
+            </div>
+            <div class="spec-k" style="margin-bottom:3px;">Referral Link</div>
+            <div class="inline-row">
+              <input type="text" class="input" id="refLinkBox" readonly style="padding:7px 9px;font-size:11.5px;" />
+              <button type="button" class="btn btn-gold btn-sm" onclick="copyText('refLinkBox', 'Referral link copied!')">Copy</button>
+            </div>
           </div>
         </div>
 
-        <div class="social-row">
-          <button type="button" class="social-btn" onclick="shareSocial('whatsapp')">WhatsApp</button>
-          <button type="button" class="social-btn" onclick="shareSocial('telegram')">Telegram</button>
-          <button type="button" class="social-btn" onclick="shareSocial('x')">X / Twitter</button>
-          <button type="button" class="social-btn" onclick="shareSocial('facebook')">Facebook</button>
+        <!-- Compact Social Media Icons Only (No Full Names) -->
+        <div class="social-icon-row">
+          <span class="spec-k" style="margin-right:2px;">Share:</span>
+          <button type="button" class="soc-circle soc-wa" onclick="shareSocial('whatsapp')" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.6.8 2 .9 2.1.1.2.1.3 0 .5-.1.2-.2.3-.3.5l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.8-.9c.2-.2.4-.2.6-.1.2.1 1.6.8 1.9.9.3.1.5.2.5.4.1.2.1.9-.1 1.5Z"/></svg>
+          </button>
+          <button type="button" class="soc-circle soc-tg" onclick="shareSocial('telegram')" aria-label="Telegram">
+            <svg viewBox="0 0 24 24"><path d="M21.8 4.2 18.6 19.3c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2l-11.5 7.2-5-1.5c-1.1-.3-1.1-1.1.2-1.6L20.4 2.6c.9-.3 1.7.2 1.4 1.6Z"/></svg>
+          </button>
+          <button type="button" class="soc-circle soc-x" onclick="shareSocial('x')" aria-label="X">
+            <svg viewBox="0 0 24 24"><path d="M18.2 2h3.3l-7.2 8.2L22.8 22h-6.6l-5.2-6.8L5 22H1.7l7.7-8.8L1.2 2H8l4.7 6.2L18.2 2Zm-1.2 18h1.8L7 3.9H5L17 20Z"/></svg>
+          </button>
+          <button type="button" class="soc-circle soc-fb" onclick="shareSocial('facebook')" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.33-.04-1.56-.14-2.86-.14-2.72 0-4.64 1.66-4.64 4.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+          </button>
         </div>
       </div>
 
       <!-- Team Summary (3 Boxes) -->
       <div class="grid-3" style="margin-bottom:12px;">
-        <div class="stat-mini clickable" onclick="openModal('teamModal')">
+        <div class="stat-mini clickable" onclick="openLevelUsersModal(0)">
           <div class="stat-mini-v" id="promoTotalTeam">0</div>
-          <div class="stat-mini-k">Total Team (View IDs)</div>
+          <div class="stat-mini-k">Total Team (All)</div>
         </div>
         <div class="stat-mini">
           <div class="stat-mini-v" id="promoActiveTeam">0</div>
@@ -605,210 +764,126 @@
         </div>
       </div>
 
-      <!-- Multi-Level Commission (Level 1 to 10) -->
+      <!-- Multi-Level Commission (Click Any Level -> Users List + Ping) -->
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">Multi-Level Commission</div>
-            <div class="card-sub">Level 1 to Level 10 structure &amp; team count</div>
+            <div class="card-title">Multi-Level Team (Tap Any Level)</div>
+            <div class="card-sub">View full user details &amp; ping inactive members</div>
           </div>
-          <span class="badge gold">10 Levels</span>
         </div>
         <div id="levelList"></div>
       </div>
     </section>
 
-    <!-- ================= TAB 4: MY ACCOUNT ================= -->
+    <!-- ================= TAB 4: MY ACCOUNT (CLEAN APP UI) ================= -->
     <section class="tab-panel" id="panel-account">
-      <!-- My Profile + Rank / VIP Progress -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title" id="profFullName">Alex Mercer</div>
-            <div class="card-sub">User ID: <strong id="profUserId" style="color:var(--text-main);">CG-849201</strong></div>
+      <!-- 1. Compact Profile Hero Card -->
+      <div class="profile-hero">
+        <div class="prof-top">
+          <div class="avatar-wrap" onclick="document.getElementById('avatarInput').click()" title="Change Profile Photo">
+            <div class="avatar-img" id="avatarDisplay">AM</div>
+            <span class="avatar-cam">
+              <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </span>
+            <input type="file" id="avatarInput" accept="image/*" hidden onchange="handleAvatarUpload(event)" />
           </div>
-          <span class="badge gold" id="profRankBadge">VIP 1 • Bronze</span>
+
+          <div class="prof-info">
+            <div class="prof-name">
+              <span id="profFullName">Alex Mercer</span>
+              <span class="badge gold" id="profRankBadge">VIP 1 • Bronze</span>
+            </div>
+            <div class="prof-meta-line">
+              <span>@<strong id="profUserText" style="color:#e2e8f0;">user_000000</strong></span>
+              <button type="button" class="inline-ico-btn" onclick="openModal('editUserModal')" aria-label="Edit Username">
+                <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </button>
+              <span>• ID: <strong id="profUserId" style="color:#e2e8f0;">CG-849201</strong></span>
+              <button type="button" class="inline-ico-btn" onclick="copyPlain(state.userId, 'User ID copied!')" aria-label="Copy User ID">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="spec-k" style="margin-bottom:4px;">Username (Auto-Generated • Editable)</div>
-        <div class="inline-row" style="margin-bottom:11px;">
-          <input type="text" class="input" id="profUsername" placeholder="Username" />
-          <button type="button" class="btn btn-gold btn-sm" onclick="saveUsername()">Save</button>
-        </div>
-
-        <div class="preview-box" style="margin-bottom:0;">
-          <div class="preview-line">
-            <span style="color:var(--text-muted);">Next Rank: <strong style="color:var(--text-main);">VIP 2 • Silver</strong></span>
+        <div style="margin-top:11px;">
+          <div class="preview-line" style="font-size:11px;">
+            <span style="color:var(--text-muted);">VIP Progress → <strong style="color:var(--text-main);">VIP 2 Silver</strong></span>
             <span style="color:var(--teal-light);font-weight:700;" id="rankTargetText">$650 / $1,000</span>
           </div>
-          <div class="prog-track"><div class="prog-fill" id="rankProgFill" style="width: 65%;"></div></div>
+          <div class="prog-track"><div class="prog-fill" id="rankProgFill" style="width:65%;"></div></div>
         </div>
       </div>
 
-      <!-- Total Balance + Deposit / Withdraw -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-sub">Total Account Balance</div>
-            <div class="kpi-val gold" style="font-size:22px;margin-top:2px;" id="accBalance">$0.00</div>
+      <!-- 2. Thin Total Balance Strip (Balance on Right) -->
+      <div class="bal-strip">
+        <div class="bal-strip-lbl">
+          <span>Total Balance (USDT)</span>
+          <button type="button" class="eye-btn" onclick="toggleBalanceVisibility()" aria-label="Toggle Balance">
+            <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <div class="bal-strip-amt" id="accBalance">$0.00</div>
+      </div>
+
+      <!-- 3. Side-by-Side Buttons: Deposit | Swap | Withdraw -->
+      <div class="wallet-btn-row">
+        <button type="button" class="w-act-btn w-dep" onclick="openModal('depositModal')">Deposit</button>
+        <button type="button" class="w-act-btn w-swap" id="swapTriggerBtn" onclick="openSwapModal()">⇅ Swap</button>
+        <button type="button" class="w-act-btn w-wd" onclick="openModal('withdrawModal')">Withdraw</button>
+      </div>
+
+      <!-- 4. Serial Clean App Menu (Tap -> Opens Content Inside) -->
+      <div class="app-menu">
+        <button type="button" class="menu-row" onclick="openModal('txModal')">
+          <div class="menu-left">
+            <span class="menu-ico"><svg viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h12"/></svg></span>
+            <div><div class="menu-txt">Transaction History</div><div class="menu-sub">Deposits, Withdrawals, Profits &amp; Swaps</div></div>
           </div>
-          <span class="badge green">USDT Wallet</span>
-        </div>
-        <div class="grid-2">
-          <button type="button" class="btn btn-gold" onclick="openModal('depositModal')">+ Deposit</button>
-          <button type="button" class="btn btn-teal" onclick="openModal('withdrawModal')">Withdraw</button>
-        </div>
-      </div>
+          <div class="menu-right"><span>&rsaquo;</span></div>
+        </button>
 
-      <!-- Withdrawal Wallet Address -->
-      <div class="card">
-        <div class="card-title">Withdrawal Wallet Address</div>
-        <div class="card-sub">Save your default USDT payout address (TRC20 / BEP20).</div>
-        <div style="margin-top:10px;">
-          <select class="select" id="savedNetSelect">
-            <option value="TRC20">USDT (TRC20 — Tron)</option>
-            <option value="BEP20">USDT (BEP20 — BNB Smart Chain)</option>
-          </select>
-          <div class="inline-row">
-            <input type="text" class="input" id="savedWalletAddr" placeholder="Paste your USDT wallet address" />
-            <button type="button" class="btn btn-teal btn-sm" onclick="saveWalletAddress()">Save</button>
+        <button type="button" class="menu-row" onclick="openModal('walletModal')">
+          <div class="menu-left">
+            <span class="menu-ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 12h2"/></svg></span>
+            <div><div class="menu-txt">Withdrawal Wallet Address</div><div class="menu-sub">Manage USDT TRC20 / BEP20 payout address</div></div>
           </div>
-        </div>
-      </div>
+          <div class="menu-right"><span>&rsaquo;</span></div>
+        </button>
 
-      <!-- Transaction History -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Transaction History</div>
-            <div class="card-sub">Deposits, Withdrawals, Daily Profit &amp; Referrals</div>
+        <button type="button" class="menu-row" onclick="openModal('leaderboardModal')">
+          <div class="menu-left">
+            <span class="menu-ico"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+            <div><div class="menu-txt">Weekly Referral Leaderboard</div><div class="menu-sub">Top weekly builders &amp; prize pool</div></div>
           </div>
-        </div>
-        <div class="chip-row" id="txChips">
-          <button type="button" class="chip active" onclick="filterTx('all', this)">All</button>
-          <button type="button" class="chip" onclick="filterTx('Deposit', this)">Deposit</button>
-          <button type="button" class="chip" onclick="filterTx('Withdraw', this)">Withdraw</button>
-          <button type="button" class="chip" onclick="filterTx('Daily Profit', this)">Daily Profit</button>
-          <button type="button" class="chip" onclick="filterTx('Referral Income', this)">Referral Income</button>
-        </div>
-        <div id="txHistoryList"></div>
-      </div>
+          <div class="menu-right"><span class="badge gold">#18</span><span>&rsaquo;</span></div>
+        </button>
 
-      <!-- Weekly Referral Leaderboard -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">Weekly Referral Leaderboard</div>
-            <div class="card-sub">Top weekly builders &amp; prize pool rankings</div>
+        <button type="button" class="menu-row" onclick="openModal('kycModal')">
+          <div class="menu-left">
+            <span class="menu-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <div><div class="menu-txt">KYC Verification</div><div class="menu-sub">Identity verification for higher limits</div></div>
           </div>
-          <span class="badge gold">Weekly</span>
-        </div>
-        <div class="list-row">
-          <div><strong>#1 • @alpha_365</strong><div class="list-sub">42 Verified Referrals</div></div>
-          <span class="badge gold">$500 Reward</span>
-        </div>
-        <div class="list-row">
-          <div><strong>#2 • @vault_pro</strong><div class="list-sub">31 Verified Referrals</div></div>
-          <span class="badge">$300 Reward</span>
-        </div>
-        <div class="list-row">
-          <div><strong>#3 • @chain_nova</strong><div class="list-sub">24 Verified Referrals</div></div>
-          <span class="badge">$150 Reward</span>
-        </div>
-        <div class="list-row">
-          <div><strong>Your Rank: #18 • <span id="lbMyUser">@user_000000</span></strong><div class="list-sub" id="lbMyCount">3 Verified Referrals</div></div>
-          <span class="badge">Active</span>
-        </div>
-      </div>
+          <div class="menu-right"><span class="badge gold" id="menuKycBadge">Pending</span><span>&rsaquo;</span></div>
+        </button>
 
-      <!-- KYC Verification -->
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <div class="card-title">KYC Verification</div>
-            <div class="card-sub">Verify identity for higher daily withdrawal limits</div>
+        <button type="button" class="menu-row" onclick="openModal('securityModal')">
+          <div class="menu-left">
+            <span class="menu-ico"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <div><div class="menu-txt">Security Center</div><div class="menu-sub">2FA, Password, OTP Change, PIN &amp; Login IP</div></div>
           </div>
-          <span class="badge gold" id="kycStatusBadge">Not Submitted</span>
-        </div>
-        <button type="button" class="btn btn-teal" onclick="openModal('kycModal')">Open KYC Verification</button>
+          <div class="menu-right"><span>&rsaquo;</span></div>
+        </button>
       </div>
 
-      <!-- Security & Active Sessions -->
-      <div class="card">
-        <div class="card-title">Security Center</div>
-        <div class="card-sub" style="margin-bottom:8px;">Manage 2FA, PIN, OTP contact updates &amp; active logins.</div>
-
-        <div class="list-row">
-          <div><strong>Two-Factor Auth (2FA)</strong><div class="list-sub" id="sec2faSub">Authenticator App Protection</div></div>
-          <label class="switch">
-            <input type="checkbox" id="sec2faToggle" onchange="toggle2FA(this.checked)" />
-            <span class="slider"></span>
-          </label>
-        </div>
-
-        <div class="list-row">
-          <div><strong>Email Address</strong><div class="list-sub" id="secEmailVal">user@example.com</div></div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span class="badge green">Verified</span>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="openOtpChange('Email')">Change</button>
-          </div>
-        </div>
-
-        <div class="list-row">
-          <div><strong>Mobile Number</strong><div class="list-sub" id="secMobileVal">+91 98XXXXXX10</div></div>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="openOtpChange('Mobile')">Change</button>
-        </div>
-
-        <div class="list-row">
-          <div><strong>KYC Status</strong><div class="list-sub">Identity compliance check</div></div>
-          <span class="badge gold" id="secKycVal">Pending</span>
-        </div>
-
-        <div class="list-row">
-          <div><strong>Login Password</strong><div class="list-sub">Last updated 14 days ago</div></div>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="openModal('passModal')">Change</button>
-        </div>
-
-        <div class="list-row">
-          <div><strong>Withdrawal PIN (Fund Password)</strong><div class="list-sub" id="pinStatusText">4-6 digit payout security PIN</div></div>
-          <button type="button" class="btn btn-teal btn-sm" onclick="openModal('pinModal')">Set / Edit</button>
-        </div>
-
-        <div class="list-row">
-          <div><strong>Recent Login IP Address</strong><div class="list-sub" id="recentIpVal">103.88.142.19 • Jaipur, IN</div></div>
-          <span class="badge green">Current</span>
-        </div>
-
-        <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.07);">
-          <div class="spec-k" style="margin-bottom:6px;">Active Sessions / Devices</div>
-          <div id="sessionList">
-            <div class="list-row" style="padding:6px 0;">
-              <div><strong>Android • Chrome Mobile</strong><div class="list-sub">IP: 103.88.142.19 • Active now</div></div>
-              <span class="badge green">This Device</span>
-            </div>
-            <div class="list-row" style="padding:6px 0;">
-              <div><strong>Web Session • Desktop Chrome</strong><div class="list-sub">IP: 49.36.211.84 • 2 hrs ago</div></div>
-              <span class="badge">Active</span>
-            </div>
-          </div>
-          <button type="button" class="btn btn-danger" style="margin-top:10px;" onclick="logoutAllDevices()">Logout All Devices</button>
-        </div>
+      <!-- Subtle Support / Policies + Logout Button -->
+      <div style="display:flex;justify-content:center;gap:14px;margin-bottom:12px;font-size:12px;">
+        <button type="button" style="background:none;border:none;color:var(--teal-light);font-weight:700;cursor:pointer;" onclick="openModal('supportModal')">Live Support</button>
+        <span style="color:var(--text-muted);">•</span>
+        <a href="index.html#sec-08" style="color:var(--text-muted);text-decoration:none;font-weight:600;">Help &amp; Policies</a>
       </div>
-
-      <!-- Support, Help/Policies & Logout -->
-      <div class="card">
-        <div class="list-row">
-          <strong>Live Support Desk</strong>
-          <button type="button" class="btn btn-teal btn-sm" onclick="openModal('supportModal')">Open</button>
-        </div>
-        <div class="list-row">
-          <strong>Help Center &amp; Policies</strong>
-          <a href="index.html#sec-08" class="btn btn-ghost btn-sm" style="text-decoration:none;">View</a>
-        </div>
-        <div style="margin-top:12px;">
-          <a href="auth.html" class="btn btn-danger" style="text-decoration:none;">Logout Account</a>
-        </div>
-      </div>
+      <a href="auth.html" class="btn btn-danger" style="text-decoration:none;">Logout</a>
     </section>
   </main>
 
@@ -836,192 +911,303 @@
 
   <!-- ================= MODALS ================= -->
 
-  <!-- DEPOSIT MODAL (Network Selector + QR + Copy) -->
-  <div class="modal-bg" id="depositModal">
+  <!-- SWAP MODAL (CRYPTO <-> USDT FREE | INR <-> CRYPTO 3% FEE | FULL ADMIN CONTROL) -->
+  <div class="modal-bg" id="swapModal">
     <div class="modal-box">
       <div class="modal-head">
-        <strong>Deposit USDT</strong>
-        <button type="button" class="close-btn" onclick="closeModal('depositModal')">&times;</button>
+        <div>
+          <strong>Instant Swap</strong>
+          <div class="list-sub">Real-time market price • Plans run in USDT</div>
+        </div>
+        <button type="button" class="close-btn" onclick="closeModal('swapModal')">&times;</button>
       </div>
-      <div class="spec-k" style="margin-bottom:4px;">Select Network</div>
+
+      <div class="preview-box" style="padding:8px 10px;border-color:var(--border-gold);">
+        <div class="preview-line">
+          <span style="color:var(--text-muted);">Crypto ↔ USDT Fee</span>
+          <strong style="color:var(--green);" id="swapCryptoFeeLbl">0% (FREE)</strong>
+        </div>
+        <div class="preview-line">
+          <span style="color:var(--text-muted);">INR ↔ Crypto Fee</span>
+          <strong style="color:var(--gold-light);" id="swapFiatFeeLbl">3%</strong>
+        </div>
+      </div>
+
+      <div class="preview-line" style="font-size:11px;margin-bottom:4px;">
+        <span style="color:var(--text-muted);">From Currency</span>
+        <span style="color:var(--teal-light);" id="swapFromBal">Available: 0</span>
+      </div>
+      <div class="inline-row" style="margin-bottom:8px;">
+        <select class="select" id="swapFrom" style="width:42%;margin-bottom:0;" onchange="calcSwapPreview()"></select>
+        <input type="number" class="input" id="swapAmount" placeholder="Enter amount" oninput="calcSwapPreview()" />
+      </div>
+
+      <div class="swap-flip-wrap">
+        <button type="button" class="swap-flip-btn" onclick="flipSwap()" title="Switch Direction">⇅</button>
+      </div>
+
+      <div class="spec-k" style="margin-bottom:4px;">To Currency</div>
+      <div class="inline-row" style="margin-bottom:10px;">
+        <select class="select" id="swapTo" style="width:42%;margin-bottom:0;" onchange="calcSwapPreview()"></select>
+        <input type="text" class="input" id="swapOutPreview" readonly placeholder="0.00" />
+      </div>
+
+      <div class="preview-box">
+        <div class="preview-line"><span style="color:var(--text-muted);">Live Rate</span><strong id="swapRateLbl">—</strong></div>
+        <div class="preview-line"><span style="color:var(--text-muted);">Swap Fee</span><strong id="swapFeeCalc" style="color:var(--gold-light);">0.00</strong></div>
+        <div class="preview-line"><span style="color:var(--text-muted);">You Receive</span><strong id="swapNetCalc" style="color:var(--teal-light);">0.00</strong></div>
+      </div>
+
+      <button type="button" class="btn btn-gold" onclick="confirmSwap()">Confirm Instant Swap</button>
+    </div>
+  </div>
+
+  <!-- DEPOSIT MODAL -->
+  <div class="modal-bg" id="depositModal">
+    <div class="modal-box">
+      <div class="modal-head"><strong>Deposit Funds</strong><button type="button" class="close-btn" onclick="closeModal('depositModal')">&times;</button></div>
+      <div class="spec-k" style="margin-bottom:4px;">Select Currency / Network</div>
       <select class="select" id="depNetwork" onchange="updateDepositAddress()">
-        <option value="TRC20">USDT — TRC20 (Tron Network)</option>
-        <option value="BEP20">USDT — BEP20 (BNB Smart Chain)</option>
+        <option value="TRC20">USDT — TRC20 (Tron)</option>
+        <option value="BEP20">USDT — BEP20 (BNB Chain)</option>
+        <option value="INR">INR — UPI / Bank Deposit (Swap to USDT)</option>
       </select>
-
-      <div class="qr-box" id="depQrBox" aria-label="Deposit QR Code"></div>
-
-      <div class="spec-k" style="margin-bottom:4px;">Deposit Wallet Address</div>
+      <div class="qr-box" id="depQrBox"></div>
       <div class="inline-row" style="margin-bottom:10px;">
         <input type="text" class="input" id="depAddrInput" readonly />
-        <button type="button" class="btn btn-teal btn-sm" onclick="copyText('depAddrInput', 'Deposit address copied!')">Copy</button>
+        <button type="button" class="btn btn-teal btn-sm" onclick="copyText('depAddrInput', 'Deposit details copied!')">Copy</button>
       </div>
-
-      <div class="spec-k" style="margin-bottom:4px;">Amount (USD / USDT)</div>
-      <input type="number" class="input" id="depAmount" min="10" placeholder="Enter deposit amount (e.g., 250)" />
+      <input type="number" class="input" id="depAmount" min="10" placeholder="Enter deposit amount" />
       <button type="button" class="btn btn-gold" onclick="confirmDeposit()">Confirm Deposit</button>
     </div>
   </div>
 
-  <!-- WITHDRAW MODAL (Fee & Net Preview + PIN) -->
+  <!-- WITHDRAW MODAL -->
   <div class="modal-bg" id="withdrawModal">
     <div class="modal-box">
-      <div class="modal-head">
-        <strong>Withdraw Funds</strong>
-        <button type="button" class="close-btn" onclick="closeModal('withdrawModal')">&times;</button>
-      </div>
+      <div class="modal-head"><strong>Withdraw USDT</strong><button type="button" class="close-btn" onclick="closeModal('withdrawModal')">&times;</button></div>
       <select class="select" id="wdNetwork" onchange="calcWithdrawPreview()">
         <option value="TRC20">USDT — TRC20 (Fee: $1.00 + 2%)</option>
         <option value="BEP20">USDT — BEP20 (Fee: $0.50 + 2%)</option>
       </select>
       <input type="text" class="input" id="wdAddr" placeholder="Destination USDT wallet address" />
-      <input type="number" class="input" id="wdAmount" min="10" placeholder="Withdraw amount ($)" oninput="calcWithdrawPreview()" />
-
+      <input type="number" class="input" id="wdAmount" min="10" placeholder="Withdraw amount (USDT)" oninput="calcWithdrawPreview()" />
       <div class="preview-box">
-        <div class="preview-line"><span style="color:var(--text-muted);">Requested Amount</span><strong id="wdPrevReq">$0.00</strong></div>
-        <div class="preview-line"><span style="color:var(--text-muted);">Network &amp; Service Fee</span><strong id="wdPrevFee" style="color:var(--gold-light);">$0.00</strong></div>
-        <div class="preview-line"><span style="color:var(--text-muted);">Net Amount You Receive</span><strong id="wdPrevNet" style="color:var(--teal-light);">$0.00</strong></div>
+        <div class="preview-line"><span style="color:var(--text-muted);">Requested</span><strong id="wdPrevReq">$0.00</strong></div>
+        <div class="preview-line"><span style="color:var(--text-muted);">Network Fee</span><strong id="wdPrevFee" style="color:var(--gold-light);">$0.00</strong></div>
+        <div class="preview-line"><span style="color:var(--text-muted);">Net Receive</span><strong id="wdPrevNet" style="color:var(--teal-light);">$0.00</strong></div>
       </div>
-
-      <input type="password" class="input" id="wdPin" maxlength="6" placeholder="Enter Withdrawal PIN (Fund Password)" />
+      <input type="password" class="input" id="wdPin" maxlength="6" placeholder="Enter Withdrawal PIN" />
       <button type="button" class="btn btn-gold" onclick="confirmWithdraw()">Submit Withdrawal</button>
     </div>
   </div>
 
-  <!-- INVEST PLAN MODAL (Quick Profit Calculator + Auto-Reinvest Toggle) -->
+  <!-- INVEST PLAN MODAL (USDT ONLY) -->
   <div class="modal-bg" id="investModal">
     <div class="modal-box">
-      <div class="modal-head">
-        <strong id="invPlanTitle">Activate Plan</strong>
-        <button type="button" class="close-btn" onclick="closeModal('investModal')">&times;</button>
-      </div>
+      <div class="modal-head"><strong id="invPlanTitle">Activate Plan</strong><button type="button" class="close-btn" onclick="closeModal('investModal')">&times;</button></div>
       <div class="card-sub" id="invPlanMeta" style="margin-bottom:10px;"></div>
-      <input type="number" class="input" id="invAmount" placeholder="Enter investment amount ($)" oninput="calcPlanProfit()" />
-
+      <input type="number" class="input" id="invAmount" placeholder="Amount in USDT ($)" oninput="calcPlanProfit()" />
       <div class="preview-box">
-        <div class="preview-line"><span style="color:var(--text-muted);">Estimated Daily Return</span><strong id="invDailyOut" style="color:var(--teal-light);">$0.00 / day</strong></div>
+        <div class="preview-line"><span style="color:var(--text-muted);">Daily Return</span><strong id="invDailyOut" style="color:var(--teal-light);">$0.00 / day</strong></div>
         <div class="preview-line"><span style="color:var(--text-muted);">Total Return (with Principal)</span><strong id="invTotalOut" style="color:var(--gold-light);">$0.00</strong></div>
       </div>
-
       <div class="switch-wrap" style="margin-bottom:12px;">
-        <div>
-          <strong style="font-size:12.5px;">Auto-Reinvest (Compound)</strong>
-          <div class="list-sub">Automatically compound daily profit</div>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="invCompound" />
-          <span class="slider"></span>
-        </label>
+        <div><strong style="font-size:12.5px;">Auto-Reinvest (Compound)</strong><div class="list-sub">Auto-compound daily USDT profit</div></div>
+        <label class="switch"><input type="checkbox" id="invCompound" /><span class="slider"></span></label>
       </div>
-
-      <button type="button" class="btn btn-gold" onclick="confirmPlanActivation()">Confirm &amp; Activate</button>
+      <button type="button" class="btn btn-gold" onclick="confirmPlanActivation()">Confirm &amp; Activate (USDT)</button>
     </div>
   </div>
 
-  <!-- TEAM MEMBERS MODAL (User ID / Username List) -->
-  <div class="modal-bg" id="teamModal">
+  <!-- LEVEL USERS MODAL (FULL USER DETAILS + PING INACTIVE USERS) -->
+  <div class="modal-bg" id="levelUsersModal">
     <div class="modal-box">
-      <div class="modal-head">
-        <strong>Total Team Members</strong>
-        <button type="button" class="close-btn" onclick="closeModal('teamModal')">&times;</button>
-      </div>
-      <div id="teamMemberList"></div>
+      <div class="modal-head"><strong id="lvlModalTitle">Team Members</strong><button type="button" class="close-btn" onclick="closeModal('levelUsersModal')">&times;</button></div>
+      <div id="lvlUsersList"></div>
     </div>
   </div>
 
-  <!-- NOTIFICATIONS MODAL -->
-  <div class="modal-bg" id="notifModal">
+  <!-- EDIT USERNAME MODAL -->
+  <div class="modal-bg" id="editUserModal">
     <div class="modal-box">
-      <div class="modal-head">
-        <strong>Notifications</strong>
-        <button type="button" class="close-btn" onclick="closeModal('notifModal')">&times;</button>
-      </div>
-      <div class="list-row"><div><strong>Daily Payout Cycle Ready</strong><div class="list-sub">24h automated payout timer running</div></div><span class="badge green">Live</span></div>
-      <div class="list-row"><div><strong>Security Reminder</strong><div class="list-sub">Enable 2FA &amp; set Withdrawal PIN in My Account</div></div><span class="badge gold">Action</span></div>
+      <div class="modal-head"><strong>Edit Username</strong><button type="button" class="close-btn" onclick="closeModal('editUserModal')">&times;</button></div>
+      <input type="text" class="input" id="editUserInput" placeholder="Enter new username" />
+      <button type="button" class="btn btn-gold" onclick="saveUsername()">Save Username</button>
     </div>
   </div>
 
-  <!-- SUPPORT MODAL -->
-  <div class="modal-bg" id="supportModal">
+  <!-- MY ACCOUNT MENU 1: TRANSACTION HISTORY MODAL -->
+  <div class="modal-bg" id="txModal">
     <div class="modal-box">
-      <div class="modal-head">
-        <strong>Live Support Desk</strong>
-        <button type="button" class="close-btn" onclick="closeModal('supportModal')">&times;</button>
+      <div class="modal-head"><strong>Transaction History</strong><button type="button" class="close-btn" onclick="closeModal('txModal')">&times;</button></div>
+      <div class="chip-row" id="txChips">
+        <button type="button" class="chip active" onclick="filterTx('all', this)">All</button>
+        <button type="button" class="chip" onclick="filterTx('Deposit', this)">Deposit</button>
+        <button type="button" class="chip" onclick="filterTx('Withdraw', this)">Withdraw</button>
+        <button type="button" class="chip" onclick="filterTx('Swap', this)">Swap</button>
+        <button type="button" class="chip" onclick="filterTx('Daily Profit', this)">Daily Profit</button>
+        <button type="button" class="chip" onclick="filterTx('Referral Income', this)">Referral</button>
       </div>
-      <input type="text" class="input" id="supSub" placeholder="Subject (e.g., Deposit / Withdrawal / KYC)" />
-      <textarea class="input" id="supMsg" rows="3" placeholder="Describe your query..."></textarea>
-      <button type="button" class="btn btn-gold" onclick="sendSupport()">Send Message</button>
-      <div class="list-row" style="margin-top:10px;">
-        <span class="list-sub">Direct Email</span>
-        <span class="badge" data-admin-key="support.emailText">support@coingrow365.com</span>
-      </div>
+      <div id="txHistoryList"></div>
     </div>
   </div>
 
-  <!-- KYC MODAL -->
+  <!-- MY ACCOUNT MENU 2: WITHDRAWAL WALLET ADDRESS MODAL -->
+  <div class="modal-bg" id="walletModal">
+    <div class="modal-box">
+      <div class="modal-head"><strong>Withdrawal Wallet Address</strong><button type="button" class="close-btn" onclick="closeModal('walletModal')">&times;</button></div>
+      <select class="select" id="savedNetSelect">
+        <option value="TRC20">USDT (TRC20 — Tron)</option>
+        <option value="BEP20">USDT (BEP20 — BNB Smart Chain)</option>
+      </select>
+      <input type="text" class="input" id="savedWalletAddr" placeholder="Paste your USDT payout address" />
+      <button type="button" class="btn btn-gold" onclick="saveWalletAddress()">Save Wallet Address</button>
+    </div>
+  </div>
+
+  <!-- MY ACCOUNT MENU 3: WEEKLY REFERRAL LEADERBOARD MODAL -->
+  <div class="modal-bg" id="leaderboardModal">
+    <div class="modal-box">
+      <div class="modal-head"><strong>Weekly Referral Leaderboard</strong><button type="button" class="close-btn" onclick="closeModal('leaderboardModal')">&times;</button></div>
+      <div class="list-row"><div><strong>#1 • @alpha_365</strong><div class="list-sub">42 Active Referrals</div></div><span class="badge gold">$500 Prize</span></div>
+      <div class="list-row"><div><strong>#2 • @vault_pro</strong><div class="list-sub">31 Active Referrals</div></div><span class="badge">$300 Prize</span></div>
+      <div class="list-row"><div><strong>#3 • @chain_nova</strong><div class="list-sub">24 Active Referrals</div></div><span class="badge">$150 Prize</span></div>
+      <div class="list-row"><div><strong>Your Rank: #18 • <span id="lbMyUser">@user</span></strong><div class="list-sub">3 Total Referrals</div></div><span class="badge green">Active</span></div>
+    </div>
+  </div>
+
+  <!-- MY ACCOUNT MENU 4: KYC VERIFICATION MODAL -->
   <div class="modal-bg" id="kycModal">
     <div class="modal-box">
-      <div class="modal-head">
-        <strong>KYC Verification</strong>
-        <button type="button" class="close-btn" onclick="closeModal('kycModal')">&times;</button>
+      <div class="modal-head"><strong>KYC Verification</strong><button type="button" class="close-btn" onclick="closeModal('kycModal')">&times;</button></div>
+      <div class="list-row" style="margin-bottom:10px;">
+        <span>Current Status</span>
+        <span class="badge gold" id="kycModalStatus">Pending</span>
       </div>
       <select class="select" id="kycDocType">
-        <option>National ID / Aadhaar</option>
+        <option>National ID / Govt ID</option>
         <option>Passport</option>
         <option>Driving License</option>
       </select>
-      <input type="text" class="input" id="kycDocNum" placeholder="Document Number" />
+      <input type="text" class="input" id="kycDocNum" placeholder="Enter Document Number" />
       <button type="button" class="btn btn-gold" onclick="submitKYC()">Submit KYC for Review</button>
     </div>
   </div>
 
-  <!-- OTP CHANGE EMAIL / MOBILE MODAL -->
+  <!-- MY ACCOUNT MENU 5: SECURITY CENTER MODAL -->
+  <div class="modal-bg" id="securityModal">
+    <div class="modal-box">
+      <div class="modal-head"><strong>Security Center</strong><button type="button" class="close-btn" onclick="closeModal('securityModal')">&times;</button></div>
+      <div class="list-row">
+        <div><strong>Two-Factor Auth (2FA)</strong><div class="list-sub">Authenticator App Protection</div></div>
+        <label class="switch"><input type="checkbox" id="sec2faToggle" onchange="toggle2FA(this.checked)" /><span class="slider"></span></label>
+      </div>
+      <div class="list-row">
+        <div><strong>Email</strong><div class="list-sub" id="secEmailVal">user@example.com</div></div>
+        <div style="display:flex;gap:5px;align-items:center;"><span class="badge green">Verified</span><button type="button" class="btn btn-ghost btn-sm" onclick="openOtpChange('Email')">Change</button></div>
+      </div>
+      <div class="list-row">
+        <div><strong>Mobile</strong><div class="list-sub" id="secMobileVal">+91 98XXXXXX10</div></div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="openOtpChange('Mobile')">Change</button>
+      </div>
+      <div class="list-row">
+        <div><strong>Login Password</strong><div class="list-sub">Change account password</div></div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="openModal('passModal')">Change</button>
+      </div>
+      <div class="list-row">
+        <div><strong>Withdrawal PIN</strong><div class="list-sub" id="pinStatusText">4-6 digit fund password</div></div>
+        <button type="button" class="btn btn-teal btn-sm" onclick="openModal('pinModal')">Set / Edit</button>
+      </div>
+      <div class="list-row">
+        <div><strong>Recent Login IP</strong><div class="list-sub">103.88.142.19 • Jaipur, IN</div></div>
+        <span class="badge green">Current</span>
+      </div>
+      <div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.07);">
+        <div class="spec-k" style="margin-bottom:5px;">Active Sessions / Devices</div>
+        <div id="sessionList">
+          <div class="list-row" style="padding:6px 0;"><div><strong>Android • Chrome Mobile</strong><div class="list-sub">IP: 103.88.142.19 • Active now</div></div><span class="badge green">This Device</span></div>
+          <div class="list-row" style="padding:6px 0;"><div><strong>Desktop Chrome</strong><div class="list-sub">IP: 49.36.211.84 • 2 hrs ago</div></div><span class="badge">Active</span></div>
+        </div>
+        <button type="button" class="btn btn-danger" style="margin-top:9px;" onclick="logoutAllDevices()">Logout All Devices</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OTP CHANGE, PASSWORD, PIN, NOTIF, SUPPORT MODALS -->
   <div class="modal-bg" id="otpChangeModal">
     <div class="modal-box">
-      <div class="modal-head">
-        <strong id="otpChangeTitle">Change via OTP</strong>
-        <button type="button" class="close-btn" onclick="closeModal('otpChangeModal')">&times;</button>
-      </div>
+      <div class="modal-head"><strong id="otpChangeTitle">Change via OTP</strong><button type="button" class="close-btn" onclick="closeModal('otpChangeModal')">&times;</button></div>
       <input type="text" class="input" id="otpNewVal" placeholder="Enter new value" />
       <div class="inline-row" style="margin-bottom:10px;">
-        <input type="text" class="input" id="otpCodeIn" maxlength="6" placeholder="Enter 6-digit OTP" />
-        <button type="button" class="btn btn-teal btn-sm" onclick="showToast('Verification OTP sent!')">Send OTP</button>
+        <input type="text" class="input" id="otpCodeIn" maxlength="6" placeholder="6-digit OTP" />
+        <button type="button" class="btn btn-teal btn-sm" onclick="showToast('OTP sent successfully!')">Send OTP</button>
       </div>
       <button type="button" class="btn btn-gold" onclick="confirmOtpChange()">Verify &amp; Update</button>
     </div>
   </div>
 
-  <!-- CHANGE PASSWORD MODAL -->
   <div class="modal-bg" id="passModal">
     <div class="modal-box">
-      <div class="modal-head">
-        <strong>Change Login Password</strong>
-        <button type="button" class="close-btn" onclick="closeModal('passModal')">&times;</button>
-      </div>
+      <div class="modal-head"><strong>Change Password</strong><button type="button" class="close-btn" onclick="closeModal('passModal')">&times;</button></div>
       <input type="password" class="input" placeholder="Current Password" />
       <input type="password" class="input" placeholder="New Password" />
       <input type="password" class="input" placeholder="Confirm New Password" />
-      <button type="button" class="btn btn-gold" onclick="closeModal('passModal');showToast('Password updated successfully.');">Update Password</button>
+      <button type="button" class="btn btn-gold" onclick="closeModal('passModal');showToast('Password updated.');">Update Password</button>
     </div>
   </div>
 
-  <!-- WITHDRAWAL PIN MODAL -->
   <div class="modal-bg" id="pinModal">
     <div class="modal-box">
-      <div class="modal-head">
-        <strong>Withdrawal PIN (Fund Password)</strong>
-        <button type="button" class="close-btn" onclick="closeModal('pinModal')">&times;</button>
-      </div>
+      <div class="modal-head"><strong>Withdrawal PIN</strong><button type="button" class="close-btn" onclick="closeModal('pinModal')">&times;</button></div>
       <input type="password" class="input" id="newPin1" maxlength="6" placeholder="Enter 4-6 digit PIN" />
       <input type="password" class="input" id="newPin2" maxlength="6" placeholder="Confirm PIN" />
-      <button type="button" class="btn btn-gold" onclick="savePin()">Save Withdrawal PIN</button>
+      <button type="button" class="btn btn-gold" onclick="savePin()">Save PIN</button>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="notifModal">
+    <div class="modal-box">
+      <div class="modal-head"><strong>Notifications</strong><button type="button" class="close-btn" onclick="closeModal('notifModal')">&times;</button></div>
+      <div class="list-row"><div><strong>24h Payout Engine Active</strong><div class="list-sub">Automated USDT yield cycle running</div></div><span class="badge green">Live</span></div>
+      <div class="list-row"><div><strong>Instant Swap Live</strong><div class="list-sub">Crypto↔USDT Free • INR↔Crypto 3% fee</div></div><span class="badge gold">New</span></div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="supportModal">
+    <div class="modal-box">
+      <div class="modal-head"><strong>Live Support Desk</strong><button type="button" class="close-btn" onclick="closeModal('supportModal')">&times;</button></div>
+      <input type="text" class="input" id="supSub" placeholder="Subject" />
+      <textarea class="input" id="supMsg" rows="3" placeholder="How can we help you?"></textarea>
+      <button type="button" class="btn btn-gold" onclick="sendSupport()">Send Message</button>
+      <div class="list-row" style="margin-top:10px;"><span class="list-sub">Support Email</span><span class="badge" data-admin-key="support.emailText">support@coingrow365.com</span></div>
     </div>
   </div>
 
   <script>
+    /* ========= FULL ADMIN CONTROL CONFIG (SITE_CONFIG) ========= */
     window.SITE_CONFIG = Object.assign({
       brand: { nameHtml: 'COINGROW<span>365</span>', homeUrl: 'index.html' },
-      support: { email: 'support@coingrow365.com' }
+      support: { email: 'support@coingrow365.com' },
+      specialOffer: {
+        enabled: true,
+        badge: 'SPECIAL FESTIVAL OFFER',
+        title: 'Get +5% Bonus on USDT Plans',
+        desc: 'Deposit or Swap into USDT today and activate any staking plan to unlock an instant +5% reward boost.',
+        imageUrl: '', // Admin can paste any image URL here
+        ctaText: 'Explore Plans',
+        ctaAction: 'tab:plans' // Or any external https:// link
+      },
+      swap: {
+        enabled: true,
+        cryptoFeePct: 0,       // Crypto <-> Crypto/USDT = FREE (0%)
+        fiatToCryptoFeePct: 3, // INR -> Crypto/USDT = 3%
+        cryptoToFiatFeePct: 3, // Crypto/USDT -> INR = 3%
+        inrPerUsdt: 86.50,     // Real-time / Admin-controlled INR rate
+        minUsd: 5,
+        maxUsd: 50000,
+        assets: ['INR', 'USDT', 'BTC', 'ETH', 'BNB', 'SOL']
+      }
     }, window.SITE_CONFIG || {});
 
     document.querySelectorAll('[data-admin-key="brand.name"]').forEach(e => e.innerHTML = SITE_CONFIG.brand.nameHtml);
@@ -1029,35 +1215,43 @@
     document.querySelectorAll('[data-admin-key="support.emailText"]').forEach(e => e.textContent = SITE_CONFIG.support.email);
 
     const PLANS = [
-      { id: 'starter', name: 'Starter Stake', daily: 1.5, days: 30, min: 50, max: 499, principalBack: true },
-      { id: 'silver', name: 'Silver Vault', daily: 2.0, days: 45, min: 500, max: 2499, principalBack: true },
-      { id: 'gold', name: 'Gold Yield Pro', daily: 2.5, days: 60, min: 2500, max: 9999, principalBack: true },
-      { id: 'vip', name: 'VIP Institutional', daily: 3.2, days: 90, min: 10000, max: 50000, principalBack: true }
+      { id: 'starter', name: 'Starter Stake', rank: 'Bronze Tier', theme: 'plan-bronze', rb: 'rb-bronze', daily: 1.5, days: 30, min: 50, max: 499 },
+      { id: 'silver',  name: 'Silver Vault',  rank: 'Silver Tier', theme: 'plan-silver', rb: 'rb-silver', daily: 2.0, days: 45, min: 500, max: 2499 },
+      { id: 'gold',    name: 'Gold Yield Pro',rank: 'Gold Elite',  theme: 'plan-gold',   rb: 'rb-gold',   daily: 2.5, days: 60, min: 2500, max: 9999 },
+      { id: 'vip',     name: 'VIP Diamond',   rank: 'VIP Diamond', theme: 'plan-vip',    rb: 'rb-vip',    daily: 3.2, days: 90, min: 10000, max: 50000 }
     ];
 
     const LEVELS = [
-      { lvl: 1, pct: '8%', count: 2 }, { lvl: 2, pct: '4%', count: 1 },
-      { lvl: 3, pct: '2%', count: 0 }, { lvl: 4, pct: '1.5%', count: 0 },
-      { lvl: 5, pct: '1%', count: 0 }, { lvl: 6, pct: '0.8%', count: 0 },
-      { lvl: 7, pct: '0.6%', count: 0 }, { lvl: 8, pct: '0.5%', count: 0 },
-      { lvl: 9, pct: '0.4%', count: 0 }, { lvl: 10, pct: '0.2%', count: 0 }
+      { lvl: 1, pct: '8%' }, { lvl: 2, pct: '4%' }, { lvl: 3, pct: '2%' },
+      { lvl: 4, pct: '1.5%' }, { lvl: 5, pct: '1%' }, { lvl: 6, pct: '0.8%' },
+      { lvl: 7, pct: '0.6%' }, { lvl: 8, pct: '0.5%' }, { lvl: 9, pct: '0.4%' }, { lvl: 10, pct: '0.2%' }
     ];
 
     const TEAM_MEMBERS = [
-      { id: 'CG-851024', user: '@rohit_k', level: 'L1', status: 'Active' },
-      { id: 'CG-851992', user: '@neha_trd', level: 'L1', status: 'Active' },
-      { id: 'CG-854310', user: '@vikram_99', level: 'L2', status: 'Inactive' }
+      { id: 'CG-851024', name: 'Rohit Sharma', user: '@rohit_k', level: 1, joined: '18 Dec 2026', plan: 'Silver Vault ($500)', active: true, pinged: false },
+      { id: 'CG-851992', name: 'Neha Verma', user: '@neha_trd', level: 1, joined: '20 Dec 2026', plan: 'No Active Plan', active: false, pinged: false },
+      { id: 'CG-854310', name: 'Vikram Singh', user: '@vikram_99', level: 2, joined: '22 Dec 2026', plan: 'No Active Plan', active: false, pinged: false },
+      { id: 'CG-855102', name: 'Aman Gupta', user: '@aman_crypto', level: 2, joined: '23 Dec 2026', plan: 'Starter Stake ($100)', active: true, pinged: false }
     ];
 
-    const CRYPTO = [
-      { sym: 'BTC', name: 'Bitcoin', price: 96420.50, chg: 2.14 },
-      { sym: 'ETH', name: 'Ethereum', price: 3412.80, chg: 1.65 },
-      { sym: 'BNB', name: 'BNB Chain', price: 684.20, chg: -0.48 },
-      { sym: 'SOL', name: 'Solana', price: 218.45, chg: 3.82 }
+    const CRYPTO = {
+      USDT: { name: 'Tether', price: 1.00, chg: 0.01 },
+      BTC:  { name: 'Bitcoin', price: 96420.50, chg: 2.14 },
+      ETH:  { name: 'Ethereum', price: 3412.80, chg: 1.65 },
+      BNB:  { name: 'BNB', price: 684.20, chg: -0.48 },
+      SOL:  { name: 'Solana', price: 218.45, chg: 3.82 },
+      INR:  { name: 'Indian Rupee', price: 1 / SITE_CONFIG.swap.inrPerUsdt, chg: 0.00 }
+    };
+
+    const LIVE_FEED = [
+      { user: '@raj_365', action: 'Daily Payout Credited', amt: '+$42.50', time: '2m ago', gold: false },
+      { user: '@priya_v', action: 'Activated Gold Yield Pro', amt: '$2,500', time: '5m ago', gold: true },
+      { user: '@dev_btc', action: 'Instant INR → USDT Swap', amt: '$180.00', time: '9m ago', gold: false },
+      { user: '@kiran_x', action: 'USDT Withdrawal Paid', amt: '$310.00', time: '14m ago', gold: true }
     ];
 
     const state = {
-      balance: 250.00,
+      wallets: { USDT: 250.00, INR: 10000.00, BTC: 0.0025, ETH: 0.05, BNB: 0.2, SOL: 0.5 },
       hideBalance: false,
       activeStake: 500.00,
       earned: 74.50,
@@ -1068,18 +1262,15 @@
       mobile: '+91 98XXXXXX10',
       walletAddr: localStorage.getItem('cg_wallet') || '',
       pin: localStorage.getItem('cg_pin') || '',
-      twoFa: false,
-      kyc: 'Not Submitted',
+      kyc: 'Pending',
       otpField: 'Email',
       selectedPlan: null,
-      activePlans: [
-        { name: 'Silver Vault', amount: 500, daily: 2.0, earned: 40, days: 45, progress: 22, compound: true }
-      ],
+      activePlans: [{ name: 'Silver Vault', amount: 500, daily: 2.0, earned: 40, days: 45, progress: 22, compound: true }],
       txs: [
-        { type: 'Daily Profit', amt: '+$10.00', date: 'Today, 09:00', status: 'Credited' },
-        { type: 'Referral Income', amt: '+$16.00', date: 'Yesterday', status: 'Credited' },
-        { type: 'Deposit', amt: '+$500.00', date: '22 Dec 2026', status: 'Completed' },
-        { type: 'Withdraw', amt: '-$50.00', date: '20 Dec 2026', status: 'Paid' }
+        { type: 'Daily Profit', amt: '+$10.00 USDT', date: 'Today, 09:00', status: 'Credited' },
+        { type: 'Referral Income', amt: '+$16.00 USDT', date: 'Yesterday', status: 'Credited' },
+        { type: 'Deposit', amt: '+$500.00 USDT', date: '22 Dec 2026', status: 'Completed' },
+        { type: 'Withdraw', amt: '-$50.00 USDT', date: '20 Dec 2026', status: 'Paid' }
       ],
       countdownSec: 23 * 3600 + 59 * 60 + 59
     };
@@ -1096,16 +1287,24 @@
       toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
     }
 
-    function toggleBalanceVisibility() {
-      state.hideBalance = !state.hideBalance;
-      renderAll();
-    }
+    function toggleBalanceVisibility() { state.hideBalance = !state.hideBalance; renderAll(); }
 
+    /* Tab Switching: Header & Notice ONLY on Home */
+    const TAB_META = {
+      plans: ['Staking Plans', 'USDT Only'],
+      promotion: ['Promotion & Team', '10 Levels'],
+      account: ['My Account', 'Verified']
+    };
     function switchTab(tab) {
+      document.body.classList.toggle('not-home', tab !== 'home');
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('panel-' + tab)?.classList.add('active');
       document.querySelector(`.nav-btn[data-tab="${tab}"]`)?.classList.add('active');
+      if (TAB_META[tab]) {
+        document.getElementById('subpageTitle').textContent = TAB_META[tab][0];
+        document.getElementById('subpageBadge').textContent = TAB_META[tab][1];
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1118,10 +1317,9 @@
 
     function openModal(id) {
       if (id === 'depositModal') updateDepositAddress();
-      if (id === 'withdrawModal') {
-        document.getElementById('wdAddr').value = state.walletAddr;
-        calcWithdrawPreview();
-      }
+      if (id === 'withdrawModal') { document.getElementById('wdAddr').value = state.walletAddr; calcWithdrawPreview(); }
+      if (id === 'editUserModal') document.getElementById('editUserInput').value = state.username;
+      if (id === 'walletModal') document.getElementById('savedWalletAddr').value = state.walletAddr;
       document.getElementById(id).classList.add('open');
     }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
@@ -1132,50 +1330,181 @@
       navigator.clipboard?.writeText(el.value);
       showToast(msg);
     }
+    function copyPlain(txt, msg) { navigator.clipboard?.writeText(txt); showToast(msg); }
 
-    /* Deposit QR & Network */
-    const DEP_ADDRESSES = {
+    /* Special Offer Full-Screen Popup */
+    function initSpecialOffer() {
+      const cfg = SITE_CONFIG.specialOffer;
+      if (!cfg || !cfg.enabled) return;
+      document.getElementById('offerBadge').textContent = cfg.badge;
+      document.getElementById('offerTitle').textContent = cfg.title;
+      document.getElementById('offerDesc').textContent = cfg.desc;
+      document.getElementById('offerCta').textContent = cfg.ctaText;
+      const media = document.getElementById('offerMediaBox');
+      media.innerHTML = cfg.imageUrl
+        ? `<img src="${cfg.imageUrl}" alt="Special Offer" />`
+        : `<div style="text-align:center;padding:18px;"><div style="font-size:44px;font-weight:800;color:#fbbf24;text-shadow:0 0 28px rgba(251,191,36,0.5);">+5%</div><div style="font-size:12px;letter-spacing:1.4px;color:#2dd4bf;font-weight:700;">COINGROW365 BONUS EVENT</div></div>`;
+      setTimeout(() => document.getElementById('specialOfferOverlay').classList.add('open'), 500);
+    }
+    function closeOffer() { document.getElementById('specialOfferOverlay').classList.remove('open'); }
+    function handleOfferCta(e) {
+      const act = SITE_CONFIG.specialOffer.ctaAction || '';
+      if (act.startsWith('tab:')) {
+        e.preventDefault();
+        closeOffer();
+        switchTab(act.split(':')[1]);
+      } else if (act) {
+        document.getElementById('offerCta').href = act;
+      }
+    }
+
+    /* Profile Photo Upload */
+    function handleAvatarUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const box = document.getElementById('avatarDisplay');
+        box.innerHTML = `<img src="${reader.result}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" alt="Profile" />`;
+        showToast('Profile picture updated!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* ========= SWAP ENGINE (CRYPTO <-> USDT FREE | INR <-> CRYPTO 3% | ADMIN CONTROLLED) ========= */
+    function openSwapModal() {
+      if (!SITE_CONFIG.swap.enabled) return showToast('Swap is currently paused by Admin.');
+      const assets = SITE_CONFIG.swap.assets;
+      const opts = assets.map(a => `<option value="${a}">${a}</option>`).join('');
+      const f = document.getElementById('swapFrom');
+      const t = document.getElementById('swapTo');
+      if (!f.options.length) {
+        f.innerHTML = opts; t.innerHTML = opts;
+        f.value = 'INR'; t.value = 'USDT';
+      }
+      document.getElementById('swapCryptoFeeLbl').textContent = SITE_CONFIG.swap.cryptoFeePct === 0 ? '0% (FREE)' : SITE_CONFIG.swap.cryptoFeePct + '%';
+      document.getElementById('swapFiatFeeLbl').textContent = `${SITE_CONFIG.swap.fiatToCryptoFeePct}%`;
+      calcSwapPreview();
+      openModal('swapModal');
+    }
+
+    function flipSwap() {
+      const f = document.getElementById('swapFrom');
+      const t = document.getElementById('swapTo');
+      const tmp = f.value; f.value = t.value; t.value = tmp;
+      calcSwapPreview();
+    }
+
+    function getUsdPrice(asset) {
+      if (asset === 'INR') return 1 / SITE_CONFIG.swap.inrPerUsdt;
+      return CRYPTO[asset]?.price || 1;
+    }
+
+    function calcSwapPreview() {
+      const from = document.getElementById('swapFrom').value;
+      const to = document.getElementById('swapTo').value;
+      const amt = parseFloat(document.getElementById('swapAmount').value) || 0;
+      const avail = state.wallets[from] || 0;
+      document.getElementById('swapFromBal').textContent = `Available: ${avail.toFixed(from === 'BTC' || from === 'ETH' ? 4 : 2)} ${from}`;
+
+      if (from === to) {
+        document.getElementById('swapRateLbl').textContent = 'Select two different currencies';
+        document.getElementById('swapOutPreview').value = '0.00';
+        document.getElementById('swapFeeCalc').textContent = '0';
+        document.getElementById('swapNetCalc').textContent = '0';
+        return;
+      }
+
+      const pFrom = getUsdPrice(from);
+      const pTo = getUsdPrice(to);
+      const rate = pFrom / pTo;
+      let feePct = SITE_CONFIG.swap.cryptoFeePct;
+      if (from === 'INR') feePct = SITE_CONFIG.swap.fiatToCryptoFeePct;
+      else if (to === 'INR') feePct = SITE_CONFIG.swap.cryptoToFiatFeePct;
+
+      const grossOut = amt * rate;
+      const feeOut = grossOut * (feePct / 100);
+      const netOut = Math.max(0, grossOut - feeOut);
+      const dec = (to === 'BTC' || to === 'ETH') ? 6 : 2;
+
+      document.getElementById('swapRateLbl').textContent = `1 ${from} = ${rate.toFixed(rate < 1 ? 6 : 2)} ${to}`;
+      document.getElementById('swapFeeCalc').textContent = feePct === 0 ? '0.00 (FREE)' : `${feeOut.toFixed(dec)} ${to} (${feePct}%)`;
+      document.getElementById('swapNetCalc').textContent = `${netOut.toFixed(dec)} ${to}`;
+      document.getElementById('swapOutPreview').value = netOut.toFixed(dec);
+    }
+
+    function confirmSwap() {
+      const from = document.getElementById('swapFrom').value;
+      const to = document.getElementById('swapTo').value;
+      const amt = parseFloat(document.getElementById('swapAmount').value);
+      if (from === to) return showToast('Choose different From & To currencies.');
+      if (!amt || amt <= 0) return showToast('Enter a valid swap amount.');
+      if (amt > (state.wallets[from] || 0)) return showToast(`Insufficient ${from} balance.`);
+
+      const usdVal = amt * getUsdPrice(from);
+      if (usdVal < SITE_CONFIG.swap.minUsd) return showToast(`Minimum swap value is $${SITE_CONFIG.swap.minUsd}.`);
+
+      const rate = getUsdPrice(from) / getUsdPrice(to);
+      let feePct = SITE_CONFIG.swap.cryptoFeePct;
+      if (from === 'INR') feePct = SITE_CONFIG.swap.fiatToCryptoFeePct;
+      else if (to === 'INR') feePct = SITE_CONFIG.swap.cryptoToFiatFeePct;
+
+      const netOut = (amt * rate) * (1 - feePct / 100);
+      state.wallets[from] -= amt;
+      state.wallets[to] = (state.wallets[to] || 0) + netOut;
+      const dec = (to === 'BTC' || to === 'ETH') ? 5 : 2;
+      state.txs.unshift({ type: 'Swap', amt: `${amt} ${from} → ${netOut.toFixed(dec)} ${to}`, date: 'Just now', status: feePct === 0 ? 'Free Swap' : `${feePct}% Fee` });
+      document.getElementById('swapAmount').value = '';
+      closeModal('swapModal');
+      renderAll();
+      showToast(`Swapped <strong>${amt} ${from}</strong> to <strong>${netOut.toFixed(dec)} ${to}</strong>!`);
+    }
+
+    /* QR SVG Generator */
+    function qrSvg(tag, size = 124) {
+      return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
+        <rect width="100" height="100" fill="#fff"/>
+        <rect x="6" y="6" width="24" height="24" fill="#03060d"/><rect x="10" y="10" width="16" height="16" fill="#fff"/><rect x="14" y="14" width="8" height="8" fill="#03060d"/>
+        <rect x="70" y="6" width="24" height="24" fill="#03060d"/><rect x="74" y="10" width="16" height="16" fill="#fff"/><rect x="78" y="14" width="8" height="8" fill="#03060d"/>
+        <rect x="6" y="70" width="24" height="24" fill="#03060d"/><rect x="10" y="74" width="16" height="16" fill="#fff"/><rect x="14" y="78" width="8" height="8" fill="#03060d"/>
+        <rect x="38" y="10" width="8" height="8" fill="#03060d"/><rect x="52" y="18" width="10" height="8" fill="#03060d"/>
+        <rect x="36" y="36" width="28" height="28" rx="5" fill="#f59e0b"/><text x="50" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#03060d">${tag}</text>
+        <rect x="10" y="42" width="16" height="8" fill="#03060d"/><rect x="72" y="42" width="18" height="10" fill="#03060d"/>
+        <rect x="40" y="72" width="12" height="10" fill="#03060d"/><rect x="60" y="70" width="14" height="14" fill="#03060d"/><rect x="80" y="80" width="12" height="12" fill="#03060d"/>
+      </svg>`;
+    }
+
+    const DEP_ADDR = {
       TRC20: 'TX9kL8pQ2mV7nR4wJ6sH3cB5fD1zA9eY2u',
-      BEP20: '0x71C9A4E2b8F3d56190c42B9E7A8D3f124C6b90E1'
+      BEP20: '0x71C9A4E2b8F3d56190c42B9E7A8D3f124C6b90E1',
+      INR:   'coingrow365@upi (Instant INR Desk)'
     };
     function updateDepositAddress() {
       const net = document.getElementById('depNetwork').value;
-      const addr = DEP_ADDRESSES[net];
-      document.getElementById('depAddrInput').value = addr;
-      // Clean deterministic SVG QR visual
-      document.getElementById('depQrBox').innerHTML = `
-        <svg viewBox="0 0 100 100" width="124" height="124" aria-hidden="true">
-          <rect width="100" height="100" fill="#fff"/>
-          <rect x="6" y="6" width="24" height="24" fill="#03060d"/><rect x="10" y="10" width="16" height="16" fill="#fff"/><rect x="14" y="14" width="8" height="8" fill="#03060d"/>
-          <rect x="70" y="6" width="24" height="24" fill="#03060d"/><rect x="74" y="10" width="16" height="16" fill="#fff"/><rect x="78" y="14" width="8" height="8" fill="#03060d"/>
-          <rect x="6" y="70" width="24" height="24" fill="#03060d"/><rect x="10" y="74" width="16" height="16" fill="#fff"/><rect x="14" y="78" width="8" height="8" fill="#03060d"/>
-          <rect x="38" y="10" width="8" height="8" fill="#03060d"/><rect x="52" y="18" width="10" height="8" fill="#03060d"/>
-          <rect x="38" y="38" width="24" height="24" rx="4" fill="#f59e0b"/><text x="50" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#03060d">${net === 'TRC20' ? 'TRC' : 'BEP'}</text>
-          <rect x="10" y="42" width="16" height="8" fill="#03060d"/><rect x="72" y="42" width="18" height="10" fill="#03060d"/>
-          <rect x="40" y="72" width="12" height="10" fill="#03060d"/><rect x="60" y="70" width="14" height="14" fill="#03060d"/><rect x="80" y="80" width="12" height="12" fill="#03060d"/>
-        </svg>`;
+      document.getElementById('depAddrInput').value = DEP_ADDR[net];
+      document.getElementById('depQrBox').innerHTML = qrSvg(net === 'INR' ? 'UPI' : net.slice(0,3));
     }
 
     function confirmDeposit() {
+      const net = document.getElementById('depNetwork').value;
       const amt = parseFloat(document.getElementById('depAmount').value);
-      if (!amt || amt < 10) return showToast('Enter a valid amount ($10 minimum).');
-      state.balance += amt;
-      state.txs.unshift({ type: 'Deposit', amt: `+$${amt.toFixed(2)}`, date: 'Just now', status: 'Completed' });
+      if (!amt || amt < 10) return showToast('Enter a valid amount.');
+      const cur = net === 'INR' ? 'INR' : 'USDT';
+      state.wallets[cur] = (state.wallets[cur] || 0) + amt;
+      state.txs.unshift({ type: 'Deposit', amt: `+${amt.toFixed(2)} ${cur}`, date: 'Just now', status: 'Completed' });
       document.getElementById('depAmount').value = '';
       closeModal('depositModal');
       renderAll();
-      showToast(`<strong>Deposit Credited:</strong> +$${amt.toFixed(2)} added to wallet.`);
+      showToast(`<strong>Deposit Credited:</strong> +${amt.toFixed(2)} ${cur}.`);
     }
 
     function calcWithdrawPreview() {
       const amt = parseFloat(document.getElementById('wdAmount').value) || 0;
       const net = document.getElementById('wdNetwork').value;
-      const flat = net === 'TRC20' ? 1 : 0.5;
-      const fee = amt > 0 ? flat + amt * 0.02 : 0;
-      const rec = Math.max(0, amt - fee);
+      const fee = amt > 0 ? (net === 'TRC20' ? 1 : 0.5) + amt * 0.02 : 0;
       document.getElementById('wdPrevReq').textContent = '$' + amt.toFixed(2);
       document.getElementById('wdPrevFee').textContent = '$' + fee.toFixed(2);
-      document.getElementById('wdPrevNet').textContent = '$' + rec.toFixed(2);
+      document.getElementById('wdPrevNet').textContent = '$' + Math.max(0, amt - fee).toFixed(2);
     }
 
     function confirmWithdraw() {
@@ -1183,166 +1512,169 @@
       const addr = document.getElementById('wdAddr').value.trim();
       const pin = document.getElementById('wdPin').value.trim();
       if (!addr) return showToast('Enter destination wallet address.');
-      if (!amt || amt < 10 || amt > state.balance) return showToast('Invalid amount or insufficient balance.');
-      if (!pin) return showToast('Enter your Withdrawal PIN.');
-      state.balance -= amt;
-      state.txs.unshift({ type: 'Withdraw', amt: `-$${amt.toFixed(2)}`, date: 'Just now', status: 'Processing' });
+      if (!amt || amt < 10 || amt > state.wallets.USDT) return showToast('Invalid amount or insufficient USDT.');
+      if (!pin) return showToast('Enter Withdrawal PIN.');
+      state.wallets.USDT -= amt;
+      state.txs.unshift({ type: 'Withdraw', amt: `-$${amt.toFixed(2)} USDT`, date: 'Just now', status: 'Processing' });
       document.getElementById('wdAmount').value = '';
       document.getElementById('wdPin').value = '';
       closeModal('withdrawModal');
       renderAll();
-      showToast(`Withdrawal request of <strong>$${amt.toFixed(2)}</strong> submitted.`);
+      showToast(`Withdrawal of <strong>$${amt.toFixed(2)} USDT</strong> submitted.`);
     }
 
-    /* Plans Calculator & Activation */
+    /* Plans */
     function openInvestModal(planId) {
       const p = PLANS.find(x => x.id === planId);
       state.selectedPlan = p;
-      document.getElementById('invPlanTitle').textContent = `Invest in ${p.name}`;
-      document.getElementById('invPlanMeta').textContent = `${p.daily}% Daily • ${p.days} Days • Limits: $${p.min} – $${p.max}`;
+      document.getElementById('invPlanTitle').textContent = `Activate ${p.name}`;
+      document.getElementById('invPlanMeta').textContent = `${p.daily}% Daily • ${p.days} Days • $${p.min}–$${p.max} USDT`;
       document.getElementById('invAmount').value = p.min;
       calcPlanProfit();
       openModal('investModal');
     }
-
     function calcPlanProfit() {
       const p = state.selectedPlan;
       const amt = parseFloat(document.getElementById('invAmount').value) || 0;
-      const daily = amt * (p.daily / 100);
-      const total = amt + daily * p.days;
-      document.getElementById('invDailyOut').textContent = `$${daily.toFixed(2)} / day`;
-      document.getElementById('invTotalOut').textContent = `$${total.toFixed(2)}`;
+      const d = amt * (p.daily / 100);
+      document.getElementById('invDailyOut').textContent = `$${d.toFixed(2)} / day`;
+      document.getElementById('invTotalOut').textContent = `$${(amt + d * p.days).toFixed(2)} USDT`;
     }
-
     function confirmPlanActivation() {
       const p = state.selectedPlan;
       const amt = parseFloat(document.getElementById('invAmount').value);
-      const compound = document.getElementById('invCompound').checked;
-      if (!amt || amt < p.min || amt > p.max) return showToast(`Amount must be between $${p.min} and $${p.max}.`);
-      if (amt > state.balance) return showToast('Insufficient balance. Tap + to deposit first.');
-      state.balance -= amt;
+      const comp = document.getElementById('invCompound').checked;
+      if (!amt || amt < p.min || amt > p.max) return showToast(`Enter between $${p.min} and $${p.max} USDT.`);
+      if (amt > state.wallets.USDT) return showToast('Insufficient USDT. Deposit or Swap to USDT first.');
+      state.wallets.USDT -= amt;
       state.activeStake += amt;
-      state.activePlans.unshift({ name: p.name, amount: amt, daily: p.daily, earned: 0, days: p.days, progress: 2, compound });
+      state.activePlans.unshift({ name: p.name, amount: amt, daily: p.daily, earned: 0, days: p.days, progress: 2, compound: comp });
       closeModal('investModal');
       renderAll();
       switchPlanSub('active');
-      showToast(`<strong>${p.name}</strong> activated with $${amt.toFixed(2)}!`);
+      showToast(`<strong>${p.name}</strong> activated with $${amt.toFixed(2)} USDT!`);
     }
 
-    /* Profile & Security Actions */
+    /* Level Users Modal + Ping Inactive Users */
+    let currentViewedLevel = 0;
+    function openLevelUsersModal(lvl) {
+      currentViewedLevel = lvl;
+      document.getElementById('lvlModalTitle').textContent = lvl === 0 ? 'All Referred Users' : `Level ${lvl} Team Members`;
+      renderLevelUsers(lvl);
+      openModal('levelUsersModal');
+    }
+
+    function renderLevelUsers(lvl) {
+      const list = lvl === 0 ? TEAM_MEMBERS : TEAM_MEMBERS.filter(m => m.level === lvl);
+      document.getElementById('lvlUsersList').innerHTML = list.length ? list.map(m => `
+        <div class="list-row">
+          <div>
+            <strong>${m.name} (${m.user})</strong>
+            <div class="list-sub">ID: ${m.id} • L${m.level} • Joined ${m.joined}</div>
+            <div class="list-sub" style="color:${m.active ? 'var(--teal-light)' : '#fca5a5'};">${m.plan}</div>
+          </div>
+          <div>
+            ${m.active
+              ? '<span class="badge green">Active</span>'
+              : `<button type="button" class="btn ${m.pinged ? 'btn-ghost' : 'btn-gold'} btn-sm" onclick="pingUser('${m.id}')">${m.pinged ? 'Pinged ✓' : '🔔 Ping'}</button>`}
+          </div>
+        </div>`).join('') : '<div class="list-sub" style="padding:12px 0;text-align:center;">No referred users in this level yet.</div>';
+    }
+
+    function pingUser(id) {
+      const m = TEAM_MEMBERS.find(x => x.id === id);
+      if (!m || m.pinged) return;
+      m.pinged = true;
+      renderLevelUsers(currentViewedLevel);
+      showToast(`Reminder ping sent to <strong>${m.user}</strong> to activate a plan!`);
+    }
+
+    /* Profile, Wallet & Security */
     function saveUsername() {
-      const v = document.getElementById('profUsername').value.trim().replace(/[^a-zA-Z0-9_]/g, '');
-      if (v.length < 4) return showToast('Username must be at least 4 characters.');
-      state.username = v;
-      localStorage.setItem('cg_user', v);
-      renderAll();
+      const v = document.getElementById('editUserInput').value.trim().replace(/[^a-zA-Z0-9_]/g, '');
+      if (v.length < 4) return showToast('Minimum 4 characters required.');
+      state.username = v; localStorage.setItem('cg_user', v);
+      closeModal('editUserModal'); renderAll();
       showToast(`Username updated to <strong>@${v}</strong>.`);
     }
-
     function saveWalletAddress() {
-      const addr = document.getElementById('savedWalletAddr').value.trim();
-      if (addr.length < 12) return showToast('Enter a valid USDT wallet address.');
-      state.walletAddr = addr;
-      localStorage.setItem('cg_wallet', addr);
-      showToast('Withdrawal wallet address saved.');
+      const a = document.getElementById('savedWalletAddr').value.trim();
+      if (a.length < 12) return showToast('Enter a valid USDT address.');
+      state.walletAddr = a; localStorage.setItem('cg_wallet', a);
+      closeModal('walletModal'); showToast('Withdrawal wallet address saved.');
     }
-
-    function toggle2FA(checked) {
-      state.twoFa = checked;
-      showToast(checked ? '2FA Protection Enabled.' : '2FA Protection Disabled.');
+    function submitKYC() {
+      if (!document.getElementById('kycDocNum').value.trim()) return showToast('Enter document number.');
+      state.kyc = 'Under Review'; closeModal('kycModal'); renderAll();
+      showToast('KYC submitted for review.');
     }
-
+    function toggle2FA(c) { showToast(c ? '2FA Enabled.' : '2FA Disabled.'); }
     function openOtpChange(field) {
       state.otpField = field;
       document.getElementById('otpChangeTitle').textContent = `Change ${field} via OTP`;
-      document.getElementById('otpNewVal').placeholder = field === 'Email' ? 'Enter new email address' : 'Enter new mobile number';
       document.getElementById('otpNewVal').value = '';
       document.getElementById('otpCodeIn').value = '';
       openModal('otpChangeModal');
     }
-
     function confirmOtpChange() {
-      const val = document.getElementById('otpNewVal').value.trim();
-      const otp = document.getElementById('otpCodeIn').value.trim();
-      if (!val || otp.length < 4) return showToast('Enter new value and OTP code.');
-      if (state.otpField === 'Email') state.email = val; else state.mobile = val;
-      closeModal('otpChangeModal');
-      renderAll();
-      showToast(`${state.otpField} updated securely via OTP.`);
+      const v = document.getElementById('otpNewVal').value.trim();
+      if (!v || document.getElementById('otpCodeIn').value.trim().length < 4) return showToast('Enter value & OTP.');
+      if (state.otpField === 'Email') state.email = v; else state.mobile = v;
+      closeModal('otpChangeModal'); renderAll();
+      showToast(`${state.otpField} updated via OTP.`);
     }
-
-    function submitKYC() {
-      const num = document.getElementById('kycDocNum').value.trim();
-      if (!num) return showToast('Enter your document number.');
-      state.kyc = 'Under Review';
-      closeModal('kycModal');
-      renderAll();
-      showToast('KYC submitted and is under review.');
-    }
-
     function savePin() {
-      const p1 = document.getElementById('newPin1').value.trim();
-      const p2 = document.getElementById('newPin2').value.trim();
-      if (p1.length < 4 || p1 !== p2) return showToast('PIN must be 4-6 digits and match.');
-      state.pin = p1;
-      localStorage.setItem('cg_pin', p1);
-      closeModal('pinModal');
-      renderAll();
-      showToast('Withdrawal PIN saved securely.');
+      const p1 = document.getElementById('newPin1').value.trim(), p2 = document.getElementById('newPin2').value.trim();
+      if (p1.length < 4 || p1 !== p2) return showToast('PIN must be 4-6 digits & match.');
+      state.pin = p1; localStorage.setItem('cg_pin', p1);
+      closeModal('pinModal'); renderAll(); showToast('Withdrawal PIN saved.');
     }
-
     function logoutAllDevices() {
-      document.getElementById('sessionList').innerHTML = `
-        <div class="list-row" style="padding:6px 0;">
-          <div><strong>Android • Chrome Mobile</strong><div class="list-sub">IP: 103.88.142.19 • Active now</div></div>
-          <span class="badge green">This Device</span>
-        </div>`;
-      showToast('All other active sessions logged out.');
+      document.getElementById('sessionList').innerHTML = `<div class="list-row" style="padding:6px 0;"><div><strong>Android • Chrome Mobile</strong><div class="list-sub">IP: 103.88.142.19 • Active now</div></div><span class="badge green">This Device</span></div>`;
+      showToast('All other sessions logged out.');
     }
-
-    function shareSocial(platform) {
+    function shareSocial(p) {
       const link = encodeURIComponent(document.getElementById('refLinkBox').value);
-      const txt = encodeURIComponent('Join me on COINGROW365 for automated daily staking rewards: ');
+      const txt = encodeURIComponent('Join COINGROW365 for automated daily USDT staking rewards: ');
       const urls = {
         whatsapp: `https://wa.me/?text=${txt}${link}`,
         telegram: `https://t.me/share/url?url=${link}&text=${txt}`,
         x: `https://twitter.com/intent/tweet?text=${txt}&url=${link}`,
         facebook: `https://www.facebook.com/sharer/sharer.php?u=${link}`
       };
-      window.open(urls[platform], '_blank');
+      window.open(urls[p], '_blank');
     }
-
     function sendSupport() {
-      const s = document.getElementById('supSub').value.trim();
-      const m = document.getElementById('supMsg').value.trim();
-      if (!s || !m) return showToast('Please enter subject and message.');
-      document.getElementById('supSub').value = '';
-      document.getElementById('supMsg').value = '';
-      closeModal('supportModal');
-      showToast('Support ticket submitted. Our desk will reply shortly.');
+      if (!document.getElementById('supSub').value.trim() || !document.getElementById('supMsg').value.trim()) return showToast('Fill subject & message.');
+      document.getElementById('supSub').value = ''; document.getElementById('supMsg').value = '';
+      closeModal('supportModal'); showToast('Support ticket sent!');
     }
 
     function filterTx(type, btn) {
       document.querySelectorAll('#txChips .chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      renderTx(type);
+      btn.classList.add('active'); renderTx(type);
     }
-
     function renderTx(filter = 'all') {
       const items = filter === 'all' ? state.txs : state.txs.filter(t => t.type === filter);
       document.getElementById('txHistoryList').innerHTML = items.length ? items.map(t => `
         <div class="list-row">
           <div><strong>${t.type}</strong><div class="list-sub">${t.date}</div></div>
-          <div style="text-align:right;">
-            <strong style="color:${t.amt.startsWith('+') ? 'var(--teal-light)' : 'var(--gold-light)'};">${t.amt}</strong>
-            <div class="list-sub">${t.status}</div>
-          </div>
-        </div>`).join('') : '<div class="list-sub" style="padding:10px 0;">No transactions in this category.</div>';
+          <div style="text-align:right;"><strong style="color:var(--teal-light);">${t.amt}</strong><div class="list-sub">${t.status}</div></div>
+        </div>`).join('') : '<div class="list-sub" style="padding:10px 0;">No transactions found.</div>';
+    }
+
+    function renderTicker() {
+      const coins = ['BTC', 'ETH', 'BNB', 'SOL'];
+      const html = coins.map(s => {
+        const c = CRYPTO[s];
+        return `<span class="tick-item"><span class="tick-sym">${s}</span><span>$${c.price.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}</span><span class="${c.chg>=0?'up':'down'}">${c.chg>=0?'+':''}${c.chg.toFixed(2)}%</span></span>`;
+      }).join('') + `<span class="tick-item"><span class="tick-sym">USDT/INR</span><span>₹${SITE_CONFIG.swap.inrPerUsdt.toFixed(2)}</span><span class="up">LIVE</span></span>`;
+      document.getElementById('cryptoTickerTrack').innerHTML = html + html;
     }
 
     function renderAll() {
-      document.getElementById('hdrBalance').textContent = fmtMoney(state.balance);
-      document.getElementById('accBalance').textContent = fmtMoney(state.balance);
+      document.getElementById('hdrBalance').textContent = fmtMoney(state.wallets.USDT);
+      document.getElementById('accBalance').textContent = fmtMoney(state.wallets.USDT);
       document.getElementById('homeActiveAmt').textContent = fmtMoney(state.activeStake);
       document.getElementById('homeEarned').textContent = fmtMoney(state.earned);
       document.getElementById('homeTeamCount').textContent = `${TEAM_MEMBERS.length} Members`;
@@ -1351,25 +1683,26 @@
       document.getElementById('homeProgPct').textContent = pct + '%';
       document.getElementById('homeProgFill').style.width = pct + '%';
 
-      /* Crypto List */
-      document.getElementById('cryptoList').innerHTML = CRYPTO.map(c => `
-        <div class="crypto-row">
-          <div class="coin-left">
-            <span class="coin-badge">${c.sym}</span>
-            <div><div class="coin-sym">${c.sym} / USDT</div><div class="coin-name">${c.name}</div></div>
+      /* Home Live Activity */
+      document.getElementById('liveFeedList').innerHTML = LIVE_FEED.map(f => `
+        <div class="activity-item">
+          <div class="act-left">
+            <span class="act-ico ${f.gold ? 'gold' : ''}">${f.gold ? '★' : '⚡'}</span>
+            <div><strong>${f.user}</strong><div class="list-sub">${f.action} • ${f.time}</div></div>
           </div>
-          <div class="coin-right">
-            <div class="coin-price">$${c.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-            <div class="coin-chg ${c.chg >= 0 ? 'up' : 'down'}">${c.chg >= 0 ? '+' : ''}${c.chg.toFixed(2)}%</div>
-          </div>
+          <strong style="color:${f.gold ? 'var(--gold-light)' : 'var(--teal-light)'};">${f.amt}</strong>
         </div>`).join('');
 
-      /* Plans */
+      /* Premium Plan Cards with Metallic Rank Badges */
       document.getElementById('plansAllView').innerHTML = PLANS.map(p => `
-        <div class="plan-card">
+        <div class="plan-card ${p.theme}">
+          <span class="rank-ribbon ${p.rb}">
+            <svg viewBox="0 0 24 24"><path d="M5 16 3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5Zm14 3H5v2h14v-2Z"/></svg>
+            ${p.rank}
+          </span>
           <div class="plan-top">
             <div class="plan-name">${p.name}</div>
-            <span class="plan-rate">${p.daily}% Daily</span>
+            <div class="plan-rate">${p.daily}%<small>Daily USDT</small></div>
           </div>
           <div class="plan-specs">
             <div><div class="spec-k">Duration</div><div class="spec-v">${p.days} Days</div></div>
@@ -1377,58 +1710,59 @@
             <div><div class="spec-k">Total Return</div><div class="spec-v" style="color:var(--teal-light);">${(p.daily * p.days).toFixed(0)}% + Principal</div></div>
             <div><div class="spec-k">Payout Cycle</div><div class="spec-v">Every 24 Hours</div></div>
           </div>
-          <button type="button" class="btn btn-gold" onclick="openInvestModal('${p.id}')">Invest Now</button>
+          <button type="button" class="btn btn-gold" onclick="openInvestModal('${p.id}')">Invest Now (USDT)</button>
         </div>`).join('');
 
       document.getElementById('plansActiveView').innerHTML = state.activePlans.map(ap => `
-        <div class="plan-card">
+        <div class="plan-card plan-silver">
           <div class="plan-top">
             <div class="plan-name">${ap.name}</div>
             <span class="badge ${ap.compound ? 'green' : 'gold'}">${ap.compound ? 'Auto-Reinvest ON' : 'Standard'}</span>
           </div>
           <div class="plan-specs">
             <div><div class="spec-k">Invested</div><div class="spec-v">${fmtMoney(ap.amount)}</div></div>
-            <div><div class="spec-k">Profit Earned</div><div class="spec-v" style="color:var(--teal-light);">${fmtMoney(ap.earned)}</div></div>
+            <div><div class="spec-k">Earned</div><div class="spec-v" style="color:var(--teal-light);">${fmtMoney(ap.earned)}</div></div>
             <div><div class="spec-k">Daily Rate</div><div class="spec-v">${ap.daily}% / 24h</div></div>
             <div><div class="spec-k">Next Payout</div><div class="spec-v active-cd" style="color:var(--gold-light);">23:59:59</div></div>
           </div>
-          <div class="spec-k">Plan Progress (${ap.progress}%)</div>
+          <div class="spec-k">Progress (${ap.progress}%)</div>
           <div class="prog-track"><div class="prog-fill" style="width:${ap.progress}%;"></div></div>
         </div>`).join('');
 
       /* Promotion */
+      document.getElementById('promoQrBox').innerHTML = qrSvg('REF', 66);
       document.getElementById('refCodeBox').value = state.username.toUpperCase();
       document.getElementById('refLinkBox').value = `${location.origin}${location.pathname.replace('dashboard.html', 'auth.html')}?ref=${state.username}#register`;
       document.getElementById('promoTotalTeam').textContent = TEAM_MEMBERS.length;
-      document.getElementById('promoActiveTeam').textContent = TEAM_MEMBERS.filter(m => m.status === 'Active').length;
+      document.getElementById('promoActiveTeam').textContent = TEAM_MEMBERS.filter(m => m.active).length;
       document.getElementById('promoRefIncome').textContent = fmtMoney(state.refIncome);
 
-      document.getElementById('levelList').innerHTML = LEVELS.map(l => `
-        <div class="list-row">
-          <div><strong>Level ${l.lvl}</strong><div class="list-sub">Commission Rate: ${l.pct}</div></div>
-          <span class="badge ${l.count > 0 ? 'gold' : ''}">${l.count} Members</span>
-        </div>`).join('');
-
-      document.getElementById('teamMemberList').innerHTML = TEAM_MEMBERS.map(m => `
-        <div class="list-row">
-          <div><strong>${m.user}</strong><div class="list-sub">ID: ${m.id} • ${m.level}</div></div>
-          <span class="badge ${m.status === 'Active' ? 'green' : 'gold'}">${m.status}</span>
-        </div>`).join('');
+      document.getElementById('levelList').innerHTML = LEVELS.map(l => {
+        const cnt = TEAM_MEMBERS.filter(m => m.level === l.lvl).length;
+        return `
+          <div class="level-row" onclick="openLevelUsersModal(${l.lvl})">
+            <div><strong>Level ${l.lvl}</strong><div class="list-sub">Commission: ${l.pct}</div></div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="badge ${cnt > 0 ? 'gold' : ''}">${cnt} Users</span>
+              <span style="color:var(--text-muted);font-weight:700;">&rsaquo;</span>
+            </div>
+          </div>`;
+      }).join('');
 
       /* My Account */
-      document.getElementById('profUsername').value = state.username;
+      document.getElementById('profUserText').textContent = state.username;
       document.getElementById('lbMyUser').textContent = '@' + state.username;
-      document.getElementById('savedWalletAddr').value = state.walletAddr;
       document.getElementById('secEmailVal').textContent = state.email;
       document.getElementById('secMobileVal').textContent = state.mobile;
-      document.getElementById('kycStatusBadge').textContent = state.kyc;
-      document.getElementById('secKycVal').textContent = state.kyc;
-      document.getElementById('pinStatusText').textContent = state.pin ? 'Withdrawal PIN Active' : '4-6 digit payout security PIN';
+      document.getElementById('menuKycBadge').textContent = state.kyc;
+      document.getElementById('kycModalStatus').textContent = state.kyc;
+      document.getElementById('pinStatusText').textContent = state.pin ? 'Withdrawal PIN Active' : '4-6 digit fund password';
+      document.getElementById('swapTriggerBtn').style.display = SITE_CONFIG.swap.enabled ? 'flex' : 'none';
 
+      renderTicker();
       renderTx();
     }
 
-    /* Live 24-Hour Countdown & Subtle Live Market Ticks */
     setInterval(() => {
       state.countdownSec = state.countdownSec > 0 ? state.countdownSec - 1 : 86399;
       const h = String(Math.floor(state.countdownSec / 3600)).padStart(2, '0');
@@ -1440,26 +1774,14 @@
     }, 1000);
 
     setInterval(() => {
-      CRYPTO.forEach(c => {
-        const delta = (Math.random() - 0.49) * (c.price * 0.0006);
-        c.price = Math.max(1, c.price + delta);
+      ['BTC', 'ETH', 'BNB', 'SOL'].forEach(s => {
+        CRYPTO[s].price = Math.max(1, CRYPTO[s].price + (Math.random() - 0.49) * (CRYPTO[s].price * 0.0005));
       });
-      document.getElementById('cryptoList').innerHTML = CRYPTO.map(c => `
-        <div class="crypto-row">
-          <div class="coin-left">
-            <span class="coin-badge">${c.sym}</span>
-            <div><div class="coin-sym">${c.sym} / USDT</div><div class="coin-name">${c.name}</div></div>
-          </div>
-          <div class="coin-right">
-            <div class="coin-price">$${c.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
-            <div class="coin-chg ${c.chg >= 0 ? 'up' : 'down'}">${c.chg >= 0 ? '+' : ''}${c.chg.toFixed(2)}%</div>
-          </div>
-        </div>`).join('');
-    }, 4500);
+      renderTicker();
+    }, 5000);
 
     renderAll();
-    if (location.hash === '#profile' || location.hash === '#account') switchTab('account');
-    setTimeout(() => showToast('<strong>Live Yield Active:</strong> Next 24h staking payout countdown running.'), 1400);
+    initSpecialOffer();
   </script>
 </body>
 </html>
