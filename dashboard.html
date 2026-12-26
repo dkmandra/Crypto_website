@@ -3200,7 +3200,15 @@
     <span style="font-size:11px;color:var(--gold-light);font-weight:800;" id="kycHeaderStatus">Pending</span>
   </div>
   <div class="sp-body">
-    <div class="glass-card" style="border-color:rgba(0,229,255,0.38);">
+    <div id="kycVerifiedLockCard" class="glass-card" style="display:none;border-color:rgba(16,185,129,0.65);background:radial-gradient(circle at top right,rgba(16,185,129,0.2),transparent 60%),linear-gradient(160deg,#0b2226,#060b16);text-align:center;padding:22px 16px;">
+      <div style="font-size:42px;margin-bottom:8px;">🪪✅</div>
+      <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(16,185,129,0.2);border:1px solid #10b981;color:#6ee7b7;font-size:11px;font-weight:900;margin-bottom:8px;">KYC VERIFIED</div>
+      <h3 style="font-size:18px;font-weight:900;color:#fff;margin-bottom:6px;">Identity Verification Complete</h3>
+      <p style="font-size:12px;color:#cbd5e1;margin-bottom:12px;">Your KYC documents are verified. Unlimited daily crypto &amp; UPI withdrawals are active, and re-submission is locked.</p>
+      <div id="kycVerifiedSummary" style="font-size:11.5px;color:#94a3b8;background:rgba(5,9,20,0.7);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:10px;text-align:left;"></div>
+    </div>
+
+    <div id="kycFormWrapper" class="glass-card" style="border-color:rgba(0,229,255,0.38);">
       <div style="font-size:13px;color:#cbd5e1;margin-bottom:12px;">Complete KYC with <strong>Document Front</strong>, <strong>Document Back</strong>, and a <strong>Live Selfie</strong> to unlock unlimited daily crypto & UPI withdrawals.</div>
 
       <label class="field-lbl">Full Name (As per ID) *</label>
@@ -4810,6 +4818,25 @@ function syncKycUiState(statusStr) {
   USER_ACC.kycVerified = isVerified;
   USER_ACC.kycStatus = raw;
 
+  const formWrap = document.getElementById('kycFormWrapper');
+  const lockCard = document.getElementById('kycVerifiedLockCard');
+  const summaryEl = document.getElementById('kycVerifiedSummary');
+
+  if (formWrap && lockCard) {
+    if (isVerified) {
+      formWrap.style.display = 'none';
+      lockCard.style.display = 'block';
+      if (summaryEl) {
+        const nameTxt = document.getElementById('kycFullName')?.value || USER_ACC.fullName || 'Verified User';
+        const docType = document.getElementById('kycDocType')?.value || 'Government ID';
+        summaryEl.innerHTML = `<div><strong>Holder:</strong> ${nameTxt}</div><div><strong>Document:</strong> ${docType}</div><div><strong>Status:</strong> <span style="color:#34d399;font-weight:800;">Verified ✓</span></div>`;
+      }
+    } else {
+      formWrap.style.display = 'block';
+      lockCard.style.display = 'none';
+    }
+  }
+
   const hdr = document.getElementById('kycHeaderStatus');
   if (hdr) {
     hdr.textContent = isVerified ? '✓ Verified' : raw;
@@ -5271,6 +5298,7 @@ async function confirmPlanInvest() {
   }
 
   USER_ACC.availableUsdt = newAvail;
+  USER_ACC.balanceUsdt = Math.max(0, Number((USER_ACC.balanceUsdt - amt).toFixed(2)));
   USER_ACC.activeInvested = newActiveInv;
   closeModal('planInvestModal');
   renderBalance();
@@ -5764,8 +5792,10 @@ renderAllDashboard();
         ...planObj,
         createdAt: serverTimestamp()
       });
+      const newBalDoc = Math.max(0, Number((Number(USER_ACC.balanceUsdt || 0) - Number(planObj.invested || 0)).toFixed(2)));
       await updateDoc(doc(db, 'users', currentUid), {
         availableUsdt: newAvail,
+        balanceUSDT: newBalDoc,
         activeInvested: newActiveInv
       });
       await addDoc(collection(db, 'users', currentUid, 'notifications'), {
