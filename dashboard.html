@@ -3770,6 +3770,7 @@ function saveUsername() {
   if (!v.startsWith('@')) v = '@' + v;
   USER_ACC.username = v;
   document.getElementById('profUsername').textContent = v;
+  if (window.cg365UpdateUserDoc) window.cg365UpdateUserDoc({ username: v });
   closeModal('usernameModal');
   showToast('Username updated!');
 }
@@ -3903,12 +3904,28 @@ function downloadUpiQrPng(filename) {
   showToast('QR Code downloaded!');
 }
 
-function submitUpiDeposit() {
+async function submitUpiDeposit() {
   const utr = document.getElementById('upiUtrInput').value.trim();
+  const amtInr = parseFloat(document.getElementById('upiAmtInput').value) || 0;
+  const proofFile = document.getElementById('upiProofFile')?.files?.[0]?.name || 'Not attached';
+  if (amtInr < 1000) return showToast('Minimum UPI deposit is ₹1,000');
   if (utr.length < 6) return showToast('Enter UTR / Transaction Reference Number');
+
+  const rate = ADMIN_ACCOUNT_CONFIG.inrRate || 88;
+  const feePct = ADMIN_ACCOUNT_CONFIG.swapFeeInrPct || 0;
+  const expectedUsdt = Number(((amtInr * (1 - feePct / 100)) / rate).toFixed(2));
+  const txId = 'TX-DP-' + Math.floor(10000 + Math.random() * 89999);
+
+  if (window.cg365SubmitDeposit) {
+    const ok = await window.cg365SubmitDeposit({
+      txId, method: 'UPI', amountInr: amtInr, expectedUsdt, utr, proofFile, status: 'Pending'
+    });
+    if (!ok) return;
+  }
+
   document.getElementById('upiUtrInput').value = '';
   document.getElementById('upiProofLabel').textContent = 'Tap to Upload Screenshot';
-  showToast('Deposit request submitted for manual verification!');
+  showToast('Deposit request saved! Pending admin verification.');
   resetDepositFlow();
   closeSubpage('spDeposit');
 }
@@ -4061,23 +4078,26 @@ function calcWithdrawBreakdown() {
   document.getElementById('wdKycWarn').style.display = needKyc ? 'block' : 'none';
 }
 
-function submitWithdraw() {
+async function submitWithdraw() {
   const cfg = ADMIN_ACCOUNT_CONFIG.withdraw;
   const amt = parseFloat(document.getElementById('wdAmtInput').value) || 0;
   const pin = document.getElementById('wdPinInput').value.trim();
 
   let destSummary = '';
+  let destDetail = {};
   if (wdMode === 'crypto') {
     const net = document.getElementById('wdNetSelect').value;
     const addr = document.getElementById('wdCryptoAddrInput').value.trim();
     if (addr.length < 8) return showToast('Enter a valid Crypto address');
     destSummary = `${net} • ${addr.slice(0,10)}...`;
+    destDetail = { network: net, address: addr };
   } else {
     const holder = document.getElementById('wdUpiNameInput').value.trim();
     const upi = document.getElementById('wdUpiIdInput').value.trim();
     if (holder.length < 2) return showToast('Enter account holder name');
     if (!upi.includes('@')) return showToast('Enter a valid UPI ID');
     destSummary = `${holder} (${upi})`;
+    destDetail = { holderName: holder, upiId: upi };
   }
 
   if (amt < cfg.minUsdt) return showToast(`Minimum withdrawal is ${cfg.minUsdt} USDT`);
@@ -4088,26 +4108,29 @@ function submitWithdraw() {
   }
   if (pin.length < 4) return showToast('Enter your 6-digit Withdrawal PIN');
 
-  USER_ACC.availableUsdt -= amt;
-  USER_ACC.balanceUsdt -= amt;
+  const feeUsdt = wdMode === 'crypto' ? cfg.cryptoFeeUsdt : Number((amt * (cfg.upiFeePct / 100)).toFixed(2));
+  const netUsdt = Number(Math.max(0, amt - feeUsdt).toFixed(2));
+  const txId = 'TX-WD-' + Math.floor(10000 + Math.random() * 89999);
+  const newAvail = Number((USER_ACC.availableUsdt - amt).toFixed(2));
+  const newBal = Number(Math.max(0, USER_ACC.balanceUsdt - amt).toFixed(2));
+
+  if (window.cg365SubmitWithdraw) {
+    const ok = await window.cg365SubmitWithdraw({
+      txId, mode: wdMode, amountUsdt: amt, feeUsdt, netUsdt,
+      destination: destSummary, destDetail, status: 'Pending',
+      newAvail, newBal
+    });
+    if (!ok) return;
+  }
+
+  USER_ACC.availableUsdt = newAvail;
+  USER_ACC.balanceUsdt = newBal;
   wdUsedToday += amt;
-  USER_ACC.transactions.unshift({
-    id: 'TX-WD-' + Math.floor(10000 + Math.random() * 89999),
-    category: 'Withdraw',
-    asset: wdMode === 'crypto' ? 'USDT' : 'INR',
-    period: '24h',
-    dir: 'debit',
-    type: `Withdraw (${wdMode === 'crypto' ? 'Crypto' : 'UPI INR'})`,
-    amt: `-$${amt.toFixed(2)}`,
-    sub: `${destSummary} • Pending`,
-    date: '12/25/2026, Just now',
-    status: 'Pending'
-  });
   document.getElementById('wdPinInput').value = '';
   renderBalance();
   renderTransactions();
   calcWithdrawBreakdown();
-  showToast('Withdrawal request submitted!');
+  showToast('Withdrawal request saved! Pending review.');
   closeSubpage('spWithdraw');
 }
 
@@ -4454,6 +4477,7 @@ function addPayoutMethod() {
     USER_ACC.wallets.push({ kind: 'UPI', network: 'UPI', label: 'Saved UPI', val, holder, def: false });
     document.getElementById('newUpiId').value = '';
   }
+  if (window.cg365UpdateUserDoc) window.cg365UpdateUserDoc({ savedWallets: USER_ACC.wallets });
   renderWallets();
   showToast('Payout method saved!');
 }
@@ -4583,20 +4607,32 @@ function previewKycFile(input, targetId, label) {
   showToast(`${label} uploaded!`);
 }
 
-function submitKyc() {
+async function submitKyc() {
+  const fullName = document.getElementById('kycFullName').value.trim();
+  const docType = document.getElementById('kycDocType').value;
   const docNum = document.getElementById('kycDocNum').value.trim();
-  const frontOk = document.getElementById('kycFrontInput').files?.length > 0;
-  const backOk = document.getElementById('kycBackInput').files?.length > 0;
-  const selfieOk = document.getElementById('kycSelfieInput').files?.length > 0;
+  const frontFile = document.getElementById('kycFrontInput').files?.[0]?.name || '';
+  const backFile = document.getElementById('kycBackInput').files?.[0]?.name || '';
+  const selfieFile = document.getElementById('kycSelfieInput').files?.[0]?.name || '';
   if (!docNum) return showToast('Enter Document Number');
-  if (!frontOk || !backOk || !selfieOk) return showToast('Upload Front, Back & Live Selfie');
-  USER_ACC.kycVerified = true;
-  document.getElementById('kycHeaderStatus').textContent = '✓ Verified';
-  document.getElementById('kycHeaderStatus').style.color = '#34d399';
-  updateSecurityScore();
-renderSecurityCenter();
-  calcWithdrawBreakdown();
-  showToast('KYC Submitted (Front, Back & Selfie)!');
+  if (!frontFile || !backFile || !selfieFile) return showToast('Upload Front, Back & Live Selfie');
+
+  if (window.cg365SubmitKyc) {
+    const ok = await window.cg365SubmitKyc({
+      fullName, docType, docNum, frontFile, backFile, selfieFile, status: 'Pending Review'
+    });
+    if (!ok) return;
+  }
+
+  document.getElementById('kycHeaderStatus').textContent = 'Pending Review';
+  document.getElementById('kycHeaderStatus').style.color = 'var(--gold-light)';
+  const kycBadge = document.getElementById('kycMenuBadge');
+  if (kycBadge) {
+    kycBadge.textContent = 'Pending Review';
+    kycBadge.style.background = 'rgba(245,185,66,0.18)';
+    kycBadge.style.color = 'var(--gold-light)';
+  }
+  showToast('KYC submitted! Waiting for Admin approval.');
   closeSubpage('spKyc');
 }
 
@@ -4916,7 +4952,20 @@ function renderAll7Plans() {
 
 function renderMyActivePlans() {
   const el = document.getElementById('myActivePlansCards');
+  const totalInv = RUNNING_PLANS.reduce((s, p) => s + (Number(p.invested) || 0), 0);
+  const totalDaily = RUNNING_PLANS.reduce((s, p) => s + (Number(p.daily) || 0), 0);
+  const ovInv = document.getElementById('plOverInv');
+  const ovDay = document.getElementById('plOverDaily');
+  const homeCnt = document.getElementById('homeActiveCountTxt');
+  if (ovInv) ovInv.textContent = `$${totalInv.toLocaleString(undefined,{minimumFractionDigits:2})}`;
+  if (ovDay) ovDay.textContent = `+$${totalDaily.toFixed(2)}/Day`;
+  if (homeCnt) homeCnt.textContent = `${RUNNING_PLANS.length} Active Plan${RUNNING_PLANS.length === 1 ? '' : 's'}`;
   if (!el) return;
+  if (!RUNNING_PLANS.length) {
+    el.innerHTML = `<div class="glass-card" style="text-align:center;color:var(--text-muted);padding:24px;">No active plans yet. Tap <strong>All Plans (7)</strong> to start earning daily USDT.</div>`;
+    filterProfitHist('All', null);
+    return;
+  }
   el.innerHTML = RUNNING_PLANS.map(rp => `
     <div class="glass-card" style="border-color:${rp.border};">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
@@ -4992,21 +5041,39 @@ function updateInvestModalPreview() {
   document.getElementById('invModalTotal').textContent = `$${(amt + daily * p.days).toFixed(2)} USDT`;
 }
 
-function confirmPlanInvest() {
+async function confirmPlanInvest() {
   const p = ADMIN_SITE_CONFIG.plans.find(x => x.id === selectedPlanId);
   if (!p) return;
   const amt = parseFloat(document.getElementById('invModalAmt').value) || 0;
   if (amt < p.min || amt > p.max) return showToast(`Enter amount between $${p.min} and $${p.max}`);
   if (amt > USER_ACC.availableUsdt) return showToast('Insufficient Available USDT balance');
-  USER_ACC.availableUsdt -= amt;
-  USER_ACC.activeInvested += amt;
-  const daily = amt * (p.dailyPct / 100);
-  RUNNING_PLANS.unshift({ name: p.name, tier: 'Active Plan', icon: p.icon, border: p.border, invested: amt, rate: p.dailyPct, daily, earned: 0, left: `${p.days}/${p.days}`, pct: 5, dayTxt: `Day 1 of ${p.days}`, start: 'Today', mat: `+${p.days} Days`, auto: false });
+
+  const daily = Number((amt * (p.dailyPct / 100)).toFixed(2));
+  const newAvail = Number((USER_ACC.availableUsdt - amt).toFixed(2));
+  const newActiveInv = Number((USER_ACC.activeInvested + amt).toFixed(2));
+  const nowStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  const matDate = new Date(Date.now() + p.days * 86400000).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+
+  const planObj = {
+    planId: p.id, name: p.name, tier: 'Active Plan', icon: p.icon, border: p.border,
+    invested: amt, rate: p.dailyPct, daily, earned: 0,
+    left: `${p.days}/${p.days}`, pct: 5, dayTxt: `Day 1 of ${p.days}`,
+    start: nowStr, mat: matDate, auto: false, status: 'Running',
+    createdAtMs: Date.now()
+  };
+
+  if (window.cg365ActivatePlan) {
+    const ok = await window.cg365ActivatePlan(planObj, newAvail, newActiveInv);
+    if (!ok) return;
+  }
+
+  USER_ACC.availableUsdt = newAvail;
+  USER_ACC.activeInvested = newActiveInv;
   closeModal('planInvestModal');
   renderBalance();
   renderMyActivePlans();
-    renderActivePlansSubpage();
-    renderNotificationsCenter();
+  renderActivePlansSubpage();
+  renderNotificationsCenter();
   triggerCelebration(`$${amt.toLocaleString()} Active!`, `${p.name} activated • +$${daily.toFixed(2)} USDT every 24h`);
 }
 
@@ -5151,7 +5218,7 @@ function renderActivePlansSubpage() {
         <div><div style="font-size:10.5px;color:var(--text-muted);">Status</div><strong style="font-size:15px;color:#34d399;">${RUNNING_PLANS.length} Running</strong></div>
       </div>
     </div>`;
-  const cards = RUNNING_PLANS.map(rp => `
+  const cards = RUNNING_PLANS.length ? RUNNING_PLANS.map(rp => `
     <div class="glass-card" style="border-color:${rp.border};">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
         <div style="display:flex;align-items:center;gap:9px;">
@@ -5165,7 +5232,7 @@ function renderActivePlansSubpage() {
         <div><span class="wb-lbl">Daily Rate</span><strong>${rp.rate}%</strong></div>
         <div><span class="wb-lbl">Earned</span><strong style="color:#34d399;">+$${rp.earned}</strong></div>
       </div>
-    </div>`).join('');
+    </div>`).join('') : `<div class="glass-card" style="text-align:center;color:var(--text-muted);padding:20px;">No active plans yet.</div>`;
   el.innerHTML = overview + cards;
 }
 
@@ -5199,7 +5266,7 @@ renderAllDashboard();
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import { getFirestore, doc, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { getFirestore, doc, collection, addDoc, onSnapshot, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDjDNiANTLiKC3-YflHTbauZbq-y0wQg0Q",
@@ -5216,7 +5283,10 @@ renderAllDashboard();
   const db = getFirestore(app);
 
   let currentUid = null;
+  let currentAuthUser = null;
   let unsubUser = null;
+  let unsubPlans = null;
+  let unsubTxs = null;
   let unsubConfig = null;
 
   function hideAuthOverlay() {
@@ -5244,9 +5314,9 @@ renderAllDashboard();
     const availUsdt = Number(data.availableUsdt ?? balUsdt);
     const activeInv = Number(data.activeInvested ?? 0);
     const vipNum = parseVipNum(data.vipLevel);
-    const isKyc = String(data.kycStatus || '').toLowerCase() === 'verified';
+    const kycRaw = String(data.kycStatus || 'Unverified');
+    const isKyc = kycRaw.toLowerCase() === 'verified';
 
-    // Sync USER_ACC object
     USER_ACC.userId = userId;
     USER_ACC.username = username;
     USER_ACC.email = data.email || authUser.email || '';
@@ -5257,8 +5327,10 @@ renderAllDashboard();
     USER_ACC.vipLevel = vipNum;
     USER_ACC.kycVerified = isKyc;
     USER_ACC.twoFa = Boolean(data.twoFaEnabled);
+    if (Array.isArray(data.savedWallets)) {
+      USER_ACC.wallets = data.savedWallets;
+    }
 
-    // Update Profile Hero DOM
     const elName = document.getElementById('profFullName');
     const elUser = document.getElementById('profUsername');
     const elId = document.getElementById('profUserId');
@@ -5270,7 +5342,18 @@ renderAllDashboard();
     if (elVip) elVip.textContent = `VIP ${vipNum}`;
     if (elAv && !elAv.querySelector('img')) elAv.textContent = getInitials(fullName);
 
-    // Update Referral Link & Form Defaults
+    const kycBadge = document.getElementById('kycMenuBadge');
+    const kycHdr = document.getElementById('kycHeaderStatus');
+    if (kycBadge) {
+      kycBadge.textContent = isKyc ? '✓ Verified' : kycRaw;
+      kycBadge.style.background = isKyc ? 'rgba(16,185,129,0.16)' : 'rgba(245,185,66,0.18)';
+      kycBadge.style.color = isKyc ? '#34d399' : 'var(--gold-light)';
+    }
+    if (kycHdr) {
+      kycHdr.textContent = isKyc ? '✓ Verified' : kycRaw;
+      kycHdr.style.color = isKyc ? '#34d399' : 'var(--gold-light)';
+    }
+
     const refLink = `https://coingrow365.com/ref/${refCode}`;
     const lbRef = document.getElementById('lbRefLinkInput');
     if (lbRef) lbRef.value = refLink;
@@ -5281,22 +5364,165 @@ renderAllDashboard();
     const newUpiH = document.getElementById('newUpiHolder');
     if (newUpiH) newUpiH.value = fullName;
 
-    // Re-render all dashboard widgets with live data
     renderAllDashboard();
   }
 
   window.cg365UpdateUserDoc = async function(fields) {
-    if (!currentUid) return;
+    if (!currentUid) return false;
     try {
       await updateDoc(doc(db, 'users', currentUid), fields);
+      return true;
     } catch (e) {
       console.warn('Firestore update failed:', e);
+      showToast('Sync error: ' + (e.message || 'Check connection'));
+      return false;
+    }
+  };
+
+  window.cg365SubmitDeposit = async function(payload) {
+    if (!currentUid) return false;
+    try {
+      const nowMs = Date.now();
+      const dateStr = new Date().toLocaleString();
+      await addDoc(collection(db, 'deposits'), {
+        uid: currentUid,
+        userId: USER_ACC.userId,
+        email: USER_ACC.email,
+        ...payload,
+        createdAtMs: nowMs,
+        createdAt: serverTimestamp()
+      });
+      await addDoc(collection(db, 'users', currentUid, 'transactions'), {
+        id: payload.txId,
+        category: 'Deposit',
+        asset: 'INR',
+        period: '24h',
+        dir: 'credit',
+        type: `Deposit (UPI ₹${payload.amountInr})`,
+        amt: `+$${payload.expectedUsdt}`,
+        sub: `UTR: ${payload.utr} • Pending`,
+        date: dateStr,
+        status: 'Pending',
+        createdAtMs: nowMs,
+        createdAt: serverTimestamp()
+      });
+      return true;
+    } catch (e) {
+      console.warn('Deposit save failed:', e);
+      showToast('Failed to save deposit: ' + (e.message || 'Error'));
+      return false;
+    }
+  };
+
+  window.cg365SubmitWithdraw = async function(payload) {
+    if (!currentUid) return false;
+    try {
+      const nowMs = Date.now();
+      const dateStr = new Date().toLocaleString();
+      await addDoc(collection(db, 'withdrawals'), {
+        uid: currentUid,
+        userId: USER_ACC.userId,
+        email: USER_ACC.email,
+        txId: payload.txId,
+        mode: payload.mode,
+        amountUsdt: payload.amountUsdt,
+        feeUsdt: payload.feeUsdt,
+        netUsdt: payload.netUsdt,
+        destination: payload.destination,
+        destDetail: payload.destDetail,
+        status: 'Pending',
+        createdAtMs: nowMs,
+        createdAt: serverTimestamp()
+      });
+      await updateDoc(doc(db, 'users', currentUid), {
+        availableUsdt: payload.newAvail,
+        balanceUSDT: payload.newBal
+      });
+      await addDoc(collection(db, 'users', currentUid, 'transactions'), {
+        id: payload.txId,
+        category: 'Withdraw',
+        asset: payload.mode === 'crypto' ? 'USDT' : 'INR',
+        period: '24h',
+        dir: 'debit',
+        type: `Withdraw (${payload.mode === 'crypto' ? 'Crypto' : 'UPI INR'})`,
+        amt: `-$${payload.amountUsdt.toFixed(2)}`,
+        sub: `${payload.destination} • Pending`,
+        date: dateStr,
+        status: 'Pending',
+        createdAtMs: nowMs,
+        createdAt: serverTimestamp()
+      });
+      return true;
+    } catch (e) {
+      console.warn('Withdraw save failed:', e);
+      showToast('Failed to save withdrawal: ' + (e.message || 'Error'));
+      return false;
+    }
+  };
+
+  window.cg365SubmitKyc = async function(payload) {
+    if (!currentUid) return false;
+    try {
+      await addDoc(collection(db, 'kyc_requests'), {
+        uid: currentUid,
+        userId: USER_ACC.userId,
+        email: USER_ACC.email,
+        ...payload,
+        createdAtMs: Date.now(),
+        createdAt: serverTimestamp()
+      });
+      await updateDoc(doc(db, 'users', currentUid), {
+        kycStatus: 'Pending Review'
+      });
+      return true;
+    } catch (e) {
+      console.warn('KYC save failed:', e);
+      showToast('Failed to submit KYC: ' + (e.message || 'Error'));
+      return false;
+    }
+  };
+
+  window.cg365ActivatePlan = async function(planObj, newAvail, newActiveInv) {
+    if (!currentUid) return false;
+    try {
+      const nowMs = Date.now();
+      const dateStr = new Date().toLocaleString();
+      const txId = 'TX-PL-' + Math.floor(10000 + Math.random() * 89999);
+      await addDoc(collection(db, 'users', currentUid, 'activePlans'), {
+        ...planObj,
+        createdAt: serverTimestamp()
+      });
+      await updateDoc(doc(db, 'users', currentUid), {
+        availableUsdt: newAvail,
+        activeInvested: newActiveInv
+      });
+      await addDoc(collection(db, 'users', currentUid, 'transactions'), {
+        id: txId,
+        category: 'Bill',
+        asset: 'USDT',
+        period: '24h',
+        dir: 'debit',
+        type: `${planObj.name} Activated`,
+        amt: `-$${planObj.invested.toFixed(2)}`,
+        sub: `${planObj.rate}%/Day • Running`,
+        date: dateStr,
+        status: 'Completed',
+        createdAtMs: nowMs,
+        createdAt: serverTimestamp()
+      });
+      return true;
+    } catch (e) {
+      console.warn('Plan activation failed:', e);
+      showToast('Failed to activate plan: ' + (e.message || 'Error'));
+      return false;
     }
   };
 
   window.cg365Logout = async function() {
     try {
       if (unsubUser) unsubUser();
+      if (unsubPlans) unsubPlans();
+      if (unsubTxs) unsubTxs();
       if (unsubConfig) unsubConfig();
       await signOut(auth);
       closeModal('logoutModal');
@@ -5313,8 +5539,8 @@ renderAllDashboard();
       return;
     }
     currentUid = user.uid;
+    currentAuthUser = user;
 
-    // Live listener on users/{uid}
     if (unsubUser) unsubUser();
     unsubUser = onSnapshot(doc(db, 'users', user.uid), (snap) => {
       const data = snap.exists() ? snap.data() : {};
@@ -5325,7 +5551,24 @@ renderAllDashboard();
       hideAuthOverlay();
     });
 
-    // Live listener on site_config/global (Admin Panel hook)
+    if (unsubPlans) unsubPlans();
+    unsubPlans = onSnapshot(collection(db, 'users', user.uid, 'activePlans'), (snap) => {
+      const items = snap.docs.map(d => ({ docId: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+      RUNNING_PLANS.length = 0;
+      items.forEach(p => RUNNING_PLANS.push(p));
+      renderMyActivePlans();
+      renderActivePlansSubpage();
+    }, (err) => console.warn('ActivePlans listener error:', err));
+
+    if (unsubTxs) unsubTxs();
+    unsubTxs = onSnapshot(collection(db, 'users', user.uid, 'transactions'), (snap) => {
+      const items = snap.docs.map(d => ({ docId: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+      USER_ACC.transactions = items;
+      renderTransactions();
+    }, (err) => console.warn('Transactions listener error:', err));
+
     if (unsubConfig) unsubConfig();
     unsubConfig = onSnapshot(doc(db, 'site_config', 'global'), (snap) => {
       if (snap.exists() && typeof window.loadAdminConfigFromFirestore === 'function') {
