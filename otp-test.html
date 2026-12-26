@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family:sans-serif;padding:24px;background:#040812;color:#fff;">
+  <h3>OTP Test</h3>
+  <input id="em" type="email" placeholder="Apna Resend email" style="padding:10px;width:100%;margin-bottom:10px;">
+  <button onclick="sendOtp()" style="padding:10px 16px;">Send OTP</button>
+  <br><br>
+  <input id="code" type="text" placeholder="6-digit OTP" style="padding:10px;width:100%;margin-bottom:10px;">
+  <button onclick="verifyOtp()" style="padding:10px 16px;">Verify OTP</button>
+  <pre id="out" style="margin-top:16px;background:#0b1426;padding:12px;"></pre>
+
+  <script>
+    const URL = "https://cg365-otp.reenakmeena89.workers.dev";
+    const out = document.getElementById("out");
+
+    async function sendOtp() {
+      const email = document.getElementById("em").value.trim();
+      const r = await fetch(URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "send", email })
+      });
+      out.textContent = JSON.stringify(await r.json(), null, 2);
+    }
+
+    async function verifyOtp() {
+      const email = document.getElementById("em").value.trim();
+      const otp = document.getElementById("code").value.trim();
+      const r = await fetch(URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "verify", email, otp })
+      });
+      out.textContent = JSON.stringify(await r.json(), null, 2);
+    }
+  </script>
+</body>
+</html>
