@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CoinGrow365 — Complete Unified Dashboard</title>
+  <title>CoinGrow365 — Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-
-    :root {
+:root {
       --bg-main: #050914;
       --bg-card: #0c1324;
       --bg-card-2: #111b31;
@@ -1489,437 +1488,551 @@
       }
       .hero-bars-grid { grid-template-columns: 1fr 1fr; }
     }
-  
 
-    /* ================= UNIFIED DASHBOARD SHELL (HEADER + 4-TAB NAV) ================= */
-    .app-topbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 58px;
-      background: rgba(7, 12, 24, 0.94);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(245, 185, 66, 0.24);
-      z-index: 90;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 12px;
-      gap: 8px;
+    /* ================= LOCKED TOP HEADER & 4-TAB BOTTOM NAV ================= */
+    .cg-topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 58px;
+      background: rgba(6, 11, 23, 0.96); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 90; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px; gap: 8px;
     }
-    .brand-cluster {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .logo-spin-360 {
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-      animation: spinLogoY 6s linear infinite;
-      filter: drop-shadow(0 0 10px rgba(245, 185, 66, 0.45));
-    }
-    @keyframes spinLogoY {
-      0% { transform: rotateY(0deg); }
-      100% { transform: rotateY(360deg); }
-    }
-    .brand-name-txt {
-      font-size: 14.5px;
-      font-weight: 900;
-      letter-spacing: -0.3px;
-      background: linear-gradient(90deg, #fef08a, #f5b942, #00e5ff);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      white-space: nowrap;
-    }
-    .top-bal-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(245, 185, 66, 0.14);
-      border: 1px solid rgba(245, 185, 66, 0.52);
-      border-radius: 999px;
-      padding: 4px 5px 4px 11px;
-      font-size: 12.5px;
-      font-weight: 900;
-      color: var(--gold-light);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .top-bal-plus {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
+    .cg-brand { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .cg-logo-365 {
+      width: 34px; height: 34px; border-radius: 10px;
       background: linear-gradient(135deg, #fef08a, #f59e0b);
-      color: #090d16;
-      font-size: 15px;
-      font-weight: 900;
-      display: grid;
-      place-items: center;
-      line-height: 1;
+      border: 2px solid #00e5ff; box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+      display: grid; place-items: center; font-size: 12px; font-weight: 900; color: #050914;
+      flex-shrink: 0;
+    }
+    .cg-bal-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(15, 25, 48, 0.92); border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 999px; padding: 4px 5px 4px 12px; cursor: pointer;
+    }
+    .cg-bal-plus {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: linear-gradient(135deg, #00e5ff, #3b82f6);
+      color: #030712; font-size: 16px; font-weight: 900; display: grid; place-items: center;
+    }
+    .cg-top-icons { display: flex; align-items: center; gap: 7px; }
+    .cg-bell-btn {
+      position: relative; width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      display: grid; place-items: center; font-size: 15px;
+    }
+    .cg-bell-dot {
+      position: absolute; top: -2px; right: -2px; width: 16px; height: 16px;
+      border-radius: 50%; background: #ef4444; color: #fff; font-size: 9.5px; font-weight: 900;
+      display: grid; place-items: center;
     }
 
-    /* Fixed Bottom 4-Tab Navigation */
     .bottom-nav-4 {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      height: 68px;
-      background: rgba(7, 12, 24, 0.96);
-      backdrop-filter: blur(16px);
-      border-top: 1px solid rgba(245, 185, 66, 0.25);
-      z-index: 90;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 8px env(safe-area-inset-bottom, 6px);
-      gap: 4px;
+      position: fixed; bottom: 0; left: 0; right: 0; height: 68px;
+      background: rgba(6, 11, 23, 0.97); backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      z-index: 90; display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px env(safe-area-inset-bottom, 6px); gap: 4px;
     }
     .bnav-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      border-radius: 13px;
-      color: var(--text-muted);
-      font-size: 10.5px;
-      font-weight: 800;
-      transition: 0.2s ease;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; border-radius: 13px; color: var(--text-muted); font-size: 10.5px; font-weight: 800;
+      transition: 0.2s;
     }
     .bnav-btn .bnav-ico { font-size: 18px; line-height: 1; }
     .bnav-btn.active {
-      color: var(--gold-light);
-      background: radial-gradient(circle at top, rgba(245, 185, 66, 0.22), transparent 72%);
-      border: 1px solid rgba(245, 185, 66, 0.38);
+      color: var(--accent); background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.28);
     }
 
     .dash-tab-pane { display: none; animation: fadeSlide 0.2s ease; }
     .dash-tab-pane.active { display: block; }
 
-    /* ================= TAB 1: HOME STYLES ================= */
-    .notice-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(90deg, rgba(0, 229, 255, 0.12), rgba(245, 185, 66, 0.14));
-      border: 1px solid rgba(0, 229, 255, 0.34);
-      border-radius: 12px;
-      padding: 7px 11px;
-      margin-bottom: 12px;
-      overflow: hidden;
+    /* ================= LOCKED HOME STYLES ================= */
+    .home-notice-strip {
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(90deg, rgba(20, 30, 52, 0.95), rgba(14, 22, 40, 0.95));
+      border: 1px solid rgba(245, 185, 66, 0.3); border-radius: 13px;
+      padding: 8px 12px; margin-bottom: 12px; overflow: hidden;
     }
-    .notice-marquee {
-      flex: 1;
-      overflow: hidden;
-      white-space: nowrap;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #e2e8f0;
+    .home-marquee { flex: 1; overflow: hidden; white-space: nowrap; font-size: 12px; font-weight: 700; color: var(--gold-light); }
+    .home-marquee span { display: inline-block; padding-left: 100%; animation: mqRun 18s linear infinite; }
+    @keyframes mqRun { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+    .home-stats-2x2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .home-stat-card {
+      background: linear-gradient(160deg, #10192e, #080d1a);
+      border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 16px; padding: 13px 12px;
     }
-    .notice-marquee span {
-      display: inline-block;
-      padding-left: 100%;
-      animation: marqueeScroll 18s linear infinite;
+    .streak-7-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 11px 0 9px; }
+    .streak-d-box {
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px; padding: 7px 2px; text-align: center; font-size: 10px; font-weight: 800;
     }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
+    .streak-d-box.today {
+      background: rgba(0, 229, 255, 0.16); border: 1.5px solid var(--accent);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
     }
-    .home-hero-card {
-      border-radius: 22px;
-      padding: 16px;
+    .streak-d-box.future { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.09); color: var(--text-muted); }
+
+    .ticker-strip {
+      background: #060b16; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 9px 10px; margin-bottom: 12px; overflow: hidden; white-space: nowrap;
+    }
+    .ticker-track { display: inline-flex; gap: 20px; font-size: 11.5px; font-weight: 800; animation: mqRun 22s linear infinite; padding-left: 100%; }
+
+    .payout-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 13px; padding: 10px 11px; margin-bottom: 7px;
+    }
+
+    /* ================= LOCKED PLANS (7 METALLIC CARDS + ACTIVE PLANS) ================= */
+    .plan-lux-card {
+      border-radius: 22px; padding: 16px 14px; margin-bottom: 14px;
+      background: radial-gradient(circle at top center, var(--p-glow), transparent 58%), linear-gradient(165deg, #121b30, #070b15);
+      border: 1.5px solid var(--p-border); box-shadow: 0 14px 30px rgba(0,0,0,0.52);
+    }
+    .plan-top-3 { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .plan-wreath-badge {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(5,9,20,0.92) 56%, var(--p-glow) 100%);
+      border: 2px solid var(--p-c1); box-shadow: 0 0 14px var(--p-glow);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; line-height: 1.05;
+    }
+    .plan-metrics-box {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: rgba(5, 9, 20, 0.78); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 11px 8px; text-align: center; margin: 11px 0;
+    }
+    .plan-pills-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .plan-pill-tag {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px; padding: 6px 8px; text-align: center; font-size: 11px; font-weight: 700; color: #e2e8f0;
+    }
+    .plan-cta-btn {
+      width: 100%; padding: 12px; border-radius: 13px;
+      background: linear-gradient(95deg, var(--p-btn1), var(--p-btn2), var(--p-btn1));
+      color: #050914; font-size: 14px; font-weight: 900; box-shadow: 0 8px 20px var(--p-glow);
+    }
+
+    /* ================= LOCKED PROMOTION (REFERRAL v3 LUXURY) ================= */
+    .promo-hero-v3 {
+      border-radius: 22px; padding: 15px; margin-bottom: 12px;
       background:
-        radial-gradient(circle at 86% 14%, rgba(245, 185, 66, 0.26), transparent 50%),
-        radial-gradient(circle at 12% 88%, rgba(0, 229, 255, 0.16), transparent 50%),
-        linear-gradient(155deg, #131e36 0%, #070b15 100%);
-      border: 1.4px solid rgba(245, 185, 66, 0.52);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
-      margin-bottom: 13px;
+        radial-gradient(circle at 82% 18%, rgba(245,185,66,0.22), transparent 52%),
+        radial-gradient(circle at 18% 82%, rgba(0,229,255,0.16), transparent 52%),
+        linear-gradient(155deg, #101b33, #060a14);
+      border: 1.5px solid rgba(245,185,66,0.52);
     }
-    .home-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
+    .social-row-5 { display: flex; justify-content: center; gap: 12px; margin-bottom: 13px; }
+    .soc-circle {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #080f1f; border: 1.5px solid var(--sc-col);
+      color: var(--sc-col); font-size: 17px; font-weight: 900; display: grid; place-items: center;
+      box-shadow: 0 0 12px rgba(0,0,0,0.4);
     }
-    .home-kpi-box {
-      background: rgba(5, 9, 20, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 9px 7px;
-      text-align: center;
+    .promo-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .promo-mini-card {
+      background: linear-gradient(160deg, #10192e, #070c18);
+      border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; padding: 11px 8px;
     }
-    .quick-dock-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 13px;
+    .lvl-swipe-rail { display: flex; gap: 9px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 11px; }
+    .lvl-swipe-card {
+      min-width: 122px; flex-shrink: 0; background: #070d1b;
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 15px; padding: 11px 10px; cursor: pointer;
     }
-    .market-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 11px;
-      border-radius: 13px;
-      background: #060b16;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      margin-bottom: 7px;
-      font-size: 12.5px;
+    .lvl-swipe-card.active {
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle at top, rgba(245,185,66,0.18), transparent 65%), #091122;
     }
-    .market-row:last-child { margin-bottom: 0; }
-    .chg-pill {
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
+    .ms-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+    .ms-box {
+      background: #060b16; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; padding: 12px 10px; text-align: center;
     }
-
-    /* ================= TAB 2: PLANS STYLES ================= */
-    .plans-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    @media (min-width: 720px) { .plans-grid { grid-template-columns: repeat(2, 1fr); } }
-    .plan-card-lux {
-      border-radius: 20px;
-      padding: 15px;
-      background: radial-gradient(circle at top right, var(--pl-glow), transparent 60%), linear-gradient(160deg, #131d35, #070c18);
-      border: 1.4px solid var(--pl-border);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.46);
-    }
-    .plan-metrics-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin: 10px 0 12px;
-    }
-    .plan-m-box {
-      background: rgba(5, 9, 20, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 11px;
-      padding: 8px 6px;
-      text-align: center;
-    }
-
-    /* ================= TAB 3: REFERRAL STYLES ================= */
-    .ref-stat-4 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    @media (min-width: 640px) { .ref-stat-4 { grid-template-columns: repeat(4, 1fr); } }
-    .ref-stat-box {
-      background: #060b16;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 13px;
-      padding: 11px 9px;
-      text-align: center;
-    }
+    .ms-box.claimed { background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.4); }
+    .ms-box.ready { background: rgba(245,185,66,0.12); border: 1.5px solid var(--gold); }
+    .calc-slider { width: 100%; accent-color: var(--gold); margin: 6px 0 12px; }
 
   </style>
 </head>
 <body>
 
-<!-- ==================== STICKY TOP APP HEADER ==================== -->
-<header class="app-topbar">
-  <div class="brand-cluster" onclick="switchDashboardTab('tabHome')" style="cursor:pointer;">
-    <svg class="logo-spin-360" viewBox="0 0 48 48">
-      <defs>
-        <linearGradient id="cgSpinG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#fef08a"/>
-          <stop offset="50%" stop-color="#f5b942"/>
-          <stop offset="100%" stop-color="#00e5ff"/>
-        </linearGradient>
-      </defs>
-      <circle cx="24" cy="24" r="21" fill="#091224" stroke="url(#cgSpinG)" stroke-width="3"/>
-      <circle cx="24" cy="24" r="15" fill="none" stroke="rgba(254,240,138,0.45)" stroke-width="1.2" stroke-dasharray="3 2"/>
-      <text x="24" y="30" text-anchor="middle" fill="#fef08a" font-size="18" font-weight="900" font-family="Inter,sans-serif">C</text>
-    </svg>
-    <span class="brand-name-txt" id="brandTitleText">CoinGrow365</span>
+<!-- ==================== LOCKED TOP APP HEADER ==================== -->
+<header class="cg-topbar">
+  <div class="cg-brand" onclick="switchDashboardTab('tabHome')">
+    <div class="cg-logo-365">365</div>
+    <div>
+      <div style="font-size:13.5px;font-weight:900;color:#fff;line-height:1.1;" id="brandTitleText">CoinGrow365</div>
+      <div style="font-size:9px;font-weight:800;color:var(--accent);letter-spacing:0.6px;">LIVE YIELD</div>
+    </div>
   </div>
 
-  <div class="top-bal-pill" onclick="openSubpage('spDeposit')" style="cursor:pointer;" title="Tap to Deposit">
-    <span id="topHeaderBal">$3,842.50</span>
-    <span class="top-bal-plus">+</span>
+  <div class="cg-bal-pill" onclick="openSubpage('spDeposit')" title="Deposit Funds">
+    <div>
+      <div style="font-size:9px;color:var(--text-muted);line-height:1;">Balance</div>
+      <div style="font-size:13px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;" id="topHeaderBal">$1,245.50</div>
+    </div>
+    <span class="cg-bal-plus">+</span>
   </div>
 
-  <button type="button" class="sp-support-icon-only" onclick="openSubpage('spSupport')" title="24/7 Live Support" aria-label="Live Support">🎧</button>
+  <div class="cg-top-icons">
+    <button type="button" class="cg-bell-btn" onclick="showToast('3 New Alerts: Day 4 Streak Ready, Gold Yield Credited, Weekly Pool Live!')" title="Notifications">
+      🔔<span class="cg-bell-dot">3</span>
+    </button>
+    <button type="button" class="sp-support-icon-only" onclick="openSubpage('spSupport')" title="Live Support">🎧</button>
+  </div>
 </header>
 
 <main class="container">
 
-  <!-- ==================== TAB 1: HOME ==================== -->
+  <!-- ==================== TAB 1: LOCKED HOME SECTION ==================== -->
   <section class="dash-tab-pane active" id="tabHome">
-    <!-- Admin-Controlled Slide Notice -->
-    <div class="notice-bar" id="homeNoticeBar">
-      <span style="font-size:14px;">📢</span>
-      <div class="notice-marquee"><span id="homeNoticeText">Welcome to CoinGrow365 • Weekly 10,000 USDT Referral Challenge is LIVE • 2x VIP Upgrade Bonus Week Active!</span></div>
+    <div class="home-notice-strip" id="homeNoticeBar">
+      <span style="font-size:15px;">📢</span>
+      <div class="home-marquee"><span id="homeNoticeText">Welcome to CoinGrow365! Weekly 10,000 USDT Referral Challenge is LIVE • Auto-Credit 24h Yield Active!</span></div>
     </div>
 
-    <!-- Home Hero Summary -->
-    <div class="home-hero-card">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
-        <div>
-          <div style="font-size:11px;font-weight:800;color:var(--accent);letter-spacing:0.6px;">TOTAL PORTFOLIO VALUE</div>
-          <div style="font-size:28px;font-weight:900;color:#fff;letter-spacing:-0.5px;margin-top:2px;font-variant-numeric:tabular-nums;" id="homeBalVal">$3,842.50</div>
+    <div class="home-stats-2x2">
+      <div class="home-stat-card">
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-bottom:5px;">
+          <span>Available Balance</span><span>💰</span>
         </div>
-        <span class="status-chip" style="background:rgba(245,185,66,0.2);color:var(--gold-light);border:1px solid rgba(245,185,66,0.45);" id="homeVipChip">👑 VIP 4</span>
+        <div style="font-size:19px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;" id="homeAvailVal">$1,245.50</div>
+        <div style="font-size:11px;font-weight:700;color:#34d399;margin-top:3px;">USDT Ready</div>
       </div>
-
-      <div class="home-kpi-grid">
-        <div class="home-kpi-box">
-          <span class="wb-lbl">Available</span>
-          <strong style="font-size:13px;color:#34d399;" id="homeAvailVal">$1,242.50</strong>
+      <div class="home-stat-card">
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-bottom:5px;">
+          <span>Active Investment</span><span>📈</span>
         </div>
-        <div class="home-kpi-box">
-          <span class="wb-lbl">In Plans</span>
-          <strong style="font-size:13px;color:var(--gold-light);" id="homeInPlansVal">$2,500.00</strong>
+        <div style="font-size:19px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;" id="homeInPlansVal">$2,500.00</div>
+        <div style="font-size:11px;font-weight:700;color:var(--accent);margin-top:3px;" id="homeActiveCountTxt">2 Active Plans</div>
+      </div>
+      <div class="home-stat-card">
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-bottom:5px;">
+          <span>Total Profit</span><span>✨</span>
         </div>
-        <div class="home-kpi-box">
-          <span class="wb-lbl">Daily Yield</span>
-          <strong style="font-size:13px;color:var(--accent);" id="homeDailyYieldVal">+$53.50</strong>
+        <div style="font-size:19px;font-weight:900;color:#34d399;font-variant-numeric:tabular-nums;">+$618.40</div>
+        <div style="font-size:11px;font-weight:700;color:#34d399;margin-top:3px;">+24.7% ROI</div>
+      </div>
+      <div class="home-stat-card">
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-bottom:5px;">
+          <span>Next 24h Payout</span><span>⏱️</span>
         </div>
+        <div style="font-size:19px;font-weight:900;color:var(--gold-light);font-variant-numeric:tabular-nums;" class="sp-live-cd">23:48:15</div>
+        <div style="font-size:11px;font-weight:700;color:var(--accent);margin-top:3px;">Auto-Credit</div>
       </div>
     </div>
 
-    <!-- 4-Button Quick Action Dock -->
-    <div class="quick-dock-4">
-      <button class="dock-btn" style="--dock-color:#34d399;--dock-border:rgba(16,185,129,0.42);--dock-bg:rgba(16,185,129,0.14);--dock-glow:rgba(16,185,129,0.28);" onclick="openSubpage('spDeposit')">
-        <div class="dock-orb">↓</div>
-        <span class="dock-title">Deposit</span>
-      </button>
-      <button class="dock-btn" id="homeSwapDockBtn" style="--dock-color:#00e5ff;--dock-border:rgba(0,229,255,0.42);--dock-bg:rgba(0,229,255,0.14);--dock-glow:rgba(0,229,255,0.28);" onclick="openSubpage('spSwap')">
-        <div class="dock-orb">⇅</div>
-        <span class="dock-title">Swap</span>
-      </button>
-      <button class="dock-btn" style="--dock-color:#fde047;--dock-border:rgba(245,185,66,0.45);--dock-bg:rgba(245,185,66,0.15);--dock-glow:rgba(245,185,66,0.28);" onclick="openSubpage('spWithdraw')">
-        <div class="dock-orb">↑</div>
-        <span class="dock-title">Withdraw</span>
-      </button>
-      <button class="dock-btn" id="homeBonusDockBtn" style="--dock-color:#c084fc;--dock-border:rgba(168,85,247,0.45);--dock-bg:rgba(168,85,247,0.15);--dock-glow:rgba(168,85,247,0.28);" onclick="openSubpage('spDailyBonus')">
-        <div class="dock-orb">🎁</div>
-        <span class="dock-title">Bonus</span>
-      </button>
-    </div>
-
-    <!-- Weekly Referral Challenge Highlight Banner -->
-    <div class="glass-card" id="homeLbBanner" style="border-color:rgba(245,185,66,0.52);background:radial-gradient(circle at right center,rgba(245,185,66,0.22),transparent 60%),linear-gradient(155deg,#1b1828,#090d18);display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;" onclick="openSubpage('spLeaderboard')">
-      <div>
-        <div style="font-size:10.5px;font-weight:900;color:var(--gold-light);letter-spacing:0.6px;">🏆 WEEKLY CHALLENGE LIVE</div>
-        <div style="font-size:15px;font-weight:900;color:#fff;margin:2px 0;" id="homeLbPoolTxt">10,000 USDT Prize Pool</div>
-        <div style="font-size:11px;color:#cbd5e1;">Your Rank: <strong style="color:var(--gold-light);">#42</strong> • Top 100 Win Every Monday</div>
+    <div class="glass-card" id="homeStreakCard">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:14px;color:#fff;">🔥 Daily Check-In Streak</strong>
+        <button type="button" style="padding:6px 12px;border-radius:999px;background:linear-gradient(95deg,#fbbf24,#f97316);color:#090d16;font-size:11.5px;font-weight:900;" onclick="claimDailyBonus()">Claim Day 4</button>
       </div>
-      <span class="btn-cyan-outline" style="white-space:nowrap;">View →</span>
-    </div>
-
-    <!-- Live Crypto Market Prices -->
-    <div class="glass-card" id="homeMarketCard">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong style="font-size:14px;color:#fff;">📈 Live Crypto Market</strong>
-        <span style="font-size:10.5px;color:#34d399;font-weight:800;" id="marketSyncStatus">● Live</span>
+      <div class="streak-7-row">
+        <div class="streak-d-box"><div style="color:var(--text-muted);">D1</div><div style="color:#34d399;margin-top:2px;">✓</div></div>
+        <div class="streak-d-box"><div style="color:var(--text-muted);">D2</div><div style="color:#34d399;margin-top:2px;">✓</div></div>
+        <div class="streak-d-box"><div style="color:var(--text-muted);">D3</div><div style="color:#34d399;margin-top:2px;">✓</div></div>
+        <div class="streak-d-box today"><div style="color:#fff;">D4</div><div style="color:var(--gold-light);margin-top:2px;">$1</div></div>
+        <div class="streak-d-box future"><div>D5</div><div style="color:var(--gold-light);margin-top:2px;">$1.5</div></div>
+        <div class="streak-d-box future"><div>D6</div><div style="color:var(--gold-light);margin-top:2px;">$2</div></div>
+        <div class="streak-d-box future"><div>D7</div><div style="color:var(--gold-light);margin-top:2px;">$5</div></div>
       </div>
-      <div id="homeMarketList"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;">
+        <span style="color:var(--text-muted);">Check in daily to unlock Day 7 Mega Bonus</span>
+        <button type="button" style="color:var(--accent);font-weight:800;" onclick="openSubpage('spDailyBonus')">Details →</button>
+      </div>
     </div>
 
-    <!-- Featured Investment Plans Preview -->
     <div class="glass-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong style="font-size:14px;color:var(--gold-light);">💎 Featured Staking Plans</strong>
-        <button type="button" class="ph-mini-btn" style="color:var(--accent);" onclick="switchDashboardTab('tabPlans')">View All →</button>
+        <strong style="font-size:14px;color:#fff;">📊 7-Day Profit Curve</strong>
+        <span style="padding:4px 10px;border-radius:999px;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);color:#34d399;font-size:11px;font-weight:800;">Today's Yield: +$12.50</span>
       </div>
-      <div id="homeFeaturedPlans" style="display:flex;flex-direction:column;gap:9px;"></div>
-    </div>
-  </section>
-
-  <!-- ==================== TAB 2: PLANS ==================== -->
-  <section class="dash-tab-pane" id="tabPlans">
-    <div class="glass-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-color:rgba(0,229,255,0.38);">
-      <div>
-        <div style="font-size:15.5px;font-weight:900;color:#fff;">💎 Daily Return Plans</div>
-        <div style="font-size:11.5px;color:var(--text-muted);">100% Admin-Controlled Rates • Auto 24h Profit Credit</div>
-      </div>
-      <button type="button" class="btn-cyan-outline" onclick="openSubpage('spActivePlans')" id="plansRunningBadge">2 Running ›</button>
-    </div>
-
-    <!-- Interactive ROI Profit Calculator -->
-    <div class="glass-card" style="border-color:rgba(245,185,66,0.38);">
-      <strong style="font-size:13.5px;color:var(--gold-light);display:block;margin-bottom:9px;">🧮 Profit Calculator</strong>
-      <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:8px;margin-bottom:9px;">
-        <div>
-          <label class="field-lbl">Select Plan</label>
-          <select id="calcPlanSelect" class="field-input" style="margin-bottom:0;" onchange="updatePlanCalc()"></select>
-        </div>
-        <div>
-          <label class="field-lbl">Amount (USDT)</label>
-          <input type="number" id="calcPlanAmt" class="field-input" style="margin-bottom:0;" value="500" oninput="updatePlanCalc()" />
-        </div>
-      </div>
-      <div class="plan-metrics-3" style="margin-bottom:0;">
-        <div class="plan-m-box"><span class="wb-lbl">Daily Profit</span><strong style="font-size:13px;color:#34d399;" id="calcOutDaily">+$0.00</strong></div>
-        <div class="plan-m-box"><span class="wb-lbl">Total Profit</span><strong style="font-size:13px;color:var(--gold-light);" id="calcOutProfit">+$0.00</strong></div>
-        <div class="plan-m-box"><span class="wb-lbl">Maturity</span><strong style="font-size:13px;color:var(--accent);" id="calcOutTotal">$0.00</strong></div>
+      <svg viewBox="0 0 320 96" style="width:100%;height:96px;display:block;">
+        <defs>
+          <linearGradient id="curveGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.02"/>
+          </linearGradient>
+        </defs>
+        <path d="M 10 78 L 62 66 L 114 70 L 166 52 L 218 44 L 270 30 L 310 18 L 310 92 L 10 92 Z" fill="url(#curveGrad)"/>
+        <path d="M 10 78 L 62 66 L 114 70 L 166 52 L 218 44 L 270 30 L 310 18" fill="none" stroke="#00e5ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="310" cy="18" r="4.5" fill="#00e5ff"/>
+      </svg>
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted);margin-top:4px;">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span style="color:var(--accent);font-weight:800;">Today</span>
       </div>
     </div>
 
-    <!-- Dynamic Admin-Controlled Plan Cards -->
-    <div class="plans-grid" id="plansCardsGrid"></div>
-  </section>
+    <div class="ticker-strip" id="homeTickerStrip">
+      <div class="ticker-track">
+        <span>BTC/USDT <strong style="color:#fff;">$96,420</strong> <span style="color:#34d399;">+2.4%</span></span>
+        <span>ETH/USDT <strong style="color:#fff;">$3,440</strong> <span style="color:#34d399;">+1.8%</span></span>
+        <span>BNB/USDT <strong style="color:#fff;">$684.5</strong> <span style="color:#f87171;">-0.4%</span></span>
+        <span>SOL/USDT <strong style="color:#fff;">$192.3</strong> <span style="color:#34d399;">+4.1%</span></span>
+        <span>XRP/USDT <strong style="color:#fff;">$2.48</strong> <span style="color:#34d399;">+1.9%</span></span>
+      </div>
+    </div>
 
-  <!-- ==================== TAB 3: REFERRAL ==================== -->
-  <section class="dash-tab-pane" id="tabReferral">
-    <div class="home-hero-card" style="margin-bottom:12px;">
+    <div class="glass-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <div>
-          <div style="font-size:11px;font-weight:800;color:var(--accent);letter-spacing:0.6px;">10-LEVEL PARTNER NETWORK</div>
-          <h2 style="font-size:19px;font-weight:900;color:#fff;">Invite &amp; Earn Daily</h2>
+        <strong style="font-size:14px;color:#fff;">⚡ Live Platform Payouts</strong>
+        <span style="padding:4px 10px;border-radius:999px;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.4);color:#34d399;font-size:11px;font-weight:800;">● 24h Paid: $48,920</span>
+      </div>
+      <div class="payout-row">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <div class="asset-sym-dot" style="background:#10b981;color:#fff;">T</div>
+          <div>
+            <strong style="font-size:12.5px;color:#fff;display:block;">pr***82</strong>
+            <span style="font-size:10.5px;color:var(--text-muted);">0x7b...1d • Verified ✓</span>
+          </div>
         </div>
-        <button type="button" class="btn-cyan-outline" onclick="openSubpage('spLeaderboard')">🏆 Leaderboard</button>
+        <div style="text-align:right;">
+          <strong style="font-size:13px;color:#34d399;display:block;">+$88.20 USDT</strong>
+          <span style="font-size:10.5px;color:var(--text-muted);">5s ago</span>
+        </div>
       </div>
-
-      <div class="ref-stat-4">
-        <div class="ref-stat-box"><span class="wb-lbl">Total Team</span><strong style="font-size:15px;color:#fff;">48</strong></div>
-        <div class="ref-stat-box"><span class="wb-lbl">Valid Active</span><strong style="font-size:15px;color:#34d399;">14</strong></div>
-        <div class="ref-stat-box"><span class="wb-lbl">Commission</span><strong style="font-size:15px;color:var(--gold-light);">$342.80</strong></div>
-        <div class="ref-stat-box"><span class="wb-lbl">Weekly Rank</span><strong style="font-size:15px;color:var(--accent);">#42</strong></div>
-      </div>
-
-      <label class="field-lbl">Your Personal Referral Link</label>
-      <div style="display:flex;gap:7px;margin-bottom:10px;">
-        <input class="field-input" style="margin-bottom:0;font-size:11.5px;font-family:monospace;" id="refTabLinkInput" readonly value="https://coingrow365.com/ref/CG904512" />
-        <button type="button" class="btn-cyan-outline" style="white-space:nowrap;" onclick="copyText(document.getElementById('refTabLinkInput').value,'Referral link copied!')">📋 Copy</button>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button type="button" class="btn-gold-primary btn-ico" style="padding:11px;" onclick="shareReferralLink()">🚀 Share Invite</button>
-        <button type="button" class="btn-cyan-outline btn-ico" style="padding:11px;" onclick="copyText('CG904512','Referral code CG904512 copied!')">Code: CG904512</button>
-      </div>
-    </div>
-
-    <!-- 10-Level Commission Matrix (100% Admin-Controlled) -->
-    <div class="glass-card" style="border-color:rgba(245,185,66,0.4);">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
-        <strong style="font-size:13.5px;color:var(--gold-light);">🌐 10-Level Commission &amp; Team Tree</strong>
-        <span style="font-size:10.5px;color:#34d399;font-weight:800;">Admin Synced</span>
-      </div>
-      <div style="overflow-x:auto;border:1px solid rgba(255,255,255,0.08);border-radius:12px;background:#050914;">
-        <table style="width:100%;border-collapse:collapse;font-size:11.5px;text-align:left;">
-          <thead>
-            <tr style="background:#0c162c;color:var(--gold-light);border-bottom:1px solid rgba(245,185,66,0.28);">
-              <th style="padding:8px 10px;">Level</th>
-              <th style="padding:8px 10px;">Rate %</th>
-              <th style="padding:8px 10px;">Members</th>
-              <th style="padding:8px 10px;text-align:right;">Earned</th>
-            </tr>
-          </thead>
-          <tbody id="refLevelsTableBody"></tbody>
-        </table>
+      <div class="payout-row" style="margin-bottom:0;">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <div class="asset-sym-dot" style="background:#10b981;color:#fff;">T</div>
+          <div>
+            <strong style="font-size:12.5px;color:#fff;display:block;">vi***04</strong>
+            <span style="font-size:10.5px;color:var(--text-muted);">0x2a...6f • Verified ✓</span>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <strong style="font-size:13px;color:#34d399;display:block;">+$510.00 USDT</strong>
+          <span style="font-size:10.5px;color:var(--text-muted);">9s ago</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== TAB 4: MY ACCOUNT (FINALIZED) ==================== -->
-  <section class="dash-tab-pane" id="tabAccount">
+  <!-- ==================== TAB 2: LOCKED PLANS SECTION ==================== -->
+  <section class="dash-tab-pane" id="tabPlans">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 style="font-size:20px;font-weight:900;color:#fff;">Investment Plans</h2>
+      <span style="padding:5px 11px;border-radius:999px;background:rgba(0,229,255,0.12);border:1px solid rgba(0,229,255,0.4);color:var(--accent);font-size:11px;font-weight:800;">USDT 24h Cycle</span>
+    </div>
+
+    <div class="seg-tabs">
+      <button type="button" class="seg-tab active" id="plTabAllBtn" onclick="switchPlanSubTab('all')">All Plans (7)</button>
+      <button type="button" class="seg-tab" id="plTabMyBtn" onclick="switchPlanSubTab('my')">My Active Plans</button>
+    </div>
+
+    <div id="plansAllView"></div>
+
+    <div id="plansMyView" style="display:none;">
+      <div class="glass-card" style="border-color:rgba(245,185,66,0.45);">
+        <div style="font-size:10.5px;font-weight:900;color:var(--gold-light);letter-spacing:0.8px;margin-bottom:8px;">PORTFOLIO OVERVIEW</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          <div><div style="font-size:10.5px;color:var(--text-muted);">Total Active Investment</div><strong style="font-size:15px;color:#fff;" id="plOverInv">$2,500.00</strong></div>
+          <div><div style="font-size:10.5px;color:var(--text-muted);">Daily Earning</div><strong style="font-size:15px;color:var(--gold-light);" id="plOverDaily">+$53.50/Day</strong></div>
+          <div><div style="font-size:10.5px;color:var(--text-muted);">Total Profit</div><strong style="font-size:15px;color:#34d399;">+$618.40</strong></div>
+        </div>
+      </div>
+
+      <div id="myActivePlansCards"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 9px;">
+        <strong style="font-size:14.5px;color:#fff;">📊 Daily Profit Credit History</strong>
+        <span style="font-size:11px;color:var(--accent);font-weight:700;">Tap row for receipt</span>
+      </div>
+      <div style="display:flex;gap:7px;margin-bottom:10px;">
+        <button type="button" class="f-pill active" onclick="filterProfitHist('All', this)">All Plans</button>
+        <button type="button" class="f-pill" onclick="filterProfitHist('Gold Yield', this)">Gold Yield</button>
+        <button type="button" class="f-pill" onclick="filterProfitHist('Silver Vault', this)">Silver Vault</button>
+      </div>
+      <div id="dailyProfitHistList"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: LOCKED PROMOTION (REFERRAL v3 LUXURY) ==================== -->
+  <section class="dash-tab-pane" id="tabPromotion">
+    <div class="promo-hero-v3">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;flex-wrap:wrap;">
+        <span style="padding:5px 11px;border-radius:999px;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.45);color:#34d399;font-size:11.5px;font-weight:800;">● Today's Team Earning: +$28.50</span>
+        <button type="button" style="padding:5px 11px;border-radius:999px;background:linear-gradient(95deg,#fef08a,#f59e0b);color:#090d16;font-size:11px;font-weight:900;" onclick="showToast('Invite Poster PNG saved!')">⬇ Save Invite Poster</button>
+      </div>
+      <h2 style="font-size:21px;font-weight:900;color:var(--gold-light);margin-bottom:3px;">Grow With Every Referral</h2>
+      <p style="font-size:12px;color:#cbd5e1;margin-bottom:12px;">Invite • Earn • Build Together — Instant USDT Commissions Up to 10 Levels Deep</p>
+
+      <div style="display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;background:rgba(5,9,20,0.78);border:1px solid rgba(255,255,255,0.1);border-radius:15px;padding:10px;">
+        <div id="promoQrBox" style="text-align:center;"></div>
+        <div style="display:flex;flex-direction:column;gap:7px;min-width:0;">
+          <div style="display:flex;align-items:center;justify-content:space-between;background:#091122;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:7px 9px;">
+            <div><div style="font-size:9.5px;color:var(--text-muted);">Referral Code</div><strong style="font-size:13px;color:#fff;">CG365VIP</strong></div>
+            <button type="button" style="padding:5px 11px;border-radius:8px;background:linear-gradient(95deg,#fef08a,#f59e0b);color:#090d16;font-size:11px;font-weight:900;" onclick="copyText('CG365VIP','Referral code CG365VIP copied!')">Copy</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;background:#091122;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:7px 9px;gap:6px;">
+            <div style="min-width:0;"><div style="font-size:9.5px;color:var(--text-muted);">Invite Link</div><div style="font-size:11.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">https://coingrow365.com/ref/CG365VIP</div></div>
+            <button type="button" style="padding:5px 11px;border-radius:8px;background:linear-gradient(95deg,#fef08a,#f59e0b);color:#090d16;font-size:11px;font-weight:900;flex-shrink:0;" onclick="copyText('https://coingrow365.com/ref/CG365VIP','Invite link copied!')">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="social-row-5">
+      <button type="button" class="soc-circle" style="--sc-col:#25d366;" onclick="shareReferralLink()">💬</button>
+      <button type="button" class="soc-circle" style="--sc-col:#00e5ff;" onclick="shareReferralLink()">✈️</button>
+      <button type="button" class="soc-circle" style="--sc-col:#e2e8f0;" onclick="shareReferralLink()">𝕏</button>
+      <button type="button" class="soc-circle" style="--sc-col:#3b82f6;" onclick="shareReferralLink()">f</button>
+      <button type="button" class="soc-circle" style="--sc-col:#ec4899;" onclick="shareReferralLink()">📷</button>
+    </div>
+
+    <div class="promo-grid-3" style="text-align:center;">
+      <div class="promo-mini-card"><div style="width:24px;height:24px;border-radius:50%;background:var(--accent);color:#050914;font-weight:900;font-size:12px;display:grid;place-items:center;margin:0 auto 5px;">1</div><strong style="font-size:11.5px;color:#fff;display:block;">Share Link</strong><span style="font-size:9.5px;color:var(--text-muted);">Send code or poster</span></div>
+      <div class="promo-mini-card"><div style="width:24px;height:24px;border-radius:50%;background:var(--accent);color:#050914;font-weight:900;font-size:12px;display:grid;place-items:center;margin:0 auto 5px;">2</div><strong style="font-size:11.5px;color:#fff;display:block;">Friend Invests</strong><span style="font-size:9.5px;color:var(--text-muted);">Activates any plan</span></div>
+      <div class="promo-mini-card"><div style="width:24px;height:24px;border-radius:50%;background:var(--accent);color:#050914;font-weight:900;font-size:12px;display:grid;place-items:center;margin:0 auto 5px;">3</div><strong style="font-size:11.5px;color:#fff;display:block;">Instant USDT</strong><span style="font-size:9.5px;color:var(--text-muted);">Auto-credited 24/7</span></div>
+    </div>
+
+    <div class="promo-grid-3">
+      <div class="promo-mini-card"><div style="font-size:10.5px;color:var(--text-muted);">Total Team</div><strong style="font-size:18px;color:#fff;display:block;margin:2px 0;">28</strong><span style="font-size:10px;color:var(--accent);font-weight:700;">View Directory</span></div>
+      <div class="promo-mini-card"><div style="font-size:10.5px;color:var(--text-muted);">Active</div><strong style="font-size:18px;color:#34d399;display:block;margin:2px 0;">14</strong><span style="font-size:10px;color:#34d399;font-weight:700;">50% Active Rate</span></div>
+      <div class="promo-mini-card"><div style="font-size:10.5px;color:var(--text-muted);">Ref Income</div><strong style="font-size:16px;color:var(--gold-light);display:block;margin:2px 0;">$342.80</strong><span style="font-size:10px;color:#34d399;font-weight:700;">+$28.50 Today</span></div>
+    </div>
+
+    <div class="glass-card" style="border-color:rgba(245,185,66,0.45);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#1e293b,#050914);border:2px solid var(--gold);display:grid;place-items:center;font-size:20px;">📈</div>
+          <div>
+            <div style="font-size:10px;font-weight:800;color:var(--gold-light);letter-spacing:0.6px;">TEAM BUSINESS VOLUME</div>
+            <div style="font-size:21px;font-weight:900;color:#fff;">$18,450 <span style="font-size:12px;color:var(--accent);">USDT</span></div>
+          </div>
+        </div>
+        <span style="padding:5px 10px;border-radius:999px;background:#e2e8f0;color:#0f172a;font-size:10.5px;font-weight:900;white-space:nowrap;">🥈 Silver Ambassador</span>
+      </div>
+      <div class="bar-meta"><span>Next Rank: 🥇 Gold Leader</span><strong style="color:var(--gold-light);">$18,450 / $25,000 (74%)</strong></div>
+      <div class="bar-track"><div class="bar-fill-sec" style="width:74%;"></div></div>
+    </div>
+
+    <div class="glass-card" style="border-color:rgba(245,185,66,0.5);display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;" onclick="openSubpage('spLeaderboard')">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:26px;">🏆</span>
+        <div>
+          <strong style="font-size:13.5px;color:var(--gold-light);display:block;">Weekly 10,000 USDT Pool • Your Rank #42</strong>
+          <span style="font-size:11px;color:#cbd5e1;">Ends in 6d 14h 27m • Top 100 Win Weekly</span>
+        </div>
+      </div>
+      <span style="color:var(--gold-light);font-size:12px;font-weight:900;white-space:nowrap;">Leaderboard →</span>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-size:14px;color:#fff;">🏆 10-Level Commission <span style="font-size:11px;color:var(--text-muted);font-weight:600;">(Swipe →)</span></strong>
+      <span style="font-size:11px;color:var(--accent);font-weight:700;">Tap Level for Users</span>
+    </div>
+    <div class="lvl-swipe-rail" id="promoLevelsRail"></div>
+
+    <div class="glass-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
+        <strong style="font-size:14px;color:#fff;" id="promoLvlUsersTitle">Level 1 Users</strong>
+        <strong style="font-size:12.5px;color:var(--gold-light);" id="promoLvlUsersEarn">Earned: $185.00</strong>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
+        <div style="display:flex;gap:5px;">
+          <button type="button" class="f-pill active" onclick="filterPromoUsers('All',this)">All</button>
+          <button type="button" class="f-pill" onclick="filterPromoUsers('Active',this)">Active</button>
+          <button type="button" class="f-pill" onclick="filterPromoUsers('Inactive',this)">Inactive</button>
+        </div>
+        <button type="button" style="padding:5px 10px;border-radius:999px;background:rgba(245,185,66,0.16);border:1px solid rgba(245,185,66,0.45);color:var(--gold-light);font-size:10.5px;font-weight:800;" onclick="showToast('Reminder ping sent to all inactive members!')">🔔 Ping All Inactive</button>
+      </div>
+      <div id="promoUsersList"></div>
+    </div>
+
+    <div class="glass-card" style="border-color:rgba(0,229,255,0.34);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="font-size:14px;color:#fff;">🧮 Referral Earning Calculator</strong>
+        <span style="font-size:10px;font-weight:900;color:var(--accent);">LIVE ESTIMATE</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11.5px;"><span>Friends Invited (Level 1)</span><strong style="color:var(--gold-light);" id="refCalcFriendsTxt">10 Friends</strong></div>
+      <input type="range" class="calc-slider" id="refCalcFriends" min="1" max="100" value="10" oninput="updateRefCalc()" />
+      <div style="display:flex;justify-content:space-between;font-size:11.5px;"><span>Avg. Plan Investment per Friend</span><strong style="color:var(--accent);" id="refCalcInvTxt">$500 USDT</strong></div>
+      <input type="range" class="calc-slider" id="refCalcInv" min="50" max="5000" step="50" value="500" oninput="updateRefCalc()" />
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="background:#060b16;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:10px;text-align:center;">
+          <div style="font-size:10px;color:var(--text-muted);">Instant L1 Commission (10%)</div>
+          <strong style="font-size:16px;color:#34d399;" id="refCalcL1Out">+$500 USDT</strong>
+        </div>
+        <div style="background:#060b16;border:1px solid rgba(245,185,66,0.3);border-radius:12px;padding:10px;text-align:center;">
+          <div style="font-size:10px;color:var(--text-muted);">10-Level Team Potential</div>
+          <strong style="font-size:16px;color:var(--gold-light);" id="refCalcTeamOut">+$2,400+ USDT</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card" style="border-color:rgba(245,185,66,0.45);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="font-size:14px;color:#fff;">🎁 Active Referral Milestone</strong>
+        <span style="font-size:11.5px;font-weight:800;color:#34d399;">14 Active</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#060b16;border:1px solid rgba(245,185,66,0.35);border-radius:14px;padding:12px;">
+        <div>
+          <div style="font-size:10px;color:var(--text-muted);font-weight:800;">BONUS PROGRESS</div>
+          <div style="font-size:20px;font-weight:900;color:var(--gold-light);">+$8.00 USDT</div>
+          <div style="font-size:11px;color:#cbd5e1;">🔓 Unlocked! Tap Claim below</div>
+        </div>
+        <div style="width:58px;height:58px;border-radius:50%;border:3px solid var(--gold);display:grid;place-items:center;font-size:11px;font-weight:900;color:var(--gold-light);text-align:center;">🔓<br/>100%</div>
+      </div>
+      <div class="ms-grid-2x2">
+        <div class="ms-box claimed"><div style="font-size:11px;color:var(--text-muted);">5 Active</div><strong style="font-size:17px;color:var(--gold-light);display:block;margin:3px 0;">$3</strong><span style="font-size:11px;color:#34d399;font-weight:800;">✓ Claimed</span></div>
+        <div class="ms-box ready" id="ms10Box"><div style="font-size:11px;color:var(--text-muted);">10 Active</div><strong style="font-size:17px;color:var(--gold-light);display:block;margin:3px 0;">$8</strong><button type="button" id="ms10Btn" style="width:100%;padding:6px;border-radius:9px;background:linear-gradient(95deg,#fef08a,#f59e0b);color:#090d16;font-size:11.5px;font-weight:900;" onclick="claimMilestone8()">Claim $8</button></div>
+        <div class="ms-box"><div style="font-size:11px;color:var(--text-muted);">25 Active</div><strong style="font-size:17px;color:var(--gold-light);display:block;margin:3px 0;">$20</strong><span style="font-size:11px;color:var(--text-muted);">14/25</span></div>
+        <div class="ms-box"><div style="font-size:11px;color:var(--text-muted);">100 Active</div><strong style="font-size:17px;color:var(--gold-light);display:block;margin:3px 0;">$120</strong><span style="font-size:11px;color:var(--text-muted);">14/100</span></div>
+      </div>
+    </div>
+
+    <div class="glass-card" style="border-color:rgba(0,229,255,0.34);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div><strong style="font-size:14px;color:#fff;display:block;">📢 Refer &amp; Earn Viral Kit</strong><span style="font-size:11px;color:var(--text-muted);">Turn your network into instant USDT rewards</span></div>
+        <span style="font-size:10.5px;color:var(--accent);font-weight:800;">1-Tap Send</span>
+      </div>
+      <div style="background:#060b16;border:1px solid rgba(255,255,255,0.09);border-radius:13px;padding:11px;margin-bottom:9px;">
+        <div style="font-size:10px;font-weight:900;color:var(--accent);margin-bottom:5px;">HINGLISH • WHATSAPP / TELEGRAM</div>
+        <p style="font-size:11.5px;color:#e2e8f0;margin-bottom:9px;">🚀 CoinGrow365 par daily USDT yield + 10-level referral income mil rahi hai! Mere code CG365VIP se join karo aur start karo: https://coingrow365.com/ref/CG365VIP</p>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="f-pill" onclick="copyText('🚀 CoinGrow365 par daily USDT yield + 10-level referral income mil rahi hai! Mere code CG365VIP se join karo: https://coingrow365.com/ref/CG365VIP','Hinglish message copied!')">📋 Copy Text</button>
+          <button type="button" class="f-pill" style="color:#34d399;border-color:rgba(16,185,129,0.4);" onclick="shareReferralLink()">WhatsApp</button>
+          <button type="button" class="f-pill" style="color:var(--accent);border-color:rgba(0,229,255,0.4);" onclick="shareReferralLink()">Telegram</button>
+        </div>
+      </div>
+      <div style="background:#060b16;border:1px solid rgba(255,255,255,0.09);border-radius:13px;padding:11px;">
+        <div style="font-size:10px;font-weight:900;color:var(--accent);margin-bottom:5px;">ENGLISH • PROFESSIONAL CRYPTO</div>
+        <p style="font-size:11.5px;color:#e2e8f0;margin-bottom:9px;">💎 Earn automated 24h USDT returns with CoinGrow365 + up to 10-level instant referral rewards. Join using invite code CG365VIP: https://coingrow365.com/ref/CG365VIP</p>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="f-pill" onclick="copyText('💎 Earn automated 24h USDT returns with CoinGrow365 + up to 10-level instant referral rewards. Join using invite code CG365VIP: https://coingrow365.com/ref/CG365VIP','English message copied!')">📋 Copy Text</button>
+          <button type="button" class="f-pill" style="color:#34d399;border-color:rgba(16,185,129,0.4);" onclick="shareReferralLink()">WhatsApp</button>
+          <button type="button" class="f-pill" style="color:var(--accent);border-color:rgba(0,229,255,0.4);" onclick="shareReferralLink()">Telegram</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
+        <strong style="font-size:14px;color:#fff;">💰 Recent Referral Commissions</strong>
+        <span style="font-size:11px;color:var(--accent);font-weight:700;">Tap for receipt</span>
+      </div>
+      <div class="tx-row" onclick="showToast('Receipt TX-RF-77412: +$25.00 USDT (L1 10%)')">
+        <div><div><span style="background:var(--gold);color:#090d16;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:900;margin-right:5px;">L1 • 10%</span><strong>@rahul_s99</strong></div><div style="font-size:10.5px;color:var(--text-muted);margin-top:3px;">Plan Investment: $250.00 • 25 Dec 2026</div></div>
+        <div style="text-align:right;"><strong style="color:#34d399;">+$25.00 USDT</strong><div style="font-size:10px;color:var(--text-muted);">TX-RF-77412</div></div>
+      </div>
+      <div class="tx-row" onclick="showToast('Receipt TX-RF-77389: +$3.50 USDT (L2 5%)')">
+        <div><div><span style="background:var(--gold);color:#090d16;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:900;margin-right:5px;">L2 • 5%</span><strong>@vikas_y</strong></div><div style="font-size:10.5px;color:var(--text-muted);margin-top:3px;">Plan Investment: $70.00 • 25 Dec 2026</div></div>
+        <div style="text-align:right;"><strong style="color:#34d399;">+$3.50 USDT</strong><div style="font-size:10px;color:var(--text-muted);">TX-RF-77389</div></div>
+      </div>
+      <div class="tx-row" style="margin-bottom:0;" onclick="showToast('Receipt TX-RF-77210: +$45.00 USDT (L1 10%)')">
+        <div><div><span style="background:var(--gold);color:#090d16;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:900;margin-right:5px;">L1 • 10%</span><strong>@priya_m</strong></div><div style="font-size:10.5px;color:var(--text-muted);margin-top:3px;">Plan Investment: $450.00 • 24 Dec 2026</div></div>
+        <div style="text-align:right;"><strong style="color:#34d399;">+$45.00 USDT</strong><div style="font-size:10px;color:var(--text-muted);">TX-RF-77210</div></div>
+      </div>
+    </div>
+
+    <button type="button" class="btn-gold-primary btn-ico" style="margin-bottom:10px;" onclick="shareReferralLink()">🚀 Share &amp; Earn Up to 10 Levels Now</button>
+  </section>
+
+<section class="dash-tab-pane" id="tabAccount">
     <div>
   <div class="account-desktop-grid">
     <!-- LEFT COLUMN (Profile + Balance + Action Dock + Highlights) -->
@@ -2170,7 +2283,7 @@
 
 </main>
 
-<!-- ==================== FIXED 4-TAB BOTTOM NAVIGATION ==================== -->
+<!-- ==================== LOCKED 4-TAB BOTTOM NAVIGATION ==================== -->
 <nav class="bottom-nav-4" aria-label="Primary Navigation">
   <button type="button" class="bnav-btn active" id="navBtnHome" onclick="switchDashboardTab('tabHome')">
     <span class="bnav-ico">🏠</span><span>Home</span>
@@ -2178,11 +2291,11 @@
   <button type="button" class="bnav-btn" id="navBtnPlans" onclick="switchDashboardTab('tabPlans')">
     <span class="bnav-ico">💎</span><span>Plans</span>
   </button>
-  <button type="button" class="bnav-btn" id="navBtnReferral" onclick="switchDashboardTab('tabReferral')">
-    <span class="bnav-ico">🤝</span><span>Referral</span>
+  <button type="button" class="bnav-btn" id="navBtnPromotion" onclick="switchDashboardTab('tabPromotion')">
+    <span class="bnav-ico">🚀</span><span>Promotion</span>
   </button>
   <button type="button" class="bnav-btn" id="navBtnAccount" onclick="switchDashboardTab('tabAccount')">
-    <span class="bnav-ico">👤</span><span>Account</span>
+    <span class="bnav-ico">👤</span><span>My Account</span>
   </button>
 </nav>
 
@@ -3304,77 +3417,63 @@
   </div>
 </div>
 
+
+<!-- Welcome 10,000 USDT Weekly Challenge Popup (Locked Home) -->
+<div class="modal-bg open" id="welcomeChallengeModal" onclick="closeModal('welcomeChallengeModal')">
+  <div class="modal-box" style="text-align:center;border-color:rgba(0,229,255,0.45);background:linear-gradient(165deg,#101d38,#070d1d);padding:26px 20px;" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('welcomeChallengeModal')">×</button>
+    <div style="font-size:46px;margin-bottom:8px;">🎉</div>
+    <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(245,185,66,0.16);border:1px solid rgba(245,185,66,0.4);color:var(--gold-light);font-size:10px;font-weight:900;letter-spacing:0.8px;margin-bottom:10px;">LIMITED TIME OFFER</div>
+    <h2 style="font-size:21px;font-weight:900;color:#fff;line-height:1.25;margin-bottom:8px;">10,000 USDT Weekly Challenge!</h2>
+    <p style="font-size:12.5px;color:#cbd5e1;margin-bottom:18px;line-height:1.5;">Invite active members this week &amp; rank in Top 100 to win up to 1,500 USDT directly in your wallet.</p>
+    <button type="button" class="btn-gold-primary btn-ico" onclick="closeModal('welcomeChallengeModal');openSubpage('spLeaderboard');">🏆 View Leaderboard</button>
+  </div>
+</div>
+
 <div class="toast" id="toastEl">Done!</div>
 <script>
 /* =========================================================================
-   100% ADMIN-CONTROLLED CONFIG (Firestore: site_config/account)
-   ========================================================================= */
-/* =========================================================================
    100% CENTRALIZED ADMIN CONFIG (Firestore: site_config/global)
-   Updating any field here (or via Admin Panel -> Firestore) updates ALL 4 tabs!
    ========================================================================= */
 const ADMIN_SITE_CONFIG = {
-  brand: {
-    name: "CoinGrow365",
-    supportOnline: true
-  },
+  brand: { name: "CoinGrow365", supportOnline: true },
   home: {
     noticeEnabled: true,
-    noticeText: "Welcome to CoinGrow365 • Weekly 10,000 USDT Referral Challenge is LIVE • 2x VIP Upgrade Bonus Week Active!",
-    showLiveMarket: true,
-    showLeaderboardBanner: true
+    noticeText: "Welcome to CoinGrow365! Weekly 10,000 USDT Referral Challenge is LIVE • Auto-Credit 24h Yield Active!",
+    showWelcomePopup: true
   },
   inrRate: 88,
   swapFeeCryptoPct: 0,
   swapFeeInrPct: 3,
-  deposit: {
-    minUpiInr: 1000,
-    upiId: "coingrow365@upi",
-    minCryptoUsdt: 10,
-    trc20Addr: "TQn3kGqL8wXJ7YtZ9v4sP5nTRC20",
-    bep20Addr: "0x71C7656EC7ab88b098defB751B7401B5f6d8976F"
-  },
   withdraw: {
-    minUsdt: 10,
-    dailyLimitUsdt: 5000,
-    cryptoFeeUsdt: 1,
-    upiFeePct: 3,
-    etaCrypto: "5–15 Min",
-    etaUpi: "10–30 Min",
-    requireKycForHighAmt: true,
-    highAmtThresholdUsdt: 1000
+    minUsdt: 10, dailyLimitUsdt: 5000, cryptoFeeUsdt: 1, upiFeePct: 3,
+    etaCrypto: "5–15 Min", etaUpi: "10–30 Min", requireKycForHighAmt: true, highAmtThresholdUsdt: 1000
   },
   features: {
-    multiAssetPortfolio: true,
-    pngReceiptDownload: true,
-    antiPhishingCode: true,
-    celebrationEffects: true,
-    preferencesStrip: true,
-    enableSwap: true,
-    enableDailyBonus: true,
-    enableLeaderboard: true
+    multiAssetPortfolio: true, pngReceiptDownload: true, antiPhishingCode: true,
+    celebrationEffects: true, preferencesStrip: true
   },
   plans: [
-    { id: "bronze", name: "🥉 Bronze Starter", badge: "Beginner", min: 50, max: 499, dailyPct: 1.5, days: 20, active: true, border: "rgba(205,127,50,0.6)", glow: "rgba(205,127,50,0.2)" },
-    { id: "silver", name: "🛡️ Silver Vault", badge: "Popular", min: 500, max: 1499, dailyPct: 1.9, days: 25, active: true, border: "rgba(203,213,225,0.55)", glow: "rgba(148,163,184,0.22)" },
-    { id: "gold", name: "👑 Gold Yield", badge: "Best Value", min: 1500, max: 4999, dailyPct: 2.3, days: 30, active: true, border: "rgba(245,185,66,0.72)", glow: "rgba(245,185,66,0.26)" },
-    { id: "platinum", name: "💎 Platinum Pro", badge: "VIP Tier", min: 5000, max: 25000, dailyPct: 2.8, days: 40, active: true, border: "rgba(0,229,255,0.62)", glow: "rgba(0,229,255,0.22)" }
+    { id: "bronze", name: "Starter Bronze", sub: "Ideal entry vault for steady daily USDT returns", days: 15, dailyPct: 1.5, min: 25, max: 499, icon: "🛡️", c1: "#f5b942", border: "rgba(245,185,66,0.55)", glow: "rgba(245,185,66,0.22)", btn1: "#fef08a", btn2: "#f59e0b" },
+    { id: "silver", name: "Silver Vault", sub: "Balanced growth with reliable 24h auto-payouts", days: 25, dailyPct: 1.9, min: 500, max: 1499, icon: "🛡️", c1: "#e2e8f0", border: "rgba(203,213,225,0.5)", glow: "rgba(148,163,184,0.22)", btn1: "#f8fafc", btn2: "#94a3b8" },
+    { id: "gold", name: "Gold Yield", sub: "Best for consistent daily USDT compounding", days: 30, dailyPct: 2.3, min: 1500, max: 4999, icon: "👑", c1: "#fde047", border: "rgba(245,185,66,0.7)", glow: "rgba(245,185,66,0.28)", btn1: "#fef08a", btn2: "#f59e0b" },
+    { id: "platinum", name: "Platinum Pro", sub: "High-efficiency vault for serious crypto builders", days: 45, dailyPct: 2.7, min: 5000, max: 14999, icon: "👑", c1: "#38bdf8", border: "rgba(56,189,248,0.65)", glow: "rgba(56,189,248,0.25)", btn1: "#e0f2fe", btn2: "#38bdf8" },
+    { id: "emerald", name: "Emerald Elite", sub: "Accelerated institutional-style yield cycles", days: 60, dailyPct: 3.1, min: 15000, max: 29999, icon: "💎", c1: "#34d399", border: "rgba(16,185,129,0.65)", glow: "rgba(16,185,129,0.25)", btn1: "#a7f3d0", btn2: "#10b981" },
+    { id: "ruby", name: "Ruby Master", sub: "Priority payout queue & superior daily returns", days: 75, dailyPct: 3.6, min: 30000, max: 49999, icon: "💎", c1: "#fb7185", border: "rgba(244,63,94,0.65)", glow: "rgba(244,63,94,0.25)", btn1: "#fecdd3", btn2: "#f43f5e" },
+    { id: "diamond", name: "VIP Diamond", sub: "Maximum VIP tier yield with full principal back", days: 90, dailyPct: 4.2, min: 50000, max: 250000, icon: "💎", c1: "#c084fc", border: "rgba(168,85,247,0.7)", glow: "rgba(168,85,247,0.28)", btn1: "#f3e8ff", btn2: "#a855f7" }
   ],
-  referral: {
-    poolUsdt: 10000,
-    levels: [
-      { lvl: 1, pct: 8.0, members: 14, earned: 185.00 },
-      { lvl: 2, pct: 4.0, members: 11, earned: 72.40 },
-      { lvl: 3, pct: 2.0, members: 8, earned: 38.20 },
-      { lvl: 4, pct: 1.5, members: 5, earned: 19.50 },
-      { lvl: 5, pct: 1.0, members: 4, earned: 12.10 },
-      { lvl: 6, pct: 0.8, members: 2, earned: 6.40 },
-      { lvl: 7, pct: 0.6, members: 2, earned: 4.20 },
-      { lvl: 8, pct: 0.5, members: 1, earned: 2.50 },
-      { lvl: 9, pct: 0.4, members: 1, earned: 1.50 },
-      { lvl: 10, pct: 0.2, members: 0, earned: 1.00 }
-    ]
-  },
+  referralLevels: [
+    { lvl: 1, pct: 10, active: 10, total: 14, earned: 185.00 },
+    { lvl: 2, pct: 5, active: 4, total: 8, earned: 94.50 },
+    { lvl: 3, pct: 3, active: 0, total: 4, earned: 38.20 },
+    { lvl: 4, pct: 2, active: 0, total: 2, earned: 14.10 },
+    { lvl: 5, pct: 1, active: 0, total: 0, earned: 11.00 },
+    { lvl: 6, pct: 0.8, active: 0, total: 0, earned: 0 },
+    { lvl: 7, pct: 0.6, active: 0, total: 0, earned: 0 },
+    { lvl: 8, pct: 0.5, active: 0, total: 0, earned: 0 },
+    { lvl: 9, pct: 0.4, active: 0, total: 0, earned: 0 },
+    { lvl: 10, pct: 0.2, active: 0, total: 0, earned: 0 }
+  ],
   dailyBonusDays: [
     { day: 1, reward: 0.50 }, { day: 2, reward: 0.75 }, { day: 3, reward: 1.00 },
     { day: 4, reward: 1.50 }, { day: 5, reward: 2.00 }, { day: 6, reward: 3.00 },
@@ -4622,224 +4721,246 @@ document.getElementById('depQrWrap').innerHTML = makeMiniQr();
 document.getElementById('upiQrWrap').innerHTML = makeMiniQr();
 
 /* =========================================================================
-   4-TAB ROUTER + HOME + PLANS + REFERRAL + 100% ADMIN SYNC
+   LOCKED 4-TAB ROUTER + PLANS (7 METALLIC) + PROMOTION v3 + ADMIN HOOK
    ========================================================================= */
 function switchDashboardTab(tabId) {
   document.querySelectorAll('.dash-tab-pane').forEach(p => p.classList.remove('active'));
-  const target = document.getElementById(tabId);
-  if (target) target.classList.add('active');
-  const map = { tabHome: 'navBtnHome', tabPlans: 'navBtnPlans', tabReferral: 'navBtnReferral', tabAccount: 'navBtnAccount' };
+  const t = document.getElementById(tabId);
+  if (t) t.classList.add('active');
+  const map = { tabHome: 'navBtnHome', tabPlans: 'navBtnPlans', tabPromotion: 'navBtnPromotion', tabAccount: 'navBtnAccount' };
   document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
-  const activeBtn = document.getElementById(map[tabId]);
-  if (activeBtn) activeBtn.classList.add('active');
+  const btn = document.getElementById(map[tabId]);
+  if (btn) btn.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-const MARKET_FALLBACK = [
-  { sym: "BTC", name: "Bitcoin", price: 96420.50, chg: 2.42, bg: "#f97316" },
-  { sym: "ETH", name: "Ethereum", price: 3440.15, chg: 1.85, bg: "#6366f1" },
-  { sym: "BNB", name: "BNB Chain", price: 682.40, chg: 0.94, bg: "#eab308" },
-  { sym: "SOL", name: "Solana", price: 223.80, chg: 4.12, bg: "#00e5ff" },
-  { sym: "USDT", name: "Tether", price: 1.00, chg: 0.01, bg: "#10b981" }
+function switchPlanSubTab(mode) {
+  const isAll = mode === 'all';
+  document.getElementById('plTabAllBtn').classList.toggle('active', isAll);
+  document.getElementById('plTabMyBtn').classList.toggle('active', !isAll);
+  document.getElementById('plansAllView').style.display = isAll ? 'block' : 'none';
+  document.getElementById('plansMyView').style.display = !isAll ? 'block' : 'none';
+}
+
+let selectedPlanId = null;
+const RUNNING_PLANS = [
+  { name: "Gold Yield", tier: "VIP Tier 3", icon: "👑", border: "rgba(245,185,66,0.65)", invested: 1500, rate: 2.3, daily: 34.50, earned: 414, left: "18/30", pct: 40, dayTxt: "Day 12 of 30", start: "13 Dec 2026", mat: "12 Jan 2027", auto: true },
+  { name: "Silver Vault", tier: "VIP Tier 2", icon: "👑", border: "rgba(203,213,225,0.5)", invested: 1000, rate: 1.9, daily: 19.00, earned: 204, left: "14/25", pct: 44, dayTxt: "Day 11 of 25", start: "14 Dec 2026", mat: "08 Jan 2027", auto: false }
 ];
 
-function renderMarketList(items) {
-  const el = document.getElementById('homeMarketList');
+const PROFIT_HISTORY = [
+  { plan: "Gold Yield", day: "Day 12/30", sub: "2.3% on $1,500.00 Principal", date: "25 Dec 2026 • 12:00:05 AM", tx: "TX-PR-84921", amt: "+$34.50 USDT" },
+  { plan: "Silver Vault", day: "Day 11/25", sub: "1.9% on $1,000.00 Principal", date: "25 Dec 2026 • 12:00:01 AM", tx: "TX-PR-84920", amt: "+$19.00 USDT" },
+  { plan: "Gold Yield", day: "Day 11/30", sub: "2.3% on $1,500.00 Principal", date: "24 Dec 2026 • 12:00:04 AM", tx: "TX-PR-84712", amt: "+$34.50 USDT" },
+  { plan: "Silver Vault", day: "Day 10/25", sub: "1.9% on $1,000.00 Principal", date: "24 Dec 2026 • 12:00:01 AM", tx: "TX-PR-84711", amt: "+$19.00 USDT" }
+];
+
+function renderAll7Plans() {
+  const el = document.getElementById('plansAllView');
   if (!el) return;
-  el.innerHTML = items.map(m => {
-    const up = m.chg >= 0;
+  el.innerHTML = ADMIN_SITE_CONFIG.plans.map(p => {
+    const totalPct = Number((p.days * p.dailyPct).toFixed(1));
     return `
-      <div class="market-row">
-        <div style="display:flex;align-items:center;gap:9px;">
-          <div class="asset-sym-dot" style="background:${m.bg};">${m.sym[0]}</div>
-          <div>
-            <strong style="color:#fff;display:block;font-size:12.5px;">${m.sym}</strong>
-            <span style="font-size:10.5px;color:var(--text-muted);">${m.name}</span>
-          </div>
+      <div class="plan-lux-card" style="--p-c1:${p.c1};--p-border:${p.border};--p-glow:${p.glow};--p-btn1:${p.btn1};--p-btn2:${p.btn2};">
+        <div class="plan-top-3">
+          <div class="plan-wreath-badge"><strong style="font-size:15px;color:#fff;">${p.days}</strong><span style="font-size:8.5px;color:${p.c1};font-weight:800;">DAYS</span></div>
+          <div style="font-size:34px;filter:drop-shadow(0 0 12px ${p.glow});">${p.icon}</div>
+          <div class="plan-wreath-badge"><strong style="font-size:13.5px;color:#fff;">${p.dailyPct}%</strong><span style="font-size:8px;color:${p.c1};font-weight:800;">/ DAY</span></div>
         </div>
-        <div style="text-align:right;">
-          <strong style="color:#fff;display:block;font-variant-numeric:tabular-nums;">$${m.price.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}</strong>
-          <span class="chg-pill" style="background:${up ? 'rgba(16,185,129,0.16)' : 'rgba(239,68,68,0.16)'};color:${up ? '#34d399' : '#f87171'};">${up ? '+' : ''}${m.chg.toFixed(2)}%</span>
+        <div style="text-align:center;">
+          <div style="font-size:19px;font-weight:900;color:${p.c1};">${p.name}</div>
+          <div style="font-size:11.5px;color:#cbd5e1;margin-top:2px;">${p.sub}</div>
         </div>
+        <div class="plan-metrics-box">
+          <div><div style="font-size:10px;color:var(--text-muted);">Min – Max</div><strong style="font-size:12.5px;color:#fff;">$${p.min.toLocaleString()} – $${p.max.toLocaleString()}</strong></div>
+          <div><div style="font-size:10px;color:var(--text-muted);">Total Profit</div><strong style="font-size:14px;color:#34d399;">+${totalPct}%</strong></div>
+          <div><div style="font-size:10px;color:var(--text-muted);">Payout</div><strong style="font-size:12px;color:#fff;display:block;">Every 24h</strong><span style="font-size:10px;color:var(--accent);font-weight:700;">Auto-Credit</span></div>
+        </div>
+        <div class="plan-pills-2">
+          <div class="plan-pill-tag">✓ 100% Principal Back</div>
+          <div class="plan-pill-tag">⚡ Instant 24h Payout</div>
+        </div>
+        <button type="button" class="plan-cta-btn" onclick="openPlanInvestModal('${p.id}')">Invest Now (USDT)</button>
       </div>`;
   }).join('');
 }
 
-async function fetchLiveCryptoMarket() {
-  renderMarketList(MARKET_FALLBACK);
-  if (!ADMIN_SITE_CONFIG.home.showLiveMarket) return;
-  try {
-    const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin,solana,tether&vs_currencies=usd&include_24hr_change=true');
-    if (!res.ok) return;
-    const d = await res.json();
-    const live = [
-      { sym: "BTC", name: "Bitcoin", price: d.bitcoin?.usd || 96420.5, chg: d.bitcoin?.usd_24h_change || 2.4, bg: "#f97316" },
-      { sym: "ETH", name: "Ethereum", price: d.ethereum?.usd || 3440.15, chg: d.ethereum?.usd_24h_change || 1.8, bg: "#6366f1" },
-      { sym: "BNB", name: "BNB Chain", price: d.binancecoin?.usd || 682.4, chg: d.binancecoin?.usd_24h_change || 0.9, bg: "#eab308" },
-      { sym: "SOL", name: "Solana", price: d.solana?.usd || 223.8, chg: d.solana?.usd_24h_change || 4.1, bg: "#00e5ff" },
-      { sym: "USDT", name: "Tether", price: d.tether?.usd || 1.0, chg: d.tether?.usd_24h_change || 0.01, bg: "#10b981" }
-    ];
-    renderMarketList(live);
-  } catch (e) { /* keep fallback silently */ }
-}
-
-let selectedInvestPlanId = null;
-
-function renderPlansSection() {
-  const activePlans = (ADMIN_SITE_CONFIG.plans || []).filter(p => p.active);
-  const grid = document.getElementById('plansCardsGrid');
-  const feat = document.getElementById('homeFeaturedPlans');
-  const sel = document.getElementById('calcPlanSelect');
-
-  if (sel) {
-    sel.innerHTML = activePlans.map(p => `<option value="${p.id}">${p.name} (${p.dailyPct}% / day)</option>`).join('');
-  }
-  if (grid) {
-    grid.innerHTML = activePlans.map(p => {
-      const totalRoi = (p.dailyPct * p.days).toFixed(1);
-      return `
-        <div class="plan-card-lux" style="--pl-border:${p.border};--pl-glow:${p.glow};">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <strong style="font-size:15.5px;color:#fff;">${p.name}</strong>
-            <span class="status-chip" style="background:rgba(245,185,66,0.2);color:var(--gold-light);">${p.badge}</span>
-          </div>
-          <div style="font-size:11px;color:var(--text-muted);">Range: $${p.min.toLocaleString()} – $${p.max.toLocaleString()} USDT • Capital Back ✓</div>
-          <div class="plan-metrics-3">
-            <div class="plan-m-box"><span class="wb-lbl">Daily ROI</span><strong style="color:#34d399;">${p.dailyPct}%</strong></div>
-            <div class="plan-m-box"><span class="wb-lbl">Duration</span><strong style="color:#fff;">${p.days} Days</strong></div>
-            <div class="plan-m-box"><span class="wb-lbl">Total Profit</span><strong style="color:var(--gold-light);">+${totalRoi}%</strong></div>
-          </div>
-          <button type="button" class="btn-gold-primary btn-ico" style="padding:11px;" onclick="openPlanInvestModal('${p.id}')">💎 Invest Now</button>
-        </div>`;
-    }).join('');
-  }
-  if (feat) {
-    feat.innerHTML = activePlans.slice(0, 2).map(p => `
-      <div style="display:flex;justify-content:space-between;align-items:center;background:#060b16;border:1px solid ${p.border};border-radius:13px;padding:10px 12px;">
-        <div>
-          <strong style="color:#fff;font-size:13px;display:block;">${p.name}</strong>
-          <span style="font-size:11px;color:var(--text-muted);">$${p.min}–$${p.max} • ${p.days} Days</span>
+function renderMyActivePlans() {
+  const el = document.getElementById('myActivePlansCards');
+  if (!el) return;
+  el.innerHTML = RUNNING_PLANS.map(rp => `
+    <div class="glass-card" style="border-color:${rp.border};">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <span style="font-size:28px;">${rp.icon}</span>
+          <div><strong style="font-size:16px;color:var(--gold-light);display:block;">${rp.name}</strong><span style="font-size:11px;color:var(--text-muted);">${rp.tier}</span></div>
         </div>
         <div style="text-align:right;">
-          <strong style="color:#34d399;font-size:13.5px;display:block;">${p.dailyPct}% / day</strong>
-          <button type="button" class="ph-mini-btn" style="color:var(--gold-light);margin-top:2px;" onclick="openPlanInvestModal('${p.id}')">Invest →</button>
+          <span class="status-chip" style="background:rgba(16,185,129,0.16);color:#34d399;display:inline-block;margin-bottom:5px;">● Running</span>
+          <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#cbd5e1;">
+            <span>Auto-Reinvest</span>
+            <label class="switch-ui"><input type="checkbox" ${rp.auto ? 'checked' : ''} onchange="showToast('${rp.name} Auto-Reinvest ' + (this.checked ? 'ON' : 'OFF'))" /><span class="switch-slider"></span></label>
+          </div>
         </div>
-      </div>`).join('');
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;background:#060b16;border:1px solid rgba(245,185,66,0.3);border-radius:11px;padding:9px 11px;margin-bottom:10px;font-size:12px;">
+        <span>⏱️ Next Payout In: <strong class="sp-live-cd">23:47:58</strong></span>
+        <strong style="color:var(--gold-light);">+$${rp.daily.toFixed(2)} USDT</strong>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;font-size:12px;">
+        <div><span class="wb-lbl">Invested</span><strong>$${rp.invested.toLocaleString()}</strong></div>
+        <div><span class="wb-lbl">Daily Rate</span><strong>${rp.rate}%</strong></div>
+        <div><span class="wb-lbl">Earned</span><strong style="color:#34d399;">+$${rp.earned}</strong></div>
+        <div><span class="wb-lbl">Days Left</span><strong>${rp.left}</strong></div>
+      </div>
+      <div class="bar-meta"><span>Progress: <strong style="color:#fff;">${rp.pct}%</strong> (${rp.dayTxt})</span></div>
+      <div class="bar-track" style="margin-bottom:7px;"><div class="bar-fill-gold" style="width:${rp.pct}%;"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted);">
+        <span>Start: ${rp.start}</span><span>Maturity: ${rp.mat}</span>
+      </div>
+    </div>`).join('');
+  filterProfitHist('All', null);
+}
+
+function filterProfitHist(planName, btn) {
+  if (btn) {
+    btn.parentElement.querySelectorAll('.f-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
   }
-  updatePlanCalc();
-  renderRunningPlans();
+  const list = planName === 'All' ? PROFIT_HISTORY : PROFIT_HISTORY.filter(x => x.plan === planName);
+  document.getElementById('dailyProfitHistList').innerHTML = list.map(h => `
+    <div class="tx-row" onclick="showToast('Receipt ${h.tx}: ${h.amt} credited')">
+      <div>
+        <strong style="font-size:13px;color:#fff;display:block;">${h.plan} • ${h.day}</strong>
+        <div style="font-size:11px;color:var(--text-muted);">${h.sub}</div>
+        <div style="font-size:10px;color:#64748b;font-family:monospace;">${h.date} • ${h.tx}</div>
+      </div>
+      <div style="text-align:right;">
+        <strong style="font-size:13.5px;color:#34d399;display:block;">${h.amt}</strong>
+        <span class="status-chip" style="background:rgba(16,185,129,0.16);color:#34d399;margin-top:3px;display:inline-block;">✓ Credited</span>
+      </div>
+    </div>`).join('');
 }
 
-function updatePlanCalc() {
-  const sel = document.getElementById('calcPlanSelect');
-  if (!sel) return;
-  const p = ADMIN_SITE_CONFIG.plans.find(x => x.id === sel.value) || ADMIN_SITE_CONFIG.plans[0];
-  const amt = parseFloat(document.getElementById('calcPlanAmt')?.value) || 0;
-  const daily = amt * (p.dailyPct / 100);
-  const profit = daily * p.days;
-  const total = amt + profit;
-  document.getElementById('calcOutDaily').textContent = `+$${daily.toFixed(2)}`;
-  document.getElementById('calcOutProfit').textContent = `+$${profit.toFixed(2)}`;
-  document.getElementById('calcOutTotal').textContent = `$${total.toFixed(2)}`;
-}
-
-function openPlanInvestModal(planId) {
-  const p = ADMIN_SITE_CONFIG.plans.find(x => x.id === planId);
+function openPlanInvestModal(id) {
+  const p = ADMIN_SITE_CONFIG.plans.find(x => x.id === id);
   if (!p) return;
-  selectedInvestPlanId = planId;
+  selectedPlanId = id;
   document.getElementById('invModalTitle').textContent = `Invest in ${p.name}`;
-  document.getElementById('invModalSub').textContent = `Min $${p.min} – Max $${p.max} USDT • ${p.dailyPct}% Daily for ${p.days} Days`;
+  document.getElementById('invModalSub').textContent = `Range $${p.min.toLocaleString()}–$${p.max.toLocaleString()} • ${p.dailyPct}%/Day for ${p.days} Days`;
   document.getElementById('invModalAmt').value = p.min;
   updateInvestModalPreview();
   openModal('planInvestModal');
 }
 
 function updateInvestModalPreview() {
-  const p = ADMIN_SITE_CONFIG.plans.find(x => x.id === selectedInvestPlanId);
+  const p = ADMIN_SITE_CONFIG.plans.find(x => x.id === selectedPlanId);
   if (!p) return;
   const amt = parseFloat(document.getElementById('invModalAmt').value) || 0;
   const daily = amt * (p.dailyPct / 100);
-  const total = amt + daily * p.days;
   document.getElementById('invModalAvail').textContent = `$${USER_ACC.availableUsdt.toLocaleString(undefined,{minimumFractionDigits:2})} USDT`;
   document.getElementById('invModalDaily').textContent = `+$${daily.toFixed(2)} / day`;
-  document.getElementById('invModalTotal').textContent = `$${total.toFixed(2)} USDT`;
+  document.getElementById('invModalTotal').textContent = `$${(amt + daily * p.days).toFixed(2)} USDT`;
 }
 
 function confirmPlanInvest() {
-  const p = ADMIN_SITE_CONFIG.plans.find(x => x.id === selectedInvestPlanId);
+  const p = ADMIN_SITE_CONFIG.plans.find(x => x.id === selectedPlanId);
   if (!p) return;
   const amt = parseFloat(document.getElementById('invModalAmt').value) || 0;
-  if (amt < p.min || amt > p.max) return showToast(`Amount must be between $${p.min} and $${p.max}`);
+  if (amt < p.min || amt > p.max) return showToast(`Enter amount between $${p.min} and $${p.max}`);
   if (amt > USER_ACC.availableUsdt) return showToast('Insufficient Available USDT balance');
   USER_ACC.availableUsdt -= amt;
   USER_ACC.activeInvested += amt;
   const daily = amt * (p.dailyPct / 100);
-  USER_ACC.runningPlans.unshift({ name: p.name, invested: amt, daily, day: 1, totalDays: p.days, border: p.border, accent: 'var(--gold-light)' });
-  USER_ACC.transactions.unshift({
-    id: 'TX-PL-' + Math.floor(10000 + Math.random() * 89999),
-    category: 'Bill', asset: 'USDT', period: '24h', dir: 'debit',
-    type: `${p.name} Activated`, amt: `-$${amt.toFixed(2)}`,
-    sub: `${p.dailyPct}% Daily • ${p.days} Days`, date: 'Just now', status: 'Completed'
-  });
+  RUNNING_PLANS.unshift({ name: p.name, tier: 'Active Plan', icon: p.icon, border: p.border, invested: amt, rate: p.dailyPct, daily, earned: 0, left: `${p.days}/${p.days}`, pct: 5, dayTxt: `Day 1 of ${p.days}`, start: 'Today', mat: `+${p.days} Days`, auto: false });
   closeModal('planInvestModal');
   renderBalance();
-  renderRunningPlans();
-  renderVipTiers();
-  renderTransactions();
-  triggerCelebration(`$${amt.toLocaleString()} Active!`, `${p.name} activated • Earning +$${daily.toFixed(2)} USDT/day`);
+  renderMyActivePlans();
+  triggerCelebration(`$${amt.toLocaleString()} Active!`, `${p.name} activated • +$${daily.toFixed(2)} USDT every 24h`);
 }
 
-function renderRunningPlans() {
-  const el = document.getElementById('activePlansDynamicList');
-  const badge = document.getElementById('plansRunningBadge');
-  if (badge) badge.textContent = `${USER_ACC.runningPlans.length} Running ›`;
-  if (!el) return;
-  el.innerHTML = USER_ACC.runningPlans.map(rp => `
-    <div class="glass-card" style="border-color:${rp.border};">
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><strong style="color:${rp.accent};font-size:16px;">${rp.name}</strong><span class="status-chip" style="background:rgba(16,185,129,0.16);color:#34d399;">● Running</span></div>
-      <div style="font-size:12.5px;color:#cbd5e1;margin-bottom:8px;">Invested: <strong>$${rp.invested.toLocaleString()}</strong> • Daily: <strong style="color:#34d399;">+$${rp.daily.toFixed(2)} USDT</strong> • Day ${rp.day}/${rp.totalDays}</div>
-      <div style="font-size:12px;color:var(--gold);">⏱️ Next Payout In: <strong class="sp-live-cd">23:48:12</strong></div>
+/* Promotion v3 Logic */
+const PROMO_USERS = [
+  { init: "RS", name: "Rahul Sharma", handle: "@rahul_s99", id: "CG-910244", date: "10 Dec 2026", active: true, earned: "+$65.00 Earned" },
+  { init: "AV", name: "Amit Verma", handle: "@amit_v21", id: "CG-910812", date: "14 Dec 2026 • No Plan Yet", active: false, earned: "" },
+  { init: "PM", name: "Priya Meena", handle: "@priya_m", id: "CG-911032", date: "19 Dec 2026", active: true, earned: "+$45.00 Earned" },
+  { init: "KJ", name: "Karan Joshi", handle: "@karan_j08", id: "CG-911450", date: "22 Dec 2026 • No Plan Yet", active: false, earned: "" }
+];
+
+function renderPromoLevels() {
+  const rail = document.getElementById('promoLevelsRail');
+  if (!rail) return;
+  rail.innerHTML = ADMIN_SITE_CONFIG.referralLevels.map((l, i) => `
+    <div class="lvl-swipe-card ${i === 0 ? 'active' : ''}" onclick="selectPromoLevel(${l.lvl}, ${l.earned}, this)">
+      <div style="font-size:10.5px;color:var(--text-muted);font-weight:700;">Level ${l.lvl}</div>
+      <div style="font-size:21px;font-weight:900;color:var(--gold-light);margin:2px 0;">${l.pct}%</div>
+      <div style="font-size:10px;color:#e2e8f0;">${l.active} Active / ${l.total} Total</div>
+      <div style="font-size:10.5px;color:#34d399;font-weight:800;margin-top:2px;">Earned: $${l.earned.toFixed(2)}</div>
+    </div>`).join('');
+  filterPromoUsers('All', null);
+}
+
+function selectPromoLevel(lvl, earned, card) {
+  document.querySelectorAll('.lvl-swipe-card').forEach(c => c.classList.remove('active'));
+  if (card) card.classList.add('active');
+  document.getElementById('promoLvlUsersTitle').textContent = `Level ${lvl} Users`;
+  document.getElementById('promoLvlUsersEarn').textContent = `Earned: $${earned.toFixed(2)}`;
+}
+
+function filterPromoUsers(mode, btn) {
+  if (btn) {
+    btn.parentElement.querySelectorAll('.f-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const list = mode === 'All' ? PROMO_USERS : PROMO_USERS.filter(u => mode === 'Active' ? u.active : !u.active);
+  document.getElementById('promoUsersList').innerHTML = list.map(u => `
+    <div class="payout-row">
+      <div style="display:flex;align-items:center;gap:9px;">
+        <div class="asset-sym-dot" style="background:#162442;color:var(--accent);border:1px solid rgba(0,229,255,0.3);">${u.init}</div>
+        <div>
+          <strong style="font-size:12.5px;color:#fff;">${u.name} <span style="color:var(--accent);font-weight:700;">${u.handle}</span></strong>
+          <div style="font-size:10.5px;color:var(--text-muted);">${u.id} • Joined ${u.date}</div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        ${u.active
+          ? `<span class="status-chip" style="background:rgba(16,185,129,0.16);color:#34d399;display:inline-block;margin-bottom:3px;">● Active</span><div style="font-size:11px;font-weight:800;color:var(--gold-light);">${u.earned}</div>`
+          : `<button type="button" style="padding:5px 11px;border-radius:999px;background:rgba(245,185,66,0.16);border:1px solid rgba(245,185,66,0.45);color:var(--gold-light);font-size:11px;font-weight:800;" onclick="showToast('Reminder ping sent to ${u.name}!')">🔔 Ping</button>`}
+      </div>
     </div>`).join('');
 }
 
-function renderReferralLevels() {
-  const tb = document.getElementById('refLevelsTableBody');
-  if (!tb) return;
-  tb.innerHTML = (ADMIN_SITE_CONFIG.referral.levels || []).map(l => `
-    <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
-      <td style="padding:8px 10px;font-weight:900;color:#fff;">Level ${l.lvl}</td>
-      <td style="padding:8px 10px;color:var(--gold-light);font-weight:800;">${l.pct}%</td>
-      <td style="padding:8px 10px;color:#cbd5e1;">${l.members}</td>
-      <td style="padding:8px 10px;text-align:right;color:#34d399;font-weight:800;">+$${l.earned.toFixed(2)}</td>
-    </tr>`).join('');
+function updateRefCalc() {
+  const f = parseInt(document.getElementById('refCalcFriends')?.value || 10, 10);
+  const inv = parseInt(document.getElementById('refCalcInv')?.value || 500, 10);
+  const l1 = Math.round(f * inv * 0.10);
+  const team = Math.round(l1 * 4.8);
+  document.getElementById('refCalcFriendsTxt').textContent = `${f} Friends`;
+  document.getElementById('refCalcInvTxt').textContent = `$${inv.toLocaleString()} USDT`;
+  document.getElementById('refCalcL1Out').textContent = `+$${l1.toLocaleString()} USDT`;
+  document.getElementById('refCalcTeamOut').textContent = `+$${team.toLocaleString()}+ USDT`;
+}
+
+let ms10Claimed = false;
+function claimMilestone8() {
+  if (ms10Claimed) return;
+  ms10Claimed = true;
+  USER_ACC.balanceUsdt += 8;
+  USER_ACC.availableUsdt += 8;
+  const b = document.getElementById('ms10Btn');
+  if (b) { b.textContent = '✓ Claimed'; b.disabled = true; b.style.opacity = '0.6'; }
+  renderBalance();
+  triggerCelebration('+$8.00 USDT', '10 Active Referrals Milestone Bonus credited instantly!');
 }
 
 function applyAdminConfig() {
   const cfg = ADMIN_SITE_CONFIG;
-  const brandEl = document.getElementById('brandTitleText');
-  if (brandEl && cfg.brand?.name) brandEl.textContent = cfg.brand.name;
-
-  const nBar = document.getElementById('homeNoticeBar');
-  const nTxt = document.getElementById('homeNoticeText');
-  if (nBar) nBar.style.display = cfg.home?.noticeEnabled ? 'flex' : 'none';
-  if (nTxt && cfg.home?.noticeText) nTxt.textContent = cfg.home.noticeText;
-
-  const mCard = document.getElementById('homeMarketCard');
-  if (mCard) mCard.style.display = cfg.home?.showLiveMarket ? 'block' : 'none';
-
-  const lbBan = document.getElementById('homeLbBanner');
-  if (lbBan) lbBan.style.display = (cfg.home?.showLeaderboardBanner && cfg.features?.enableLeaderboard) ? 'flex' : 'none';
-
-  const poolTxt = document.getElementById('homeLbPoolTxt');
-  if (poolTxt) poolTxt.textContent = `${(cfg.referral?.poolUsdt || 10000).toLocaleString()} USDT Prize Pool`;
-
-  const swBtn = document.getElementById('homeSwapDockBtn');
-  if (swBtn) swBtn.style.display = cfg.features?.enableSwap ? 'flex' : 'none';
-  const bnBtn = document.getElementById('homeBonusDockBtn');
-  if (bnBtn) bnBtn.style.display = cfg.features?.enableDailyBonus ? 'flex' : 'none';
-
-  const homeVip = document.getElementById('homeVipChip');
-  if (homeVip) homeVip.textContent = `👑 VIP ${USER_ACC.vipLevel}`;
+  const b = document.getElementById('brandTitleText');
+  if (b && cfg.brand?.name) b.textContent = cfg.brand.name;
+  const nb = document.getElementById('homeNoticeBar');
+  const nt = document.getElementById('homeNoticeText');
+  if (nb) nb.style.display = cfg.home?.noticeEnabled ? 'flex' : 'none';
+  if (nt && cfg.home?.noticeText) nt.textContent = cfg.home.noticeText;
 }
 
 function renderAllDashboard() {
@@ -4853,15 +4974,19 @@ function renderAllDashboard() {
   renderVipTiers();
   renderTransactions();
   renderWallets();
-  renderPlansSection();
-  renderReferralLevels();
+  renderAll7Plans();
+  renderMyActivePlans();
+  renderPromoLevels();
+  updateRefCalc();
   renderLbRows();
   renderLastWeekWinners();
   calcSwap();
   calcWithdrawBreakdown();
+  const pq = document.getElementById('promoQrBox');
+  if (pq) pq.innerHTML = makeMiniQr().replace('width="100" height="100"', 'width="74" height="74"');
 }
 
-// One-line Firestore Admin Panel Integration Hook
+// 100% Admin Panel Firestore Live Control Hook
 window.loadAdminConfigFromFirestore = function(remoteConfig) {
   if (!remoteConfig || typeof remoteConfig !== 'object') return;
   Object.keys(remoteConfig).forEach(k => {
@@ -4875,7 +5000,6 @@ window.loadAdminConfigFromFirestore = function(remoteConfig) {
 };
 
 renderAllDashboard();
-fetchLiveCryptoMarket();
 
 </script>
 </body>
