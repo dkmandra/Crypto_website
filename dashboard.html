@@ -1663,6 +1663,12 @@
   </style>
 </head>
 <body>
+<!-- ==================== FIREBASE AUTH GUARD OVERLAY ==================== -->
+<div id="authGuardOverlay" style="position:fixed;inset:0;z-index:9999;background:#040812;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+  <div style="width:46px;height:46px;border-radius:50%;border:3px solid rgba(0,229,255,0.2);border-top-color:#f5b942;animation:spinRays 0.9s linear infinite;"></div>
+  <div style="font-size:13px;font-weight:800;color:#fef08a;letter-spacing:0.4px;">Verifying Session...</div>
+</div>
+
 
 <!-- ==================== LOCKED TOP APP HEADER ==================== -->
 <header class="cg-topbar">
@@ -3386,7 +3392,7 @@
     <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:16px;">Your active plans will keep earning 24h daily profits automatically.</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <button class="btn-cyan-outline btn-ico" style="padding:11px;" onclick="closeModal('logoutModal')">✖ Cancel</button>
-      <button class="btn-gold-primary" style="background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;" onclick="closeModal('logoutModal');showToast('Logged out safely!')">Logout</button>
+      <button class="btn-gold-primary" style="background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff;" onclick="window.cg365Logout && window.cg365Logout()">Logout</button>
     </div>
   </div>
 </div>
@@ -5167,7 +5173,7 @@ function renderAllDashboard() {
   [
     applyAdminConfig, calcUpiConversion, renderBalance, renderMultiAssets,
     updateSecurityScore, renderSecurityCenter, renderDailyBonus, renderVipTiers,
-    renderTransactions, renderWallets, renderAll7Plans, renderMyActivePlans,
+    renderTransactions, renderWallets, renderAll7Plans, renderMyActivePlans, renderActivePlansSubpage, renderNotificationsCenter,
     renderPromoLevels, updateRefCalc, renderLbRows, renderLastWeekWinners,
     calcSwap, calcWithdrawBreakdown
   ].forEach(safeRun);
@@ -5189,5 +5195,145 @@ window.loadAdminConfigFromFirestore = function(remoteConfig) {
 renderAllDashboard();
 
 </script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDjDNiANTLiKC3-YflHTbauZbq-y0wQg0Q",
+    authDomain: "cryptowebsite-ded99.firebaseapp.com",
+    projectId: "cryptowebsite-ded99",
+    storageBucket: "cryptowebsite-ded99.firebasestorage.app",
+    messagingSenderId: "79436927362",
+    appId: "1:79436927362:web:15422057b227e9ace4bf9b",
+    measurementId: "G-5X0S9LNZFX"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let currentUid = null;
+  let unsubUser = null;
+  let unsubConfig = null;
+
+  function hideAuthOverlay() {
+    const ov = document.getElementById('authGuardOverlay');
+    if (ov) ov.style.display = 'none';
+  }
+
+  function getInitials(name) {
+    const parts = (name || 'CG').trim().split(/\s+/);
+    return ((parts[0]?.[0] || '') + (parts[1]?.[0] || parts[0]?.[1] || '')).toUpperCase() || 'CG';
+  }
+
+  function parseVipNum(vipVal) {
+    if (typeof vipVal === 'number') return vipVal;
+    const m = String(vipVal || '1').match(/\d+/);
+    return m ? Math.min(10, Math.max(1, parseInt(m[0], 10))) : 1;
+  }
+
+  function hydrateDashboardFromProfile(data, authUser) {
+    const fullName = data.fullName || authUser.displayName || 'CoinGrow User';
+    const username = data.username || ('@' + (authUser.email || 'user').split('@')[0]);
+    const userId = data.userId || ('CG-' + authUser.uid.slice(0, 6).toUpperCase());
+    const refCode = data.referralCode || userId;
+    const balUsdt = Number(data.balanceUSDT ?? 0);
+    const availUsdt = Number(data.availableUsdt ?? balUsdt);
+    const activeInv = Number(data.activeInvested ?? 0);
+    const vipNum = parseVipNum(data.vipLevel);
+    const isKyc = String(data.kycStatus || '').toLowerCase() === 'verified';
+
+    // Sync USER_ACC object
+    USER_ACC.userId = userId;
+    USER_ACC.username = username;
+    USER_ACC.email = data.email || authUser.email || '';
+    USER_ACC.phone = data.phone || '';
+    USER_ACC.balanceUsdt = balUsdt;
+    USER_ACC.availableUsdt = availUsdt;
+    USER_ACC.activeInvested = activeInv;
+    USER_ACC.vipLevel = vipNum;
+    USER_ACC.kycVerified = isKyc;
+    USER_ACC.twoFa = Boolean(data.twoFaEnabled);
+
+    // Update Profile Hero DOM
+    const elName = document.getElementById('profFullName');
+    const elUser = document.getElementById('profUsername');
+    const elId = document.getElementById('profUserId');
+    const elVip = document.getElementById('heroVipBadge');
+    const elAv = document.getElementById('avatarInner');
+    if (elName) elName.textContent = fullName;
+    if (elUser) elUser.textContent = username;
+    if (elId) elId.textContent = userId;
+    if (elVip) elVip.textContent = `VIP ${vipNum}`;
+    if (elAv && !elAv.querySelector('img')) elAv.textContent = getInitials(fullName);
+
+    // Update Referral Link & Form Defaults
+    const refLink = `https://coingrow365.com/ref/${refCode}`;
+    const lbRef = document.getElementById('lbRefLinkInput');
+    if (lbRef) lbRef.value = refLink;
+    const kycN = document.getElementById('kycFullName');
+    if (kycN) kycN.value = fullName;
+    const wdUpiN = document.getElementById('wdUpiNameInput');
+    if (wdUpiN) wdUpiN.value = fullName;
+    const newUpiH = document.getElementById('newUpiHolder');
+    if (newUpiH) newUpiH.value = fullName;
+
+    // Re-render all dashboard widgets with live data
+    renderAllDashboard();
+  }
+
+  window.cg365UpdateUserDoc = async function(fields) {
+    if (!currentUid) return;
+    try {
+      await updateDoc(doc(db, 'users', currentUid), fields);
+    } catch (e) {
+      console.warn('Firestore update failed:', e);
+    }
+  };
+
+  window.cg365Logout = async function() {
+    try {
+      if (unsubUser) unsubUser();
+      if (unsubConfig) unsubConfig();
+      await signOut(auth);
+      closeModal('logoutModal');
+      showToast('Logged out safely!');
+      setTimeout(() => { window.location.href = 'login.html'; }, 500);
+    } catch (e) {
+      showToast('Logout failed, try again');
+    }
+  };
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      window.location.replace('login.html');
+      return;
+    }
+    currentUid = user.uid;
+
+    // Live listener on users/{uid}
+    if (unsubUser) unsubUser();
+    unsubUser = onSnapshot(doc(db, 'users', user.uid), (snap) => {
+      const data = snap.exists() ? snap.data() : {};
+      hydrateDashboardFromProfile(data, user);
+      hideAuthOverlay();
+    }, (err) => {
+      console.warn('User profile listener error:', err);
+      hideAuthOverlay();
+    });
+
+    // Live listener on site_config/global (Admin Panel hook)
+    if (unsubConfig) unsubConfig();
+    unsubConfig = onSnapshot(doc(db, 'site_config', 'global'), (snap) => {
+      if (snap.exists() && typeof window.loadAdminConfigFromFirestore === 'function') {
+        window.loadAdminConfigFromFirestore(snap.data());
+      }
+    }, () => {});
+  });
+</script>
+
 </body>
 </html>
