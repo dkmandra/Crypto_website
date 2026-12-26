@@ -606,6 +606,40 @@
       }
     };
 
+    window.openKycDocModal = async function(docId, side) {
+      const k = allKyc.find(x => x.docId === docId);
+      if (!k) return showToast('KYC record not found', true);
+      const docMeta = (k.kycDocs && k.kycDocs[side]) || {};
+      let dataUrl = docMeta.dataUrl || '';
+      const isPdf = Boolean(docMeta.isPdf) || String(dataUrl).startsWith('data:application/pdf');
+
+      if (!dataUrl && Number(docMeta.chunkCount || 0) > 0) {
+        showToast('Loading large PDF statement...');
+        const snap = await getDocs(collection(db, 'kyc_requests', docId, `${side}_chunks`));
+        const parts = snap.docs
+          .map(d => d.data())
+          .sort((a, b) => Number(a.index || 0) - Number(b.index || 0))
+          .map(d => d.data || '');
+        dataUrl = parts.join('');
+      }
+
+      if (!dataUrl) return showToast('No file preview attached for ' + side, true);
+
+      document.getElementById('proofModalTitle').textContent = `${side.toUpperCase()} — ${docMeta.fileName || k[side + 'File'] || 'KYC Doc'}`;
+      const dl = document.getElementById('proofDownloadLink');
+      dl.href = dataUrl;
+      dl.download = docMeta.fileName || `kyc-${side}.${isPdf ? 'pdf' : 'jpg'}`;
+      const body = document.getElementById('proofModalBody');
+      if (isPdf) {
+        body.innerHTML = `<iframe src="${dataUrl}" class="w-full h-96 rounded-lg border border-slate-700"></iframe>`;
+      } else {
+        body.innerHTML = `<img src="${dataUrl}" alt="${side}" class="max-w-full h-auto mx-auto rounded-lg" />`;
+      }
+      const m = document.getElementById('proofModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
     function renderKyc() {
       const pendCount = allKyc.filter(k => k.status === 'Pending Review').length;
       document.getElementById('statPendKyc').textContent = pendCount;
@@ -624,8 +658,10 @@
             </div>
             ${badgeHtml(k.status)}
           </div>
-          <div class="text-[10.5px] text-slate-400 bg-appbg/80 rounded-xl p-2">
-            Front: ${k.frontFile || '—'} • Back: ${k.backFile || '—'} • Selfie: ${k.selfieFile || '—'}
+          <div class="grid grid-cols-3 gap-1.5 bg-appbg/80 rounded-xl p-2 text-[10.5px]">
+            <button type="button" onclick="openKycDocModal('${k.docId}','front')" class="px-2 py-1.5 rounded-lg bg-slate-900 border border-cyan-500/40 text-cyan-300 font-bold truncate">👁️ Front</button>
+            <button type="button" onclick="openKycDocModal('${k.docId}','back')" class="px-2 py-1.5 rounded-lg bg-slate-900 border border-amber-500/40 text-amber-300 font-bold truncate">👁️ Back</button>
+            <button type="button" onclick="openKycDocModal('${k.docId}','selfie')" class="px-2 py-1.5 rounded-lg bg-slate-900 border border-emerald-500/40 text-emerald-300 font-bold truncate">👁️ Selfie</button>
           </div>
           ${k.status === 'Pending Review' ? `
             <div class="grid grid-cols-2 gap-2 pt-1">
