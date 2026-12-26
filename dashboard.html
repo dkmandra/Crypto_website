@@ -4370,6 +4370,18 @@ function applyTxFilter(key, val, label) {
   renderTransactions();
 }
 
+function getTxStatusBadgeHtml(status) {
+  const s = String(status || 'Pending');
+  const low = s.toLowerCase();
+  if (low === 'completed' || low === 'approved' || low === 'verified') {
+    return `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:900;background:rgba(6,95,70,0.58);border:1px solid #10b981;color:#6ee7b7;letter-spacing:0.2px;">● ${s}</span>`;
+  }
+  if (low === 'rejected' || low === 'failed') {
+    return `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:900;background:rgba(153,27,27,0.58);border:1px solid #ef4444;color:#fca5a5;letter-spacing:0.2px;">● ${s}</span>`;
+  }
+  return `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:900;background:rgba(146,64,14,0.58);border:1px solid #f59e0b;color:#fde047;letter-spacing:0.2px;">● ${s}</span>`;
+}
+
 function renderTransactions() {
   const q = (document.getElementById('txSearchInput')?.value || '').toLowerCase();
   const list = USER_ACC.transactions.filter(t => {
@@ -4377,23 +4389,33 @@ function renderTransactions() {
     const matchAsset = TX_FILTERS.asset === 'All Assets' || t.asset === TX_FILTERS.asset;
     const matchPeriod = TX_FILTERS.period === 'All' || t.period === TX_FILTERS.period;
     const matchType = TX_FILTERS.type === 'All Type' || t.dir === TX_FILTERS.type;
-    const matchQ = !q || t.id.toLowerCase().includes(q) || t.type.toLowerCase().includes(q);
+    const matchQ = !q || String(t.id || '').toLowerCase().includes(q) || String(t.type || '').toLowerCase().includes(q) || String(t.rejectReason || '').toLowerCase().includes(q);
     return matchCat && matchAsset && matchPeriod && matchType && matchQ;
   });
 
   document.getElementById('txListContainer').innerHTML = list.map(t => {
-    const isCredit = t.amt.startsWith('+');
+    const isCredit = String(t.amt || '').startsWith('+');
+    const isRejected = String(t.status || '').toLowerCase() === 'rejected';
+    const reasonHtml = (isRejected && t.rejectReason)
+      ? `<div style="margin-top:6px;padding:5px 8px;border-radius:8px;background:rgba(127,29,29,0.42);border:1px solid rgba(239,68,68,0.45);font-size:10.5px;color:#fecaca;"><strong>Reason:</strong> ${t.rejectReason}</div>`
+      : '';
     return `
-      <div class="tx-row" onclick="openTxReceipt('${t.id}')">
-        <div>
-          <div style="font-size:13.5px;font-weight:800;color:#fff;">${t.type}</div>
-          <div style="font-size:11px;color:var(--text-muted);">${t.date}</div>
-          <div style="font-size:10px;color:#64748b;font-family:monospace;">${t.id} • ${t.status}</div>
+      <div class="tx-row" style="flex-direction:column;align-items:stretch;gap:6px;" onclick="openTxReceipt('${t.id}')">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+          <div style="min-width:0;">
+            <div style="font-size:13.5px;font-weight:800;color:#fff;">${t.type}</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:1px;">${t.date}</div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px;">
+              <span style="font-size:10px;color:#64748b;font-family:monospace;">${t.id}</span>
+              ${getTxStatusBadgeHtml(t.status)}
+            </div>
+          </div>
+          <div style="text-align:right;flex-shrink:0;">
+            <div style="font-size:14px;font-weight:900;color:${isRejected ? '#f87171' : (isCredit ? '#10b981' : '#ef4444')};">${t.amt}</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${String(t.sub || '').split('•')[0].trim()}</div>
+          </div>
         </div>
-        <div style="text-align:right;">
-          <div style="font-size:14px;font-weight:900;color:${isCredit ? '#10b981' : '#ef4444'};">${t.amt}</div>
-          <div style="font-size:11px;color:var(--text-muted);">${t.sub.split('•')[0].trim()}</div>
-        </div>
+        ${reasonHtml}
       </div>`;
   }).join('') || `<div style="text-align:center;color:var(--text-muted);padding:22px;">No matching transactions.</div>`;
 }
@@ -4402,13 +4424,17 @@ function openTxReceipt(id) {
   const t = USER_ACC.transactions.find(x => x.id === id);
   if (!t) return;
   activeReceiptTx = t;
+  const reasonRow = t.rejectReason
+    ? `<div style="background:rgba(127,29,29,0.45);border:1px solid rgba(239,68,68,0.5);border-radius:10px;padding:8px 10px;color:#fecaca;font-size:12px;"><strong>Rejection Reason:</strong> ${t.rejectReason}</div>`
+    : '';
   document.getElementById('txReceiptBody').innerHTML = `
     <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Transaction ID</span><strong>${t.id}</strong></div>
     <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Type</span><strong>${t.type}</strong></div>
     <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Amount</span><strong style="color:#34d399;">${t.amt}</strong></div>
     <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Details</span><strong>${t.sub}</strong></div>
     <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Date & Time</span><strong>${t.date}</strong></div>
-    <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Status</span><strong style="color:var(--gold-light);">${t.status}</strong></div>`;
+    <div style="display:flex;justify-content:space-between;align-items:center;"><span style="color:var(--text-muted);">Status</span>${getTxStatusBadgeHtml(t.status)}</div>
+    ${reasonRow}`;
   openModal('txReceiptModal');
 }
 
@@ -5266,7 +5292,7 @@ renderAllDashboard();
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import { getFirestore, doc, collection, addDoc, onSnapshot, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { getFirestore, doc, collection, addDoc, setDoc, onSnapshot, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyDjDNiANTLiKC3-YflHTbauZbq-y0wQg0Q",
@@ -5392,7 +5418,7 @@ renderAllDashboard();
         createdAtMs: nowMs,
         createdAt: serverTimestamp()
       });
-      await addDoc(collection(db, 'users', currentUid, 'transactions'), {
+      await setDoc(doc(db, 'users', currentUid, 'transactions', payload.txId), {
         id: payload.txId,
         category: 'Deposit',
         asset: 'INR',
@@ -5438,7 +5464,7 @@ renderAllDashboard();
         availableUsdt: payload.newAvail,
         balanceUSDT: payload.newBal
       });
-      await addDoc(collection(db, 'users', currentUid, 'transactions'), {
+      await setDoc(doc(db, 'users', currentUid, 'transactions', payload.txId), {
         id: payload.txId,
         category: 'Withdraw',
         asset: payload.mode === 'crypto' ? 'USDT' : 'INR',
@@ -5496,7 +5522,7 @@ renderAllDashboard();
         availableUsdt: newAvail,
         activeInvested: newActiveInv
       });
-      await addDoc(collection(db, 'users', currentUid, 'transactions'), {
+      await setDoc(doc(db, 'users', currentUid, 'transactions', txId), {
         id: txId,
         category: 'Bill',
         asset: 'USDT',
