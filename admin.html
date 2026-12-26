@@ -225,11 +225,37 @@
     </div>
   </div>
 
+  <!-- REJECT REASON MODAL -->
+  <div id="rejectModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-card border-rose-500/60 rounded-2xl p-5 w-full max-w-sm space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="rejectModalTitle" class="text-sm font-black text-rose-300">✕ Reject Request</h3>
+        <button type="button" onclick="closeRejectModal()" class="text-slate-400 text-lg font-bold">×</button>
+      </div>
+      <div id="rejectModalInfo" class="text-xs text-slate-300 font-semibold"></div>
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" onclick="pickRejectReason('Invalid / Fake UTR')" class="px-2.5 py-1 rounded-full bg-rose-950/80 border border-rose-500/40 text-[10.5px] font-bold text-rose-200">Invalid UTR</button>
+        <button type="button" onclick="pickRejectReason('Payment Not Received')" class="px-2.5 py-1 rounded-full bg-rose-950/80 border border-rose-500/40 text-[10.5px] font-bold text-rose-200">Payment Not Received</button>
+        <button type="button" onclick="pickRejectReason('Screenshot Mismatch')" class="px-2.5 py-1 rounded-full bg-rose-950/80 border border-rose-500/40 text-[10.5px] font-bold text-rose-200">Screenshot Mismatch</button>
+        <button type="button" onclick="pickRejectReason('Wrong Wallet / UPI Details')" class="px-2.5 py-1 rounded-full bg-rose-950/80 border border-rose-500/40 text-[10.5px] font-bold text-rose-200">Wrong Details</button>
+        <button type="button" onclick="pickRejectReason('Blur / Unclear KYC Document')" class="px-2.5 py-1 rounded-full bg-rose-950/80 border border-rose-500/40 text-[10.5px] font-bold text-rose-200">Blur KYC Doc</button>
+      </div>
+      <div>
+        <label class="block text-[11px] font-bold text-slate-300 mb-1">Rejection Reason (Visible to User) *</label>
+        <textarea id="rejectReasonInput" rows="2" placeholder="Enter exact reason for rejection..." class="w-full bg-appbg border border-rose-500/50 rounded-xl px-3 py-2 text-xs text-white focus:border-rose-400 focus:outline-none"></textarea>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="closeRejectModal()" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs">Cancel</button>
+        <button type="button" id="confirmRejectBtn" onclick="confirmRejectAction()" class="py-2.5 rounded-xl bg-rose-700 hover:bg-rose-600 border border-rose-400/50 text-white font-black text-xs">✕ Confirm Reject</button>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection,
+      getFirestore, doc, getDoc, getDocs, query, where, setDoc, updateDoc, addDoc, collection,
       onSnapshot, increment, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -299,13 +325,64 @@
 
     function badgeHtml(status) {
       const s = String(status || 'Pending');
-      if (s === 'Approved' || s === 'Verified' || s === 'Completed') {
-        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">${s}</span>`;
+      const low = s.toLowerCase();
+      if (low === 'approved' || low === 'verified' || low === 'completed') {
+        return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-900/75 text-emerald-300 border border-emerald-500/70">● ${s}</span>`;
       }
-      if (s === 'Rejected') {
-        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-500/40">${s}</span>`;
+      if (low === 'rejected') {
+        return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-rose-900/75 text-rose-200 border border-rose-500/70">● ${s}</span>`;
       }
-      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40">${s}</span>`;
+      return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-900/75 text-amber-300 border border-amber-500/70">● ${s}</span>`;
+    }
+
+    let pendingRejectCtx = null;
+
+    window.pickRejectReason = function(txt) {
+      document.getElementById('rejectReasonInput').value = txt;
+    };
+
+    window.openRejectModal = function(kind, docId, infoText) {
+      pendingRejectCtx = { kind, docId };
+      document.getElementById('rejectModalTitle').textContent = `✕ Reject ${kind.toUpperCase()}`;
+      document.getElementById('rejectModalInfo').textContent = infoText || '';
+      document.getElementById('rejectReasonInput').value = '';
+      const m = document.getElementById('rejectModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    window.closeRejectModal = function() {
+      pendingRejectCtx = null;
+      const m = document.getElementById('rejectModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+
+    window.confirmRejectAction = async function() {
+      if (!pendingRejectCtx) return;
+      const reason = document.getElementById('rejectReasonInput').value.trim();
+      if (!reason) return showToast('Please enter a rejection reason!', true);
+      const { kind, docId } = pendingRejectCtx;
+      closeRejectModal();
+      if (kind === 'deposit') await window.handleDepositAction(docId, 'Rejected', reason);
+      if (kind === 'withdraw') await window.handleWithdrawAction(docId, 'Rejected', reason);
+      if (kind === 'kyc') await window.handleKycAction(docId, 'Rejected', reason);
+    };
+
+    async function syncUserTxStatus(uid, txId, updateFields, fallbackCreateData) {
+      if (!uid || !txId) return;
+      // 1. Check if a doc with matching id field already exists (handles both legacy auto-ID and new txId doc-ID)
+      const qSnap = await getDocs(query(collection(db, 'users', uid, 'transactions'), where('id', '==', txId)));
+      if (!qSnap.empty) {
+        for (const d of qSnap.docs) {
+          await updateDoc(d.ref, updateFields);
+        }
+      } else {
+        await setDoc(doc(db, 'users', uid, 'transactions', txId), {
+          ...fallbackCreateData,
+          ...updateFields
+        }, { merge: true });
+      }
     }
 
     function renderDeposits() {
@@ -333,40 +410,62 @@
           </div>
           ${d.status === 'Pending' ? `
             <div class="grid grid-cols-2 gap-2 pt-1">
-              <button type="button" onclick="handleDepositAction('${d.docId}', 'Approved')" class="py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">✓ Approve & Credit</button>
-              <button type="button" onclick="handleDepositAction('${d.docId}', 'Rejected')" class="py-2 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-300 font-extrabold text-xs">✕ Reject</button>
+              <button type="button" onclick="handleDepositAction('${d.docId}', 'Approved')" class="py-2 rounded-xl bg-emerald-700 border border-emerald-400/60 text-white font-black text-xs">✓ Approve & Credit</button>
+              <button type="button" onclick="openRejectModal('deposit', '${d.docId}', 'Deposit ₹${Number(d.amountInr || 0)} • UTR: ${d.utr || ''}')" class="py-2 rounded-xl bg-rose-900/75 border border-rose-500/70 text-rose-200 font-extrabold text-xs">✕ Reject</button>
             </div>` : ''}
+          ${d.rejectReason ? `<div class="text-[11px] text-rose-200 bg-rose-950/70 border border-rose-500/40 rounded-xl px-2.5 py-1.5"><strong>Reason:</strong> ${d.rejectReason}</div>` : ''}
         </div>`).join('');
     }
 
-    window.handleDepositAction = async function(docId, action) {
+    window.handleDepositAction = async function(docId, action, rejectReason = '') {
       const item = allDeposits.find(x => x.docId === docId);
       if (!item || item.status !== 'Pending') return;
       try {
-        await updateDoc(doc(db, 'deposits', docId), { status: action, reviewedAt: serverTimestamp() });
+        const updatePayload = { status: action, reviewedAt: serverTimestamp() };
+        if (rejectReason) updatePayload.rejectReason = rejectReason;
+        await updateDoc(doc(db, 'deposits', docId), updatePayload);
+
+        const usdt = Number(item.expectedUsdt || 0);
+        const txId = item.txId || docId;
+
         if (action === 'Approved') {
-          const usdt = Number(item.expectedUsdt || 0);
           await updateDoc(doc(db, 'users', item.uid), {
             balanceUSDT: increment(usdt),
             availableUsdt: increment(usdt)
           });
-          await addDoc(collection(db, 'users', item.uid, 'transactions'), {
-            id: (item.txId || 'TX-DP') + '-OK',
-            category: 'Deposit',
-            asset: 'USDT',
-            period: '24h',
-            dir: 'credit',
-            type: `Deposit Approved (₹${item.amountInr || 0})`,
-            amt: `+$${usdt.toFixed(2)}`,
-            sub: `UTR: ${item.utr || ''} • Credited`,
-            date: new Date().toLocaleString(),
-            status: 'Completed',
-            createdAtMs: Date.now(),
-            createdAt: serverTimestamp()
-          });
+          await syncUserTxStatus(
+            item.uid,
+            txId,
+            {
+              status: 'Completed',
+              type: `Deposit Approved (₹${item.amountInr || 0})`,
+              sub: `UTR: ${item.utr || ''} • Credited`,
+              rejectReason: ''
+            },
+            {
+              id: txId, category: 'Deposit', asset: 'USDT', period: '24h', dir: 'credit',
+              amt: `+$${usdt.toFixed(2)}`, date: new Date().toLocaleString(),
+              createdAtMs: Date.now(), createdAt: serverTimestamp()
+            }
+          );
           showToast(`Approved! +$${usdt.toFixed(2)} USDT credited.`);
         } else {
-          showToast('Deposit rejected.');
+          await syncUserTxStatus(
+            item.uid,
+            txId,
+            {
+              status: 'Rejected',
+              type: `Deposit Rejected (₹${item.amountInr || 0})`,
+              sub: `UTR: ${item.utr || ''} • Rejected`,
+              rejectReason: rejectReason || 'Rejected by Admin'
+            },
+            {
+              id: txId, category: 'Deposit', asset: 'INR', period: '24h', dir: 'credit',
+              amt: `+$${usdt.toFixed(2)}`, date: new Date().toLocaleString(),
+              createdAtMs: Date.now(), createdAt: serverTimestamp()
+            }
+          );
+          showToast('Deposit rejected with reason.');
         }
       } catch (e) {
         showToast('Action failed: ' + (e.message || 'Error'), true);
@@ -398,26 +497,60 @@
           </div>
           ${w.status === 'Pending' ? `
             <div class="grid grid-cols-2 gap-2 pt-1">
-              <button type="button" onclick="handleWithdrawAction('${w.docId}', 'Approved')" class="py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">✓ Mark Paid</button>
-              <button type="button" onclick="handleWithdrawAction('${w.docId}', 'Rejected')" class="py-2 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-300 font-extrabold text-xs">✕ Reject & Refund</button>
+              <button type="button" onclick="handleWithdrawAction('${w.docId}', 'Approved')" class="py-2 rounded-xl bg-emerald-700 border border-emerald-400/60 text-white font-black text-xs">✓ Mark Paid</button>
+              <button type="button" onclick="openRejectModal('withdraw', '${w.docId}', 'Withdraw $${Number(w.amountUsdt || 0).toFixed(2)} USDT')" class="py-2 rounded-xl bg-rose-900/75 border border-rose-500/70 text-rose-200 font-extrabold text-xs">✕ Reject & Refund</button>
             </div>` : ''}
+          ${w.rejectReason ? `<div class="text-[11px] text-rose-200 bg-rose-950/70 border border-rose-500/40 rounded-xl px-2.5 py-1.5"><strong>Reason:</strong> ${w.rejectReason}</div>` : ''}
         </div>`).join('');
     }
 
-    window.handleWithdrawAction = async function(docId, action) {
+    window.handleWithdrawAction = async function(docId, action, rejectReason = '') {
       const item = allWithdrawals.find(x => x.docId === docId);
       if (!item || item.status !== 'Pending') return;
       try {
-        await updateDoc(doc(db, 'withdrawals', docId), { status: action, reviewedAt: serverTimestamp() });
+        const updatePayload = { status: action, reviewedAt: serverTimestamp() };
+        if (rejectReason) updatePayload.rejectReason = rejectReason;
+        await updateDoc(doc(db, 'withdrawals', docId), updatePayload);
+
+        const txId = item.txId || docId;
+        const amt = Number(item.amountUsdt || 0);
+
         if (action === 'Rejected') {
-          const refund = Number(item.amountUsdt || 0);
           await updateDoc(doc(db, 'users', item.uid), {
-            balanceUSDT: increment(refund),
-            availableUsdt: increment(refund)
+            balanceUSDT: increment(amt),
+            availableUsdt: increment(amt)
           });
-          showToast(`Rejected & refunded $${refund.toFixed(2)} USDT.`);
+          await syncUserTxStatus(
+            item.uid,
+            txId,
+            {
+              status: 'Rejected',
+              sub: `${item.destination || ''} • Refunded`,
+              rejectReason: rejectReason || 'Rejected by Admin'
+            },
+            {
+              id: txId, category: 'Withdraw', asset: item.mode === 'crypto' ? 'USDT' : 'INR',
+              period: '24h', dir: 'debit', type: 'Withdraw Rejected', amt: `-$${amt.toFixed(2)}`,
+              date: new Date().toLocaleString(), createdAtMs: Date.now(), createdAt: serverTimestamp()
+            }
+          );
+          showToast(`Rejected & refunded $${amt.toFixed(2)} USDT.`);
         } else {
-          showToast('Withdrawal marked as Approved / Paid!');
+          await syncUserTxStatus(
+            item.uid,
+            txId,
+            {
+              status: 'Completed',
+              sub: `${item.destination || ''} • Paid`,
+              rejectReason: ''
+            },
+            {
+              id: txId, category: 'Withdraw', asset: item.mode === 'crypto' ? 'USDT' : 'INR',
+              period: '24h', dir: 'debit', type: 'Withdraw Completed', amt: `-$${amt.toFixed(2)}`,
+              date: new Date().toLocaleString(), createdAtMs: Date.now(), createdAt: serverTimestamp()
+            }
+          );
+          showToast('Withdrawal marked as Completed / Paid!');
         }
       } catch (e) {
         showToast('Action failed: ' + (e.message || 'Error'), true);
@@ -447,18 +580,24 @@
           </div>
           ${k.status === 'Pending Review' ? `
             <div class="grid grid-cols-2 gap-2 pt-1">
-              <button type="button" onclick="handleKycAction('${k.docId}', 'Verified')" class="py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">✓ Approve KYC</button>
-              <button type="button" onclick="handleKycAction('${k.docId}', 'Rejected')" class="py-2 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-300 font-extrabold text-xs">✕ Reject</button>
+              <button type="button" onclick="handleKycAction('${k.docId}', 'Verified')" class="py-2 rounded-xl bg-emerald-700 border border-emerald-400/60 text-white font-black text-xs">✓ Approve KYC</button>
+              <button type="button" onclick="openRejectModal('kyc', '${k.docId}', 'KYC • ${k.fullName || k.email}')" class="py-2 rounded-xl bg-rose-900/75 border border-rose-500/70 text-rose-200 font-extrabold text-xs">✕ Reject</button>
             </div>` : ''}
+          ${k.rejectReason ? `<div class="text-[11px] text-rose-200 bg-rose-950/70 border border-rose-500/40 rounded-xl px-2.5 py-1.5"><strong>Reason:</strong> ${k.rejectReason}</div>` : ''}
         </div>`).join('');
     }
 
-    window.handleKycAction = async function(docId, action) {
+    window.handleKycAction = async function(docId, action, rejectReason = '') {
       const item = allKyc.find(x => x.docId === docId);
       if (!item) return;
       try {
-        await updateDoc(doc(db, 'kyc_requests', docId), { status: action, reviewedAt: serverTimestamp() });
-        await updateDoc(doc(db, 'users', item.uid), { kycStatus: action });
+        const updatePayload = { status: action, reviewedAt: serverTimestamp() };
+        if (rejectReason) updatePayload.rejectReason = rejectReason;
+        await updateDoc(doc(db, 'kyc_requests', docId), updatePayload);
+        await updateDoc(doc(db, 'users', item.uid), {
+          kycStatus: action,
+          kycRejectReason: rejectReason || ''
+        });
         showToast(`KYC ${action}!`);
       } catch (e) {
         showToast('KYC update failed: ' + (e.message || 'Error'), true);
