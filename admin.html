@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CoinGrow365 — Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            appbg: '#040812',
+            cardbg: '#0b1426',
+            cyanaccent: '#06b6d4',
+            goldaccent: '#f59e0b'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes spin360 { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .animate-logo-spin { animation: spin360 4s linear infinite; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { background-color: #040812; color: #f8fafc; margin: 0; padding: 0; overflow-x: hidden; }
+    .glass-card {
+      background: linear-gradient(155deg, rgba(14, 24, 46, 0.96), rgba(6, 11, 22, 0.98));
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+    .gold-card {
+      background: linear-gradient(155deg, rgba(24, 22, 36, 0.96), rgba(8, 12, 22, 0.98));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .nav-btn.active {
+      background: rgba(6, 182, 212, 0.16);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      color: #22d3ee;
+    }
+    .pill-btn.active {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen pb-24 pt-16 bg-appbg">
+
+  <!-- AUTH GUARD OVERLAY -->
+  <div id="adminAuthOverlay" class="fixed inset-0 z-50 bg-appbg flex flex-col items-center justify-center gap-3 px-6 text-center">
+    <div class="w-12 h-12 rounded-full border-4 border-cyan-500/20 border-t-amber-400 animate-spin"></div>
+    <div id="adminAuthMsg" class="text-sm font-extrabold text-amber-300">Verifying Admin Access...</div>
+    <a id="adminBackDash" href="dashboard.html" class="hidden mt-2 px-5 py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 text-xs font-bold">← Back to Dashboard</a>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-xs pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- TOP HEADER -->
+  <header class="fixed top-0 left-0 right-0 h-14 bg-appbg/95 backdrop-blur border-b border-slate-800/80 z-40 px-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-yellow-600 p-0.5 animate-logo-spin flex items-center justify-center">
+        <div class="w-full h-full rounded-full bg-appbg flex items-center justify-center text-amber-400 font-black text-xs">C</div>
+      </div>
+      <div>
+        <div class="text-sm font-black text-white leading-tight">CoinGrow<span class="text-amber-400">365</span></div>
+        <div class="text-[9.5px] font-extrabold text-cyan-400 tracking-wider uppercase">Admin Control</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="dashboard.html" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-[11px] font-bold text-slate-200">User View</a>
+      <button id="adminLogoutBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/40 text-[11px] font-bold text-rose-300">Logout</button>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-3.5 pt-3 space-y-4">
+
+    <!-- LIVE SUMMARY STRIP -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+      <div class="glass-card rounded-2xl p-3">
+        <div class="text-[10.5px] text-slate-400 font-semibold">Pending Deposits</div>
+        <div id="statPendDep" class="text-xl font-black text-amber-300 mt-0.5">0</div>
+      </div>
+      <div class="glass-card rounded-2xl p-3">
+        <div class="text-[10.5px] text-slate-400 font-semibold">Pending Withdraws</div>
+        <div id="statPendWd" class="text-xl font-black text-cyan-300 mt-0.5">0</div>
+      </div>
+      <div class="glass-card rounded-2xl p-3">
+        <div class="text-[10.5px] text-slate-400 font-semibold">Pending KYC</div>
+        <div id="statPendKyc" class="text-xl font-black text-emerald-300 mt-0.5">0</div>
+      </div>
+      <div class="glass-card rounded-2xl p-3">
+        <div class="text-[10.5px] text-slate-400 font-semibold">Total Users</div>
+        <div id="statTotalUsers" class="text-xl font-black text-white mt-0.5">0</div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: DEPOSITS ==================== -->
+    <section id="tabDeposits" class="tab-pane active space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-black text-white">💰 UPI / Crypto Deposits</h2>
+        <div class="flex gap-1.5">
+          <button type="button" class="pill-btn active px-2.5 py-1 rounded-full text-[11px] font-bold border border-slate-700 text-slate-300" onclick="setDepFilter('Pending', this)">Pending</button>
+          <button type="button" class="pill-btn px-2.5 py-1 rounded-full text-[11px] font-bold border border-slate-700 text-slate-300" onclick="setDepFilter('All', this)">All</button>
+        </div>
+      </div>
+      <div id="depositsList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== TAB 2: WITHDRAWALS ==================== -->
+    <section id="tabWithdrawals" class="tab-pane space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-black text-white">💸 Withdrawal Requests</h2>
+        <div class="flex gap-1.5">
+          <button type="button" class="pill-btn active px-2.5 py-1 rounded-full text-[11px] font-bold border border-slate-700 text-slate-300" onclick="setWdFilter('Pending', this)">Pending</button>
+          <button type="button" class="pill-btn px-2.5 py-1 rounded-full text-[11px] font-bold border border-slate-700 text-slate-300" onclick="setWdFilter('All', this)">All</button>
+        </div>
+      </div>
+      <div id="withdrawalsList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== TAB 3: KYC ==================== -->
+    <section id="tabKyc" class="tab-pane space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-black text-white">🪪 KYC Verification Queue</h2>
+        <div class="flex gap-1.5">
+          <button type="button" class="pill-btn active px-2.5 py-1 rounded-full text-[11px] font-bold border border-slate-700 text-slate-300" onclick="setKycFilter('Pending Review', this)">Pending</button>
+          <button type="button" class="pill-btn px-2.5 py-1 rounded-full text-[11px] font-bold border border-slate-700 text-slate-300" onclick="setKycFilter('All', this)">All</button>
+        </div>
+      </div>
+      <div id="kycList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== TAB 4: USERS ==================== -->
+    <section id="tabUsers" class="tab-pane space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-base font-black text-white">👥 All Users</h2>
+      </div>
+      <input type="text" id="userSearchInput" placeholder="Search by name, email, @username, or CG ID..." oninput="renderUsers()" class="w-full bg-cardbg border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+      <div id="usersList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== TAB 5: SITE SETTINGS ==================== -->
+    <section id="tabSettings" class="tab-pane space-y-3">
+      <h2 class="text-base font-black text-white">⚙️ Live Site Settings</h2>
+      <form id="siteSettingsForm" class="gold-card rounded-2xl p-4 space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-300 mb-1">Brand Name</label>
+          <input type="text" id="cfgBrandName" value="CoinGrow365" class="w-full bg-appbg border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:border-amber-400 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-300 mb-1">Home Announcement Notice</label>
+          <textarea id="cfgNoticeText" rows="2" class="w-full bg-appbg border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none"></textarea>
+        </div>
+        <label class="flex items-center gap-2 text-xs text-slate-200 font-semibold">
+          <input type="checkbox" id="cfgNoticeEnabled" checked class="accent-amber-400 w-4 h-4" />
+          Show Announcement Banner on Home
+        </label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">INR Rate (₹ / USDT)</label>
+            <input type="number" step="0.5" id="cfgInrRate" value="88" class="w-full bg-appbg border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">UPI / INR Fee (%)</label>
+            <input type="number" step="0.5" id="cfgInrFee" value="3" class="w-full bg-appbg border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Crypto Withdraw Fee ($)</label>
+            <input type="number" step="0.5" id="cfgWdCryptoFee" value="1" class="w-full bg-appbg border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Min Withdraw (USDT)</label>
+            <input type="number" step="1" id="cfgWdMin" value="10" class="w-full bg-appbg border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+          </div>
+        </div>
+        <button type="submit" id="saveSettingsBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-300 via-amber-500 to-yellow-500 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/25">
+          💾 Publish Live Settings
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM 5-TAB ADMIN NAVIGATION -->
+  <nav class="fixed bottom-0 left-0 right-0 h-16 bg-appbg/95 backdrop-blur border-t border-slate-800/90 z-40 grid grid-cols-5 px-1.5 py-1.5 gap-1">
+    <button type="button" class="nav-btn active rounded-xl flex flex-col items-center justify-center text-[10px] font-extrabold text-slate-400" onclick="switchAdminTab('tabDeposits', this)">
+      <span class="text-base leading-none mb-0.5">💰</span><span>Deposits</span>
+    </button>
+    <button type="button" class="nav-btn rounded-xl flex flex-col items-center justify-center text-[10px] font-extrabold text-slate-400" onclick="switchAdminTab('tabWithdrawals', this)">
+      <span class="text-base leading-none mb-0.5">💸</span><span>Withdraw</span>
+    </button>
+    <button type="button" class="nav-btn rounded-xl flex flex-col items-center justify-center text-[10px] font-extrabold text-slate-400" onclick="switchAdminTab('tabKyc', this)">
+      <span class="text-base leading-none mb-0.5">🪪</span><span>KYC</span>
+    </button>
+    <button type="button" class="nav-btn rounded-xl flex flex-col items-center justify-center text-[10px] font-extrabold text-slate-400" onclick="switchAdminTab('tabUsers', this)">
+      <span class="text-base leading-none mb-0.5">👥</span><span>Users</span>
+    </button>
+    <button type="button" class="nav-btn rounded-xl flex flex-col items-center justify-center text-[10px] font-extrabold text-slate-400" onclick="switchAdminTab('tabSettings', this)">
+      <span class="text-base leading-none mb-0.5">⚙️</span><span>Settings</span>
+    </button>
+  </nav>
+
+  <!-- QUICK BALANCE ADJUST MODAL -->
+  <div id="balModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="gold-card rounded-2xl p-5 w-full max-w-sm space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-black text-amber-300">Adjust User Balance</h3>
+        <button type="button" onclick="closeBalModal()" class="text-slate-400 text-lg font-bold">×</button>
+      </div>
+      <div id="balModalUser" class="text-xs text-slate-300 font-semibold"></div>
+      <div>
+        <label class="block text-[11px] text-slate-400 mb-1">Amount (USDT) — use + or - (e.g. 50 or -20)</label>
+        <input type="number" step="0.01" id="balModalAmt" placeholder="e.g. 100" class="w-full bg-appbg border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:border-amber-400 focus:outline-none" />
+      </div>
+      <button type="button" onclick="confirmBalanceAdjust()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 font-black text-xs">
+        Apply Balance Update
+      </button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, collection,
+      onSnapshot, increment, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDjDNiANTLiKC3-YflHTbauZbq-y0wQg0Q",
+      authDomain: "cryptowebsite-ded99.firebaseapp.com",
+      projectId: "cryptowebsite-ded99",
+      storageBucket: "cryptowebsite-ded99.firebasestorage.app",
+      messagingSenderId: "79436927362",
+      appId: "1:79436927362:web:15422057b227e9ace4bf9b",
+      measurementId: "G-5X0S9LNZFX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let allDeposits = [];
+    let allWithdrawals = [];
+    let allKyc = [];
+    let allUsers = [];
+
+    let depFilter = 'Pending';
+    let wdFilter = 'Pending';
+    let kycFilter = 'Pending Review';
+    let targetBalUid = null;
+
+    function showToast(msg, isError = false) {
+      const box = document.getElementById('toastBox');
+      const el = document.createElement('div');
+      el.className = `px-3.5 py-2.5 rounded-xl text-xs font-bold text-center shadow-xl border ${
+        isError ? 'bg-rose-950/95 border-rose-500 text-rose-200' : 'bg-slate-900/95 border-cyan-400 text-cyan-200'
+      }`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    window.switchAdminTab = function(tabId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById(tabId)?.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn?.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.setDepFilter = function(f, btn) {
+      depFilter = f;
+      btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderDeposits();
+    };
+
+    window.setWdFilter = function(f, btn) {
+      wdFilter = f;
+      btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderWithdrawals();
+    };
+
+    window.setKycFilter = function(f, btn) {
+      kycFilter = f;
+      btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderKyc();
+    };
+
+    function badgeHtml(status) {
+      const s = String(status || 'Pending');
+      if (s === 'Approved' || s === 'Verified' || s === 'Completed') {
+        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">${s}</span>`;
+      }
+      if (s === 'Rejected') {
+        return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-500/40">${s}</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40">${s}</span>`;
+    }
+
+    function renderDeposits() {
+      const pendCount = allDeposits.filter(d => d.status === 'Pending').length;
+      document.getElementById('statPendDep').textContent = pendCount;
+      const list = depFilter === 'All' ? allDeposits : allDeposits.filter(d => d.status === depFilter);
+      const wrap = document.getElementById('depositsList');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="glass-card rounded-2xl p-5 text-center text-xs text-slate-400">No ${depFilter.toLowerCase()} deposits found.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(d => `
+        <div class="glass-card rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-white">${d.email || d.userId || d.uid}</div>
+              <div class="text-[11px] text-slate-400 font-mono">TX: ${d.txId || d.docId} • UTR: <span class="text-cyan-300">${d.utr || '—'}</span></div>
+            </div>
+            ${badgeHtml(d.status)}
+          </div>
+          <div class="grid grid-cols-3 gap-2 bg-appbg/80 rounded-xl p-2 text-center text-[11px]">
+            <div><span class="text-slate-400 block text-[10px]">INR Paid</span><strong class="text-white">₹${Number(d.amountInr || 0).toLocaleString('en-IN')}</strong></div>
+            <div><span class="text-slate-400 block text-[10px]">Credit USDT</span><strong class="text-emerald-300">+$${Number(d.expectedUsdt || 0).toFixed(2)}</strong></div>
+            <div><span class="text-slate-400 block text-[10px]">Proof</span><strong class="text-amber-300 truncate block">${d.proofFile || 'None'}</strong></div>
+          </div>
+          ${d.status === 'Pending' ? `
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="handleDepositAction('${d.docId}', 'Approved')" class="py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">✓ Approve & Credit</button>
+              <button type="button" onclick="handleDepositAction('${d.docId}', 'Rejected')" class="py-2 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-300 font-extrabold text-xs">✕ Reject</button>
+            </div>` : ''}
+        </div>`).join('');
+    }
+
+    window.handleDepositAction = async function(docId, action) {
+      const item = allDeposits.find(x => x.docId === docId);
+      if (!item || item.status !== 'Pending') return;
+      try {
+        await updateDoc(doc(db, 'deposits', docId), { status: action, reviewedAt: serverTimestamp() });
+        if (action === 'Approved') {
+          const usdt = Number(item.expectedUsdt || 0);
+          await updateDoc(doc(db, 'users', item.uid), {
+            balanceUSDT: increment(usdt),
+            availableUsdt: increment(usdt)
+          });
+          await addDoc(collection(db, 'users', item.uid, 'transactions'), {
+            id: (item.txId || 'TX-DP') + '-OK',
+            category: 'Deposit',
+            asset: 'USDT',
+            period: '24h',
+            dir: 'credit',
+            type: `Deposit Approved (₹${item.amountInr || 0})`,
+            amt: `+$${usdt.toFixed(2)}`,
+            sub: `UTR: ${item.utr || ''} • Credited`,
+            date: new Date().toLocaleString(),
+            status: 'Completed',
+            createdAtMs: Date.now(),
+            createdAt: serverTimestamp()
+          });
+          showToast(`Approved! +$${usdt.toFixed(2)} USDT credited.`);
+        } else {
+          showToast('Deposit rejected.');
+        }
+      } catch (e) {
+        showToast('Action failed: ' + (e.message || 'Error'), true);
+      }
+    };
+
+    function renderWithdrawals() {
+      const pendCount = allWithdrawals.filter(w => w.status === 'Pending').length;
+      document.getElementById('statPendWd').textContent = pendCount;
+      const list = wdFilter === 'All' ? allWithdrawals : allWithdrawals.filter(w => w.status === wdFilter);
+      const wrap = document.getElementById('withdrawalsList');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="glass-card rounded-2xl p-5 text-center text-xs text-slate-400">No ${wdFilter.toLowerCase()} withdrawals found.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(w => `
+        <div class="glass-card rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-white">${w.email || w.userId || w.uid}</div>
+              <div class="text-[11px] text-cyan-300 font-mono">${w.destination || '—'}</div>
+            </div>
+            ${badgeHtml(w.status)}
+          </div>
+          <div class="grid grid-cols-3 gap-2 bg-appbg/80 rounded-xl p-2 text-center text-[11px]">
+            <div><span class="text-slate-400 block text-[10px]">Requested</span><strong class="text-white">$${Number(w.amountUsdt || 0).toFixed(2)}</strong></div>
+            <div><span class="text-slate-400 block text-[10px]">Net Payout</span><strong class="text-amber-300">$${Number(w.netUsdt || 0).toFixed(2)}</strong></div>
+            <div><span class="text-slate-400 block text-[10px]">Mode</span><strong class="text-cyan-300 uppercase">${w.mode || 'crypto'}</strong></div>
+          </div>
+          ${w.status === 'Pending' ? `
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="handleWithdrawAction('${w.docId}', 'Approved')" class="py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">✓ Mark Paid</button>
+              <button type="button" onclick="handleWithdrawAction('${w.docId}', 'Rejected')" class="py-2 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-300 font-extrabold text-xs">✕ Reject & Refund</button>
+            </div>` : ''}
+        </div>`).join('');
+    }
+
+    window.handleWithdrawAction = async function(docId, action) {
+      const item = allWithdrawals.find(x => x.docId === docId);
+      if (!item || item.status !== 'Pending') return;
+      try {
+        await updateDoc(doc(db, 'withdrawals', docId), { status: action, reviewedAt: serverTimestamp() });
+        if (action === 'Rejected') {
+          const refund = Number(item.amountUsdt || 0);
+          await updateDoc(doc(db, 'users', item.uid), {
+            balanceUSDT: increment(refund),
+            availableUsdt: increment(refund)
+          });
+          showToast(`Rejected & refunded $${refund.toFixed(2)} USDT.`);
+        } else {
+          showToast('Withdrawal marked as Approved / Paid!');
+        }
+      } catch (e) {
+        showToast('Action failed: ' + (e.message || 'Error'), true);
+      }
+    };
+
+    function renderKyc() {
+      const pendCount = allKyc.filter(k => k.status === 'Pending Review').length;
+      document.getElementById('statPendKyc').textContent = pendCount;
+      const list = kycFilter === 'All' ? allKyc : allKyc.filter(k => k.status === kycFilter);
+      const wrap = document.getElementById('kycList');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="glass-card rounded-2xl p-5 text-center text-xs text-slate-400">No KYC requests found.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(k => `
+        <div class="glass-card rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-white">${k.fullName || k.email}</div>
+              <div class="text-[11px] text-slate-400">${k.docType || 'ID'}: <span class="text-amber-300 font-mono">${k.docNum || '—'}</span></div>
+            </div>
+            ${badgeHtml(k.status)}
+          </div>
+          <div class="text-[10.5px] text-slate-400 bg-appbg/80 rounded-xl p-2">
+            Front: ${k.frontFile || '—'} • Back: ${k.backFile || '—'} • Selfie: ${k.selfieFile || '—'}
+          </div>
+          ${k.status === 'Pending Review' ? `
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="handleKycAction('${k.docId}', 'Verified')" class="py-2 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs">✓ Approve KYC</button>
+              <button type="button" onclick="handleKycAction('${k.docId}', 'Rejected')" class="py-2 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-300 font-extrabold text-xs">✕ Reject</button>
+            </div>` : ''}
+        </div>`).join('');
+    }
+
+    window.handleKycAction = async function(docId, action) {
+      const item = allKyc.find(x => x.docId === docId);
+      if (!item) return;
+      try {
+        await updateDoc(doc(db, 'kyc_requests', docId), { status: action, reviewedAt: serverTimestamp() });
+        await updateDoc(doc(db, 'users', item.uid), { kycStatus: action });
+        showToast(`KYC ${action}!`);
+      } catch (e) {
+        showToast('KYC update failed: ' + (e.message || 'Error'), true);
+      }
+    };
+
+    window.renderUsers = function() {
+      document.getElementById('statTotalUsers').textContent = allUsers.length;
+      const q = (document.getElementById('userSearchInput')?.value || '').trim().toLowerCase();
+      const list = q ? allUsers.filter(u =>
+        String(u.fullName || '').toLowerCase().includes(q) ||
+        String(u.email || '').toLowerCase().includes(q) ||
+        String(u.username || '').toLowerCase().includes(q) ||
+        String(u.userId || '').toLowerCase().includes(q)
+      ) : allUsers;
+
+      const wrap = document.getElementById('usersList');
+      if (!list.length) {
+        wrap.innerHTML = `<div class="glass-card rounded-2xl p-5 text-center text-xs text-slate-400">No matching users.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(u => `
+        <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-white truncate">${u.fullName || 'User'} <span class="text-cyan-400 font-bold">${u.username || ''}</span></div>
+            <div class="text-[10.5px] text-slate-400 truncate">${u.email || ''} • ID: ${u.userId || '—'}</div>
+            <div class="text-[11px] font-bold text-amber-300 mt-0.5">Bal: $${Number(u.balanceUSDT || 0).toFixed(2)} • ${u.vipLevel || 'VIP 1'} • ${u.kycStatus || 'Unverified'}</div>
+          </div>
+          <button type="button" onclick="openBalModal('${u.docId}')" class="px-3 py-2 rounded-xl bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[11px] font-extrabold whitespace-nowrap">± Balance</button>
+        </div>`).join('');
+    };
+
+    window.openBalModal = function(uid) {
+      const u = allUsers.find(x => x.docId === uid);
+      if (!u) return;
+      targetBalUid = uid;
+      document.getElementById('balModalUser').textContent = `${u.fullName || u.email} (Current: $${Number(u.balanceUSDT || 0).toFixed(2)})`;
+      document.getElementById('balModalAmt').value = '';
+      const m = document.getElementById('balModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    window.closeBalModal = function() {
+      const m = document.getElementById('balModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+
+    window.confirmBalanceAdjust = async function() {
+      const amt = parseFloat(document.getElementById('balModalAmt').value);
+      if (!targetBalUid || isNaN(amt) || amt === 0) return showToast('Enter a valid non-zero amount', true);
+      try {
+        await updateDoc(doc(db, 'users', targetBalUid), {
+          balanceUSDT: increment(amt),
+          availableUsdt: increment(amt)
+        });
+        closeBalModal();
+        showToast(`Balance updated by ${amt > 0 ? '+' : ''}$${amt.toFixed(2)} USDT`);
+      } catch (e) {
+        showToast('Update failed: ' + (e.message || 'Error'), true);
+      }
+    };
+
+    document.getElementById('siteSettingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('saveSettingsBtn');
+      btn.disabled = true;
+      try {
+        await setDoc(doc(db, 'site_config', 'global'), {
+          brand: { name: document.getElementById('cfgBrandName').value.trim() || 'CoinGrow365', supportOnline: true },
+          home: {
+            noticeEnabled: document.getElementById('cfgNoticeEnabled').checked,
+            noticeText: document.getElementById('cfgNoticeText').value.trim()
+          },
+          inrRate: Number(document.getElementById('cfgInrRate').value) || 88,
+          swapFeeInrPct: Number(document.getElementById('cfgInrFee').value) || 3,
+          withdraw: {
+            cryptoFeeUsdt: Number(document.getElementById('cfgWdCryptoFee').value) || 1,
+            minUsdt: Number(document.getElementById('cfgWdMin').value) || 10,
+            upiFeePct: Number(document.getElementById('cfgInrFee').value) || 3,
+            dailyLimitUsdt: 5000
+          },
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        showToast('Live site settings published!');
+      } catch (err) {
+        showToast('Save failed: ' + (err.message || 'Error'), true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
+      await signOut(auth);
+      window.location.replace('login.html');
+    });
+
+    function startAdminListeners() {
+      onSnapshot(collection(db, 'deposits'), (snap) => {
+        allDeposits = snap.docs.map(d => ({ docId: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        renderDeposits();
+      });
+      onSnapshot(collection(db, 'withdrawals'), (snap) => {
+        allWithdrawals = snap.docs.map(d => ({ docId: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        renderWithdrawals();
+      });
+      onSnapshot(collection(db, 'kyc_requests'), (snap) => {
+        allKyc = snap.docs.map(d => ({ docId: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        renderKyc();
+      });
+      onSnapshot(collection(db, 'users'), (snap) => {
+        allUsers = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+        renderUsers();
+      });
+      onSnapshot(doc(db, 'site_config', 'global'), (snap) => {
+        if (!snap.exists()) return;
+        const c = snap.data();
+        if (c.brand?.name) document.getElementById('cfgBrandName').value = c.brand.name;
+        if (c.home?.noticeText) document.getElementById('cfgNoticeText').value = c.home.noticeText;
+        if (typeof c.home?.noticeEnabled === 'boolean') document.getElementById('cfgNoticeEnabled').checked = c.home.noticeEnabled;
+        if (c.inrRate) document.getElementById('cfgInrRate').value = c.inrRate;
+        if (c.swapFeeInrPct !== undefined) document.getElementById('cfgInrFee').value = c.swapFeeInrPct;
+        if (c.withdraw?.cryptoFeeUsdt !== undefined) document.getElementById('cfgWdCryptoFee').value = c.withdraw.cryptoFeeUsdt;
+        if (c.withdraw?.minUsdt !== undefined) document.getElementById('cfgWdMin').value = c.withdraw.minUsdt;
+      });
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.replace('login.html');
+        return;
+      }
+      try {
+        const snap = await getDoc(doc(db, 'users', user.uid));
+        const role = snap.exists() ? snap.data().role : 'user';
+        if (role !== 'admin') {
+          document.getElementById('adminAuthMsg').textContent = '⛔ Access Denied — Admin role required.';
+          document.getElementById('adminBackDash').classList.remove('hidden');
+          return;
+        }
+        document.getElementById('adminAuthOverlay').style.display = 'none';
+        startAdminListeners();
+      } catch (e) {
+        document.getElementById('adminAuthMsg').textContent = 'Error verifying admin access.';
+        document.getElementById('adminBackDash').classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
