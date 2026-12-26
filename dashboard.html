@@ -1656,6 +1656,10 @@
     .ms-box.ready { background: rgba(245,185,66,0.12); border: 1.5px solid var(--gold); }
     .calc-slider { width: 100%; accent-color: var(--gold); margin: 6px 0 12px; }
 
+
+    body.account-tab-active .cg-topbar { display: none; }
+    body.account-tab-active { padding-top: 16px; }
+
   </style>
 </head>
 <body>
@@ -1679,7 +1683,7 @@
   </div>
 
   <div class="cg-top-icons">
-    <button type="button" class="cg-bell-btn" onclick="showToast('3 New Alerts: Day 4 Streak Ready, Gold Yield Credited, Weekly Pool Live!')" title="Notifications">
+    <button type="button" class="cg-bell-btn" onclick="openSubpage('spNotifications')" title="Notifications">
       🔔<span class="cg-bell-dot">3</span>
     </button>
     <button type="button" class="sp-support-icon-only" onclick="openSubpage('spSupport')" title="Live Support">🎧</button>
@@ -3539,6 +3543,30 @@
   </div>
 </div>
 
+
+<!-- ==================== FULL-SCREEN SUBPAGE 13: NOTIFICATIONS CENTER ==================== -->
+<div class="subpage" id="spNotifications">
+  <div class="sp-header">
+    <div class="sp-head-left">
+      <button class="back-btn" onclick="closeSubpage('spNotifications')">←</button>
+      <div class="sp-title">🔔 Notifications</div>
+    </div>
+    <button type="button" class="ph-mini-btn" onclick="markAllNotificationsRead()">Mark All Read</button>
+  </div>
+  <div class="sp-body">
+    <div class="glass-card" style="border-color:rgba(0,229,255,0.34);margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong style="font-size:14px;color:#fff;display:block;">Alerts &amp; Activity</strong>
+          <span style="font-size:11.5px;color:var(--text-muted);">Streaks, payouts, VIP upgrades &amp; security updates</span>
+        </div>
+        <span class="status-chip" id="notifUnreadChip" style="background:rgba(245,185,66,0.2);color:var(--gold-light);">3 Unread</span>
+      </div>
+    </div>
+    <div id="notifListContainer"></div>
+  </div>
+</div>
+
 <div class="toast" id="toastEl">Done!</div>
 <script>
 /* =========================================================================
@@ -3672,16 +3700,11 @@ function renderBalance() {
   document.getElementById('wbAvail').textContent = `$${USER_ACC.availableUsdt.toLocaleString(undefined,{minimumFractionDigits:2})}`;
   const balTxt = mainEl.textContent;
   const topBal = document.getElementById('topHeaderBal');
-  const homeBal = document.getElementById('homeBalVal');
   const homeAv = document.getElementById('homeAvailVal');
   const homeIn = document.getElementById('homeInPlansVal');
-  const homeDy = document.getElementById('homeDailyYieldVal');
   if (topBal) topBal.textContent = balTxt;
-  if (homeBal) homeBal.textContent = balTxt;
   if (homeAv) homeAv.textContent = `$${USER_ACC.availableUsdt.toLocaleString(undefined,{minimumFractionDigits:2})}`;
   if (homeIn) homeIn.textContent = `$${USER_ACC.activeInvested.toLocaleString(undefined,{minimumFractionDigits:2})}`;
-  const totalDaily = USER_ACC.runningPlans.reduce((s, p) => s + p.daily, 0);
-  if (homeDy) homeDy.textContent = `+$${totalDaily.toFixed(2)}`;
 }
 
 function toggleBalanceVisibility() { USER_ACC.balanceHidden = !USER_ACC.balanceHidden; renderBalance(); }
@@ -3710,16 +3733,6 @@ function renderMultiAssets() {
 }
 
 function updateSecurityScore() {
-  let score = 25; // Base password
-  if (USER_ACC.twoFa) score += 25;
-  if (USER_ACC.pinSet) score += 20;
-  if (USER_ACC.kycVerified) score += 20;
-  if (USER_ACC.antiPhishingCode) score += 10;
-  const fillEl = document.getElementById('secScoreFill');
-  const lblEl = document.getElementById('secScoreLabel');
-  if (fillEl) fillEl.style.width = `${score}%`;
-  const hint = !USER_ACC.kycVerified ? 'Complete KYC' : (!USER_ACC.antiPhishingCode ? 'Add Anti-Phishing' : 'Max Protection ✓');
-  if (lblEl) lblEl.textContent = `${score}% • ${hint}`;
   document.getElementById('secMenuBadge').textContent = USER_ACC.twoFa ? '2FA ON' : '2FA OFF';
   const kycBadge = document.getElementById('kycMenuBadge');
   if (USER_ACC.kycVerified) {
@@ -4836,6 +4849,7 @@ function switchDashboardTab(tabId) {
   document.querySelectorAll('.dash-tab-pane').forEach(p => p.classList.remove('active'));
   const t = document.getElementById(tabId);
   if (t) t.classList.add('active');
+  document.body.classList.toggle('account-tab-active', tabId === 'tabAccount');
   const map = { tabHome: 'navBtnHome', tabPlans: 'navBtnPlans', tabPromotion: 'navBtnPromotion', tabAccount: 'navBtnAccount' };
   document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
   const btn = document.getElementById(map[tabId]);
@@ -4985,6 +4999,8 @@ function confirmPlanInvest() {
   closeModal('planInvestModal');
   renderBalance();
   renderMyActivePlans();
+    renderActivePlansSubpage();
+    renderNotificationsCenter();
   triggerCelebration(`$${amt.toLocaleString()} Active!`, `${p.name} activated • +$${daily.toFixed(2)} USDT every 24h`);
 }
 
@@ -5073,6 +5089,79 @@ function applyAdminConfig() {
 }
 
 function safeRun(fn) { try { fn(); } catch (e) { console.warn(e); } }
+
+
+const USER_NOTIFICATIONS = [
+  { id: 'N1', title: 'Day 4 Check-In Streak Ready', body: 'Claim your +$1.50 USDT streak reward before reset.', time: '10m ago', unread: true, tag: 'Bonus' },
+  { id: 'N2', title: 'Gold Yield Profit Credited', body: '+$34.50 USDT auto-credited to your wallet (TX-PR-84921).', time: '2h ago', unread: true, tag: 'Payout' },
+  { id: 'N3', title: '10,000 USDT Weekly Pool Live', body: 'You are currently Rank #42. Invite more to enter Top 20.', time: '1d ago', unread: true, tag: 'Challenge' }
+];
+
+function renderNotificationsCenter() {
+  const listEl = document.getElementById('notifListContainer');
+  const chipEl = document.getElementById('notifUnreadChip');
+  const dotEl = document.querySelector('.cg-bell-dot');
+  const unreadCount = USER_NOTIFICATIONS.filter(n => n.unread).length;
+  if (chipEl) chipEl.textContent = unreadCount ? `${unreadCount} Unread` : 'All Read';
+  if (dotEl) {
+    dotEl.textContent = String(unreadCount);
+    dotEl.style.display = unreadCount ? 'grid' : 'none';
+  }
+  if (!listEl) return;
+  listEl.innerHTML = USER_NOTIFICATIONS.map(n => `
+    <div class="glass-card" style="border-color:${n.unread ? 'rgba(0,229,255,0.42)' : 'rgba(255,255,255,0.08)'};cursor:pointer;" onclick="markNotificationRead('${n.id}')">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+        <strong style="font-size:13.5px;color:#fff;">${n.unread ? '● ' : ''}${n.title}</strong>
+        <span class="status-chip" style="background:rgba(245,185,66,0.16);color:var(--gold-light);">${n.tag}</span>
+      </div>
+      <div style="font-size:12px;color:#cbd5e1;margin-bottom:6px;">${n.body}</div>
+      <div style="font-size:10.5px;color:var(--text-muted);">${n.time}</div>
+    </div>`).join('');
+}
+
+function markNotificationRead(id) {
+  const item = USER_NOTIFICATIONS.find(n => n.id === id);
+  if (item) item.unread = false;
+  renderNotificationsCenter();
+}
+
+function markAllNotificationsRead() {
+  USER_NOTIFICATIONS.forEach(n => { n.unread = false; });
+  renderNotificationsCenter();
+  showToast('All notifications marked as read');
+}
+
+function renderActivePlansSubpage() {
+  const el = document.getElementById('activePlansDynamicList');
+  if (!el) return;
+  const totalInv = RUNNING_PLANS.reduce((s, p) => s + (p.invested || 0), 0);
+  const totalDaily = RUNNING_PLANS.reduce((s, p) => s + (p.daily || 0), 0);
+  const overview = `
+    <div class="glass-card" style="border-color:rgba(245,185,66,0.45);">
+      <div style="font-size:10.5px;font-weight:900;color:var(--gold-light);letter-spacing:0.8px;margin-bottom:8px;">PORTFOLIO OVERVIEW</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+        <div><div style="font-size:10.5px;color:var(--text-muted);">Total Active</div><strong style="font-size:15px;color:#fff;">$${totalInv.toLocaleString()}</strong></div>
+        <div><div style="font-size:10.5px;color:var(--text-muted);">Daily Earning</div><strong style="font-size:15px;color:var(--gold-light);">+$${totalDaily.toFixed(2)}/Day</strong></div>
+        <div><div style="font-size:10.5px;color:var(--text-muted);">Status</div><strong style="font-size:15px;color:#34d399;">${RUNNING_PLANS.length} Running</strong></div>
+      </div>
+    </div>`;
+  const cards = RUNNING_PLANS.map(rp => `
+    <div class="glass-card" style="border-color:${rp.border};">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <span style="font-size:28px;">${rp.icon}</span>
+          <div><strong style="font-size:16px;color:var(--gold-light);display:block;">${rp.name}</strong><span style="font-size:11px;color:var(--text-muted);">${rp.tier}</span></div>
+        </div>
+        <span class="status-chip" style="background:rgba(16,185,129,0.16);color:#34d399;">● Running</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;">
+        <div><span class="wb-lbl">Invested</span><strong>$${rp.invested.toLocaleString()}</strong></div>
+        <div><span class="wb-lbl">Daily Rate</span><strong>${rp.rate}%</strong></div>
+        <div><span class="wb-lbl">Earned</span><strong style="color:#34d399;">+$${rp.earned}</strong></div>
+      </div>
+    </div>`).join('');
+  el.innerHTML = overview + cards;
+}
 
 function renderAllDashboard() {
   [
