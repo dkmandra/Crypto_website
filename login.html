@@ -23,10 +23,7 @@
         }
     </script>
     <style>
-        @keyframes spin360 {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
+        @keyframes spin360 { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         .animate-logo-spin { animation: spin360 4s linear infinite; }
         .cyber-card {
             background: linear-gradient(145deg, rgba(11, 21, 40, 0.96), rgba(5, 11, 24, 0.98));
@@ -41,61 +38,66 @@
 
     <div id="toast-box" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-xs pointer-events-none flex flex-col gap-2"></div>
 
-    <div class="w-full max-w-md mx-auto px-4 py-8 space-y-6">
-        <!-- Top Brand Header -->
-        <div class="text-center space-y-2">
+    <div class="w-full max-w-md mx-auto px-4 py-6 space-y-5">
+        <div class="text-center space-y-1.5">
             <a href="index.html" class="inline-flex items-center gap-2.5 justify-center">
-                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-yellow-600 p-0.5 shadow-lg shadow-amber-500/30 animate-logo-spin flex items-center justify-center">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-yellow-600 p-0.5 shadow-lg shadow-amber-500/30 animate-logo-spin flex items-center justify-center">
                     <div class="w-full h-full rounded-full bg-appbg flex items-center justify-center text-amber-400 font-black text-base">C</div>
                 </div>
                 <span class="text-2xl font-black text-white tracking-tight">CoinGrow<span class="text-amber-400">365</span></span>
             </a>
             <h1 class="text-xl font-extrabold text-white pt-1">Welcome Back</h1>
-            <p class="text-xs text-slate-400">Sign in to access your digital asset dashboard</p>
+            <p class="text-xs text-slate-400">Sign in with Email, @username, or User ID</p>
         </div>
 
-        <!-- Login Form Card -->
-        <form id="login-form" class="cyber-card rounded-3xl p-5 space-y-4">
-            <!-- Email -->
+        <form id="login-form" class="cyber-card rounded-3xl p-5 space-y-3.5">
             <div class="space-y-1">
-                <label class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Email Address</label>
-                <input type="email" id="login-email" required placeholder="you@gmail.com" class="w-full bg-appbg border border-slate-700/90 rounded-xl px-3.5 py-3 text-xs text-white focus:border-cyan-400 focus:outline-none">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Email ID / @Username / User ID</label>
+                <input type="text" id="login-id" required placeholder="you@gmail.com or @username or CG123456" class="w-full bg-appbg border border-slate-700/90 rounded-xl px-3.5 py-3 text-xs text-white focus:border-cyan-400 focus:outline-none">
             </div>
 
-            <!-- Password -->
             <div class="space-y-1">
                 <div class="flex items-center justify-between">
                     <label class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Password</label>
-                    <button type="button" id="forgot-btn" class="text-[11px] text-amber-400 font-semibold hover:underline">Forgot Password?</button>
+                    <button type="button" id="forgot-pwd-btn" class="text-[10.5px] text-cyan-400 font-semibold hover:underline">Forgot Password?</button>
                 </div>
-                <input type="password" id="login-pass" required placeholder="Enter your password" class="w-full bg-appbg border border-slate-700/90 rounded-xl px-3.5 py-3 text-xs text-white focus:border-cyan-400 focus:outline-none">
+                <div class="relative">
+                    <input type="password" id="login-pass" required placeholder="Enter your password" class="w-full bg-appbg border border-slate-700/90 rounded-xl px-3.5 py-3 pr-10 text-xs text-white focus:border-cyan-400 focus:outline-none">
+                    <button type="button" id="toggle-pwd-btn" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">👁️</button>
+                </div>
             </div>
 
-            <!-- Security Note -->
-            <div class="bg-cyan-500/10 border border-cyan-500/25 rounded-xl px-3 py-2 text-[11px] text-cyan-200 flex items-center gap-2">
-                <span>🛡️</span>
-                <span>Protected by 256-bit SSL & Firebase Auth Security</span>
+            <div class="space-y-1.5 pt-1 border-t border-slate-800/80">
+                <div class="flex items-center justify-between">
+                    <label class="text-[11px] font-bold uppercase tracking-wider text-amber-300">OTP / 2FA Code (6-Digit)</label>
+                    <div class="flex gap-1.5">
+                        <button type="button" id="mode-2fa-btn" class="px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[10px] font-bold">2FA</button>
+                        <button type="button" id="mode-otp-btn" class="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 text-[10px] font-bold">Email OTP</button>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="login-otp" maxlength="6" placeholder="Enter 6-digit 2FA or Email OTP" class="flex-1 bg-appbg border border-slate-700/90 rounded-xl px-3.5 py-2.5 text-xs text-white tracking-widest focus:border-amber-400 focus:outline-none">
+                    <button type="button" id="send-login-otp-btn" class="px-3 py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400/60 text-cyan-300 font-bold text-[11px] whitespace-nowrap">Send OTP</button>
+                </div>
             </div>
 
-            <!-- Submit Button -->
             <button type="submit" id="login-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-500/25 active:scale-[0.99] transition">
-                Sign In to Dashboard →
+                Sign In →
             </button>
         </form>
 
-        <!-- Bottom Links -->
         <p class="text-center text-xs text-slate-400">
-            New to CoinGrow365? <a href="register.html" class="text-amber-400 font-extrabold hover:underline">Create Account</a>
+            New to CoinGrow365? <a href="Register.html" class="text-amber-300 font-extrabold hover:underline">Create Account</a>
         </p>
         <p class="text-center">
             <a href="index.html" class="text-[11px] text-slate-500 hover:text-slate-300">← Back to Home</a>
         </p>
     </div>
 
-    <!-- Real Firebase SDK Integration -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, collection, query, where, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDjDNiANTLiKC3-YflHTbauZbq-y0wQg0Q",
@@ -109,6 +111,9 @@
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let otpMode = '2fa';
 
         function showToast(msg, isError = false) {
             const box = document.getElementById('toast-box');
@@ -119,39 +124,111 @@
             setTimeout(() => toast.remove(), 3500);
         }
 
-        // Login Handler
+        document.getElementById('toggle-pwd-btn').addEventListener('click', () => {
+            const inp = document.getElementById('login-pass');
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+        });
+
+        document.getElementById('mode-2fa-btn').addEventListener('click', () => {
+            otpMode = '2fa';
+            document.getElementById('mode-2fa-btn').className = 'px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/50 text-amber-300 text-[10px] font-bold';
+            document.getElementById('mode-otp-btn').className = 'px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 text-[10px] font-bold';
+        });
+
+        document.getElementById('mode-otp-btn').addEventListener('click', () => {
+            otpMode = 'email_otp';
+            document.getElementById('mode-otp-btn').className = 'px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/60 text-cyan-300 text-[10px] font-bold';
+            document.getElementById('mode-2fa-btn').className = 'px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 text-[10px] font-bold';
+        });
+
+        async function resolveIdentifierToEmail(rawId) {
+            const val = rawId.trim();
+            if (val.includes('@') && val.includes('.')) return val;
+            const normalizedHandle = val.startsWith('@') ? val.toLowerCase() : '@' + val.toLowerCase();
+            const upperId = val.toUpperCase();
+
+            let snap = await getDocs(query(collection(db, 'users'), where('username', '==', normalizedHandle)));
+            if (snap.empty) {
+                snap = await getDocs(query(collection(db, 'users'), where('userId', '==', upperId)));
+            }
+            if (snap.empty) throw new Error('Account not found for this Email / Username / User ID.');
+            return snap.docs[0].data().email;
+        }
+
+        document.getElementById('send-login-otp-btn').addEventListener('click', async () => {
+            const rawId = document.getElementById('login-id').value.trim();
+            if (!rawId) {
+                showToast('Enter Email, @username, or User ID first!', true);
+                return;
+            }
+            try {
+                const email = await resolveIdentifierToEmail(rawId);
+                if (window.CG365_OTP_ENDPOINT) {
+                    const res = await fetch(window.CG365_OTP_ENDPOINT + '/send', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ purpose: 'login', email })
+                    });
+                    if (!res.ok) throw new Error('Failed to send OTP');
+                }
+                showToast('Login OTP sent to ' + email);
+            } catch (err) {
+                showToast(err.message || 'Could not send OTP', true);
+            }
+        });
+
+        document.getElementById('forgot-pwd-btn').addEventListener('click', async () => {
+            const rawId = document.getElementById('login-id').value.trim();
+            if (!rawId) {
+                showToast('Enter your Email, @username, or User ID first!', true);
+                return;
+            }
+            try {
+                const email = await resolveIdentifierToEmail(rawId);
+                await sendPasswordResetEmail(auth, email);
+                showToast('Password reset link sent to ' + email);
+            } catch (err) {
+                showToast(err.message || 'Reset failed', true);
+            }
+        });
+
         document.getElementById('login-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const email = document.getElementById('login-email').value.trim();
+            const rawId = document.getElementById('login-id').value.trim();
             const pass = document.getElementById('login-pass').value;
+            const otpCode = document.getElementById('login-otp').value.trim();
             const btn = document.getElementById('login-btn');
 
             try {
                 btn.disabled = true;
                 btn.innerText = 'Signing In...';
-                await signInWithEmailAndPassword(auth, email, pass);
-                showToast('Login successful! Redirecting...');
-                setTimeout(() => {
-                    window.location.href = 'dashboard.html';
-                }, 800);
+
+                const email = await resolveIdentifierToEmail(rawId);
+                const cred = await signInWithEmailAndPassword(auth, email, pass);
+                const userDoc = await getDoc(doc(db, 'users', cred.user.uid));
+                const profile = userDoc.exists() ? userDoc.data() : {};
+
+                const requiresSecondFactor = Boolean(profile.twoFaEnabled) || otpMode === 'email_otp';
+                if (requiresSecondFactor) {
+                    if (!/^\d{6}$/.test(otpCode)) {
+                        throw new Error('Enter valid 6-digit OTP / 2FA code!');
+                    }
+                    if (window.CG365_OTP_ENDPOINT) {
+                        const res = await fetch(window.CG365_OTP_ENDPOINT + '/verify', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ purpose: 'login', mode: otpMode, uid: cred.user.uid, email, code: otpCode })
+                        });
+                        const out = await res.json();
+                        if (!res.ok || !out.valid) throw new Error('OTP / 2FA verification failed!');
+                    }
+                }
+
+                showToast('Login successful!');
+                setTimeout(() => { window.location.href = 'dashboard.html'; }, 700);
             } catch (err) {
                 btn.disabled = false;
-                btn.innerText = 'Sign In to Dashboard →';
-                showToast('Invalid email or password. Please try again.', true);
-            }
-        });
-
-        // Password Reset Handler
-        document.getElementById('forgot-btn').addEventListener('click', async () => {
-            const email = document.getElementById('login-email').value.trim();
-            if (!email) {
-                showToast('Enter your email address first to reset password', true);
-                return;
-            }
-            try {
-                await sendPasswordResetEmail(auth, email);
-                showToast('Password reset link sent to your Gmail!');
-            } catch (err) {
+                btn.innerText = 'Sign In →';
                 showToast(err.message.replace('Firebase:', '').trim(), true);
             }
         });
