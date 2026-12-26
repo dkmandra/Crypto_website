@@ -4166,7 +4166,7 @@ async function submitWithdraw() {
   if (cfg.requireKycForHighAmt && amt > cfg.highAmtThresholdUsdt && !USER_ACC.kycVerified) {
     return showToast('Complete KYC for withdrawals above $1,000');
   }
-  if (pin.length < 4) return showToast('Enter your 6-digit Withdrawal PIN');
+  if (!/^\d{6}$/.test(pin)) return showToast('Enter a valid 6-digit Withdrawal PIN (digits only)');
 
   const feeUsdt = wdMode === 'crypto' ? cfg.cryptoFeeUsdt : Number((amt * (cfg.upiFeePct / 100)).toFixed(2));
   const netUsdt = Number(Math.max(0, amt - feeUsdt).toFixed(2));
@@ -4190,7 +4190,7 @@ async function submitWithdraw() {
   renderBalance();
   renderTransactions();
   calcWithdrawBreakdown();
-  showToast('Withdrawal request saved! Pending review.');
+  showToast('Withdrawal submitted successfully! Wait for approval.');
   closeSubpage('spWithdraw');
 }
 
@@ -5678,7 +5678,7 @@ renderAllDashboard();
         balanceUSDT: payload.newBal
       });
       await addDoc(collection(db, 'users', currentUid, 'notifications'), {
-        title: 'Withdrawal Request Submitted', body: `$${payload.amountUsdt.toFixed(2)} USDT withdrawal to ${payload.destination} is Pending.`, tag: 'Withdraw', unread: true, time: 'Just now', createdAtMs: nowMs, createdAt: serverTimestamp()
+        title: 'Withdrawal Submitted Successfully ✓', body: `Wait for approval — $${payload.amountUsdt.toFixed(2)} USDT withdrawal to ${payload.destination} is under review.`, tag: 'Withdraw', unread: true, time: 'Just now', createdAtMs: nowMs, createdAt: serverTimestamp()
       });
       await setDoc(doc(db, 'users', currentUid, 'transactions', payload.txId), {
         id: payload.txId,
@@ -5889,11 +5889,9 @@ renderAllDashboard();
     unsubNotifs = onSnapshot(collection(db, 'users', user.uid, 'notifications'), (snap) => {
       const items = snap.docs.map(d => ({ id: d.id, ...d.data() }))
         .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-      if (items.length) {
-        USER_NOTIFICATIONS.length = 0;
-        items.forEach(n => USER_NOTIFICATIONS.push(n));
-        renderNotificationsCenter();
-      }
+      USER_NOTIFICATIONS.length = 0;
+      items.forEach(n => USER_NOTIFICATIONS.push(n));
+      renderNotificationsCenter();
     }, () => {});
 
     if (unsubConfig) unsubConfig();
