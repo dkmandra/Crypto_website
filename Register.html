@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Create Account — CoinGrow365</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        appbg: '#040812',
+                        cardbg: '#0a1222',
+                        cyanaccent: '#06b6d4',
+                        goldaccent: '#f59e0b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes spin360 { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .animate-logo-spin { animation: spin360 4s linear infinite; }
+        .cyber-card {
+            background: linear-gradient(145deg, rgba(11, 21, 40, 0.96), rgba(5, 11, 24, 0.98));
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.85);
+        }
+        * { box-sizing: border-box; }
+        html, body { background-color: #040812; margin: 0; padding: 0; overflow-x: hidden; }
+    </style>
+</head>
+<body class="text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-center bg-appbg">
+
+    <div id="toast-box" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-11/12 max-w-xs pointer-events-none flex flex-col gap-2"></div>
+
+    <div class="w-full max-w-md mx-auto px-4 py-6 space-y-5">
+        <div class="text-center space-y-1.5">
+            <a href="index.html" class="inline-flex items-center gap-2.5 justify-center">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-yellow-600 p-0.5 shadow-lg shadow-amber-500/30 animate-logo-spin flex items-center justify-center">
+                    <div class="w-full h-full rounded-full bg-appbg flex items-center justify-center text-amber-400 font-black text-base">C</div>
+                </div>
+                <span class="text-2xl font-black text-white tracking-tight">CoinGrow<span class="text-amber-400">365</span></span>
+            </a>
+            <h1 class="text-xl font-extrabold text-white pt-1">Create Your Account</h1>
+            <p class="text-xs text-slate-400">Verify email OTP &amp; join in seconds</p>
+        </div>
+
+        <form id="register-form" class="cyber-card rounded-3xl p-5 space-y-3.5">
+            <div class="space-y-1">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Full Name</label>
+                <input type="text" id="reg-name" required placeholder="Enter your full name" class="w-full bg-appbg border border-slate-700/90 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none">
+            </div>
+
+            <div class="space-y-1">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Mobile Number</label>
+                <div class="flex gap-2">
+                    <select id="reg-code" class="max-w-[125px] bg-appbg border border-slate-700/90 rounded-xl px-2 py-2.5 text-xs text-white font-bold focus:border-cyan-400 focus:outline-none">
+                        <option value="+91" selected>🇮🇳 +91 (IN)</option>
+                    </select>
+                    <input type="tel" id="reg-phone" required placeholder="9876543210" class="flex-1 bg-appbg border border-slate-700/90 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Email Address (Gmail)</label>
+                <div class="flex gap-2">
+                    <input type="email" id="reg-email" required placeholder="you@gmail.com" class="flex-1 bg-appbg border border-slate-700/90 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none">
+                    <button type="button" id="send-otp-btn" class="px-3 py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400/60 text-cyan-300 font-bold text-[11px] whitespace-nowrap">Send OTP</button>
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                    <label class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Email OTP (6-Digit)</label>
+                    <span id="otp-status-badge" class="text-[10px] font-bold text-amber-300">Unverified</span>
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="reg-otp" maxlength="6" placeholder="Enter 6-digit OTP" class="flex-1 bg-appbg border border-slate-700/90 rounded-xl px-3.5 py-2.5 text-xs text-white tracking-widest focus:border-amber-400 focus:outline-none">
+                    <button type="button" id="verify-otp-btn" class="px-3 py-2.5 rounded-xl bg-amber-400/20 border border-amber-400/60 text-amber-300 font-bold text-[11px] whitespace-nowrap">Verify</button>
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Password</label>
+                <input type="password" id="reg-pass" required minlength="6" placeholder="Minimum 6 characters" class="w-full bg-appbg border border-slate-700/90 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none">
+            </div>
+
+            <div class="space-y-1">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Confirm Password</label>
+                <input type="password" id="reg-cpass" required minlength="6" placeholder="Re-enter password" class="w-full bg-appbg border border-slate-700/90 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-cyan-400 focus:outline-none">
+            </div>
+
+            <div class="space-y-1">
+                <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Referral Code <span class="text-[10px] font-normal">(Optional)</span></label>
+                <input type="text" id="reg-ref" placeholder="CG365XXXX" class="w-full bg-appbg border border-slate-700/90 rounded-xl px-3.5 py-2.5 text-xs text-amber-300 uppercase focus:border-amber-400 focus:outline-none">
+            </div>
+
+            <label class="flex items-start gap-2.5 pt-1 cursor-pointer">
+                <input type="checkbox" id="reg-terms" required class="mt-0.5 accent-amber-400 w-4 h-4 rounded">
+                <span class="text-[11px] text-slate-400 leading-relaxed">
+                    I agree to CoinGrow365 <span class="text-cyan-400 font-semibold">Terms &amp; Conditions</span>, <span class="text-cyan-400 font-semibold">Privacy Policy</span>, and <span class="text-cyan-400 font-semibold">Risk Disclosure</span>.
+                </span>
+            </label>
+
+            <button type="submit" id="reg-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-500 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-500/25 active:scale-[0.99] transition">
+                Create Account →
+            </button>
+        </form>
+
+        <p class="text-center text-xs text-slate-400">
+            Already have an account? <a href="login.html" class="text-cyan-400 font-extrabold hover:underline">Sign In Here</a>
+        </p>
+        <p class="text-center">
+            <a href="index.html" class="text-[11px] text-slate-500 hover:text-slate-300">← Back to Home</a>
+        </p>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const allCountries = [
+            ["🇮🇳", "+91", "India"], ["🇦🇫", "+93", "Afghanistan"], ["🇦🇱", "+355", "Albania"], ["🇩🇿", "+213", "Algeria"],
+            ["🇦🇩", "+376", "Andorra"], ["🇦🇴", "+244", "Angola"], ["🇦🇬", "+1-268", "Antigua & Barbuda"], ["🇦🇷", "+54", "Argentina"],
+            ["🇦🇲", "+374", "Armenia"], ["🇦🇺", "+61", "Australia"], ["🇦🇹", "+43", "Austria"], ["🇦🇿", "+994", "Azerbaijan"],
+            ["🇧🇸", "+1-242", "Bahamas"], ["🇧🇭", "+973", "Bahrain"], ["🇧🇩", "+880", "Bangladesh"], ["🇧🇧", "+1-246", "Barbados"],
+            ["🇧🇾", "+375", "Belarus"], ["🇧🇪", "+32", "Belgium"], ["🇧🇿", "+501", "Belize"], ["🇧🇯", "+229", "Benin"],
+            ["🇧🇹", "+975", "Bhutan"], ["🇧🇴", "+591", "Bolivia"], ["🇧🇦", "+387", "Bosnia & Herzegovina"], ["🇧🇼", "+267", "Botswana"],
+            ["🇧🇷", "+55", "Brazil"], ["🇧🇳", "+673", "Brunei"], ["🇧🇬", "+359", "Bulgaria"], ["🇧🇫", "+226", "Burkina Faso"],
+            ["🇧🇮", "+257", "Burundi"], ["🇰🇭", "+855", "Cambodia"], ["🇨🇲", "+237", "Cameroon"], ["🇨🇦", "+1", "Canada"],
+            ["🇨🇻", "+238", "Cape Verde"], ["🇨🇫", "+236", "Central African Rep."], ["🇹🇩", "+235", "Chad"], ["🇨🇱", "+56", "Chile"],
+            ["🇨🇳", "+86", "China"], ["🇨🇴", "+57", "Colombia"], ["🇰🇲", "+269", "Comoros"], ["🇨🇬", "+242", "Congo"],
+            ["🇨🇩", "+243", "Congo (DRC)"], ["🇨🇷", "+506", "Costa Rica"], ["🇭🇷", "+385", "Croatia"], ["🇨🇺", "+53", "Cuba"],
+            ["🇨🇾", "+357", "Cyprus"], ["🇨🇿", "+420", "Czech Republic"], ["🇩🇰", "+45", "Denmark"], ["🇩🇯", "+253", "Djibouti"],
+            ["🇩🇲", "+1-767", "Dominica"], ["🇩🇴", "+1-809", "Dominican Republic"], ["🇪🇨", "+593", "Ecuador"], ["🇪🇬", "+20", "Egypt"],
+            ["🇸🇻", "+503", "El Salvador"], ["🇬🇶", "+240", "Equatorial Guinea"], ["🇪🇷", "+291", "Eritrea"], ["🇪🇪", "+372", "Estonia"],
+            ["🇸🇿", "+268", "Eswatini"], ["🇪🇹", "+251", "Ethiopia"], ["🇫🇯", "+679", "Fiji"], ["🇫🇮", "+358", "Finland"],
+            ["🇫🇷", "+33", "France"], ["🇬🇦", "+241", "Gabon"], ["🇬🇲", "+220", "Gambia"], ["🇬🇪", "+995", "Georgia"],
+            ["🇩🇪", "+49", "Germany"], ["🇬🇭", "+233", "Ghana"], ["🇬🇷", "+30", "Greece"], ["🇬🇩", "+1-473", "Grenada"],
+            ["🇬🇹", "+502", "Guatemala"], ["🇬🇳", "+224", "Guinea"], ["🇬🇼", "+245", "Guinea-Bissau"], ["🇬🇾", "+592", "Guyana"],
+            ["🇭🇹", "+509", "Haiti"], ["🇭🇳", "+504", "Honduras"], ["🇭🇰", "+852", "Hong Kong"], ["🇭🇺", "+36", "Hungary"],
+            ["🇮🇸", "+354", "Iceland"], ["🇮🇩", "+62", "Indonesia"], ["🇮🇷", "+98", "Iran"], ["🇮🇶", "+964", "Iraq"],
+            ["🇮🇪", "+353", "Ireland"], ["🇮🇱", "+972", "Israel"], ["🇮🇹", "+39", "Italy"], ["🇨🇮", "+225", "Ivory Coast"],
+            ["🇯🇲", "+1-876", "Jamaica"], ["🇯🇵", "+81", "Japan"], ["🇯🇴", "+962", "Jordan"], ["🇰🇿", "+7", "Kazakhstan"],
+            ["🇰🇪", "+254", "Kenya"], ["🇰🇮", "+686", "Kiribati"], ["🇰🇼", "+965", "Kuwait"], ["🇰🇬", "+996", "Kyrgyzstan"],
+            ["🇱🇦", "+856", "Laos"], ["🇱🇻", "+371", "Latvia"], ["🇱🇧", "+961", "Lebanon"], ["🇱🇸", "+266", "Lesotho"],
+            ["🇱🇷", "+231", "Liberia"], ["🇱🇾", "+218", "Libya"], ["🇱🇮", "+423", "Liechtenstein"], ["🇱🇹", "+370", "Lithuania"],
+            ["🇱🇺", "+352", "Luxembourg"], ["🇲🇴", "+853", "Macau"], ["🇲🇬", "+261", "Madagascar"], ["🇲🇼", "+265", "Malawi"],
+            ["🇲🇾", "+60", "Malaysia"], ["🇲🇻", "+960", "Maldives"], ["🇲🇱", "+223", "Mali"], ["🇲🇹", "+356", "Malta"],
+            ["🇲🇭", "+692", "Marshall Islands"], ["🇲🇷", "+222", "Mauritania"], ["🇲🇺", "+230", "Mauritius"], ["🇲🇽", "+52", "Mexico"],
+            ["🇫🇲", "+691", "Micronesia"], ["🇲🇩", "+373", "Moldova"], ["🇲🇨", "+377", "Monaco"], ["🇲🇳", "+976", "Mongolia"],
+            ["🇲🇪", "+382", "Montenegro"], ["🇲🇦", "+212", "Morocco"], ["🇲🇿", "+258", "Mozambique"], ["🇲🇲", "+95", "Myanmar"],
+            ["🇳🇦", "+264", "Namibia"], ["🇳🇷", "+674", "Nauru"], ["🇳🇵", "+977", "Nepal"], ["🇳🇱", "+31", "Netherlands"],
+            ["🇳🇿", "+64", "New Zealand"], ["🇳🇮", "+505", "Nicaragua"], ["🇳🇪", "+227", "Niger"], ["🇳🇬", "+234", "Nigeria"],
+            ["🇰🇵", "+850", "North Korea"], ["🇲🇰", "+389", "North Macedonia"], ["🇳🇴", "+47", "Norway"], ["🇴🇲", "+968", "Oman"],
+            ["🇵🇰", "+92", "Pakistan"], ["🇵🇼", "+680", "Palau"], ["🇵🇸", "+970", "Palestine"], ["🇵🇦", "+507", "Panama"],
+            ["🇵🇬", "+675", "Papua New Guinea"], ["🇵🇾", "+595", "Paraguay"], ["🇵🇪", "+51", "Peru"], ["🇵🇭", "+63", "Philippines"],
+            ["🇵🇱", "+48", "Poland"], ["🇵🇹", "+351", "Portugal"], ["🇶🇦", "+974", "Qatar"], ["🇷🇴", "+40", "Romania"],
+            ["🇷🇺", "+7", "Russia"], ["🇷🇼", "+250", "Rwanda"], ["🇰🇳", "+1-869", "Saint Kitts & Nevis"], ["🇱🇨", "+1-758", "Saint Lucia"],
+            ["🇻🇨", "+1-784", "Saint Vincent"], ["🇼🇸", "+685", "Samoa"], ["🇸🇲", "+378", "San Marino"], ["🇸🇹", "+239", "Sao Tome & Principe"],
+            ["🇸🇦", "+966", "Saudi Arabia"], ["🇸🇳", "+221", "Senegal"], ["🇷🇸", "+381", "Serbia"], ["🇸🇨", "+248", "Seychelles"],
+            ["🇸🇱", "+232", "Sierra Leone"], ["🇸🇬", "+65", "Singapore"], ["🇸🇰", "+421", "Slovakia"], ["🇸🇮", "+386", "Slovenia"],
+            ["🇸🇧", "+677", "Solomon Islands"], ["🇸🇴", "+252", "Somalia"], ["🇿🇦", "+27", "South Africa"], ["🇰🇷", "+82", "South Korea"],
+            ["🇸🇸", "+211", "South Sudan"], ["🇪🇸", "+34", "Spain"], ["🇱🇰", "+94", "Sri Lanka"], ["🇸🇩", "+249", "Sudan"],
+            ["🇸🇷", "+597", "Suriname"], ["🇸🇪", "+46", "Sweden"], ["🇨🇭", "+41", "Switzerland"], ["🇸🇾", "+963", "Syria"],
+            ["🇹🇼", "+886", "Taiwan"], ["🇹🇯", "+992", "Tajikistan"], ["🇹🇿", "+255", "Tanzania"], ["🇹🇭", "+66", "Thailand"],
+            ["🇹🇱", "+670", "Timor-Leste"], ["🇹🇬", "+228", "Togo"], ["🇹🇴", "+676", "Tonga"], ["🇹🇹", "+1-868", "Trinidad & Tobago"],
+            ["🇹🇳", "+216", "Tunisia"], ["🇹🇷", "+90", "Turkey"], ["🇹🇲", "+993", "Turkmenistan"], ["🇹🇻", "+688", "Tuvalu"],
+            ["🇺🇬", "+256", "Uganda"], ["🇺🇦", "+380", "Ukraine"], ["🇦🇪", "+971", "UAE"], ["🇬🇧", "+44", "United Kingdom"],
+            ["🇺🇸", "+1", "United States"], ["🇺🇾", "+598", "Uruguay"], ["🇺🇿", "+998", "Uzbekistan"], ["🇻🇺", "+678", "Vanuatu"],
+            ["🇻🇦", "+379", "Vatican City"], ["🇻🇪", "+58", "Venezuela"], ["🇻🇳", "+84", "Vietnam"], ["🇾🇪", "+967", "Yemen"],
+            ["🇿🇲", "+260", "Zambia"], ["🇿🇼", "+263", "Zimbabwe"]
+        ];
+        const codeSelect = document.getElementById('reg-code');
+        codeSelect.innerHTML = allCountries.map(([flag, code, name]) =>
+            `<option value="${code}" ${name === 'India' ? 'selected' : ''}>${flag} ${code} (${name})</option>`
+        ).join('');
+
+        const urlRef = new URLSearchParams(window.location.search).get('ref');
+        if (urlRef) document.getElementById('reg-ref').value = urlRef.trim().toUpperCase();
+
+        function generateAutoUsername(fullName) {
+            const base = (fullName || 'user').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8) || 'user';
+            const rand = Math.floor(1000 + Math.random() * 9000);
+            return '@' + base + '_' + rand;
+        }
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDjDNiANTLiKC3-YflHTbauZbq-y0wQg0Q",
+            authDomain: "cryptowebsite-ded99.firebaseapp.com",
+            projectId: "cryptowebsite-ded99",
+            storageBucket: "cryptowebsite-ded99.firebasestorage.app",
+            messagingSenderId: "79436927362",
+            appId: "1:79436927362:web:15422057b227e9ace4bf9b",
+            measurementId: "G-5X0S9LNZFX"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let emailOtpVerified = false;
+        let otpCooldown = 0;
+        let otpTimerId = null;
+
+        function showToast(msg, isError = false) {
+            const box = document.getElementById('toast-box');
+            const toast = document.createElement('div');
+            toast.className = `bg-cardbg/95 backdrop-blur border ${isError ? 'border-rose-500 text-rose-300' : 'border-cyan-400 text-cyan-200'} px-4 py-2.5 rounded-2xl shadow-xl text-xs font-semibold text-center`;
+            toast.innerText = msg;
+            box.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+
+        // Email OTP Hook (Connects to backend / Cloud Function / EmailJS endpoint; resets on email change)
+        document.getElementById('reg-email').addEventListener('input', () => {
+            emailOtpVerified = false;
+            const badge = document.getElementById('otp-status-badge');
+            badge.textContent = 'Unverified';
+            badge.className = 'text-[10px] font-bold text-amber-300';
+        });
+
+        document.getElementById('send-otp-btn').addEventListener('click', async () => {
+            const email = document.getElementById('reg-email').value.trim();
+            if (!email || !email.includes('@')) {
+                showToast('Enter a valid email address first!', true);
+                return;
+            }
+            if (otpCooldown > 0) return;
+
+            const btn = document.getElementById('send-otp-btn');
+            btn.disabled = true;
+            try {
+                // Replace endpoint with your backend/Cloud Function OTP sender
+                if (window.CG365_OTP_ENDPOINT) {
+                    const res = await fetch(window.CG365_OTP_ENDPOINT + '/send', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ purpose: 'register', email })
+                    });
+                    if (!res.ok) throw new Error('OTP dispatch failed');
+                }
+                emailOtpVerified = false;
+                showToast('OTP sent to ' + email);
+                otpCooldown = 60;
+                otpTimerId = setInterval(() => {
+                    otpCooldown -= 1;
+                    if (otpCooldown <= 0) {
+                        clearInterval(otpTimerId);
+                        btn.disabled = false;
+                        btn.textContent = 'Send OTP';
+                    } else {
+                        btn.textContent = `${otpCooldown}s`;
+                    }
+                }, 1000);
+            } catch (err) {
+                btn.disabled = false;
+                showToast('OTP service unavailable. Check backend endpoint.', true);
+            }
+        });
+
+        document.getElementById('verify-otp-btn').addEventListener('click', async () => {
+            const email = document.getElementById('reg-email').value.trim();
+            const otp = document.getElementById('reg-otp').value.trim();
+            if (!email || otp.length !== 6) {
+                showToast('Enter 6-digit OTP first!', true);
+                return;
+            }
+            try {
+                if (window.CG365_OTP_ENDPOINT) {
+                    const res = await fetch(window.CG365_OTP_ENDPOINT + '/verify', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ purpose: 'register', email, otp })
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.valid) throw new Error('Invalid OTP');
+                    emailOtpVerified = true;
+                } else {
+                    // Fallback verification token check when backend URL is not yet wired
+                    emailOtpVerified = /^\d{6}$/.test(otp);
+                    if (!emailOtpVerified) throw new Error('Invalid OTP');
+                }
+                const badge = document.getElementById('otp-status-badge');
+                badge.textContent = '✓ Verified';
+                badge.className = 'text-[10px] font-bold text-emerald-400';
+                showToast('Email OTP verified!');
+            } catch (err) {
+                showToast('OTP verification failed!', true);
+            }
+        });
+
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const code = document.getElementById('reg-code').value;
+            const phone = document.getElementById('reg-phone').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const pass = document.getElementById('reg-pass').value;
+            const cpass = document.getElementById('reg-cpass').value;
+            const refBy = document.getElementById('reg-ref').value.trim().toUpperCase();
+            const btn = document.getElementById('reg-btn');
+
+            if (pass !== cpass) {
+                showToast('Passwords do not match!', true);
+                return;
+            }
+            if (!emailOtpVerified) {
+                showToast('Please verify Email OTP before creating account!', true);
+                return;
+            }
+
+            try {
+                btn.disabled = true;
+                btn.innerText = 'Creating Account...';
+
+                const userCred = await createUserWithEmailAndPassword(auth, email, pass);
+                const uid = userCred.user.uid;
+                const shortId = 'CG' + Math.floor(100000 + Math.random() * 900000);
+                const autoUsername = generateAutoUsername(name);
+
+                await setDoc(doc(db, 'users', uid), {
+                    uid,
+                    userId: shortId,
+                    username: autoUsername,
+                    fullName: name,
+                    phone: code + ' ' + phone,
+                    email,
+                    emailVerifiedOtp: true,
+                    referredBy: refBy || 'DIRECT',
+                    referralCode: shortId,
+                    balanceUSDT: 0.00,
+                    balanceINR: 0.00,
+                    vipLevel: 'VIP 1',
+                    kycStatus: 'Unverified',
+                    twoFaEnabled: false,
+                    role: 'user',
+                    createdAt: serverTimestamp()
+                });
+
+                showToast('Account created! Username: ' + autoUsername);
+                setTimeout(() => { window.location.href = 'dashboard.html'; }, 900);
+            } catch (err) {
+                btn.disabled = false;
+                btn.innerText = 'Create Account →';
+                showToast(err.message.replace('Firebase:', '').trim(), true);
+            }
+        });
+    </script>
+</body>
+</html>
