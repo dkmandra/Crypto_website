@@ -251,6 +251,18 @@
     </div>
   </div>
 
+  <!-- PAYMENT PROOF / PDF VIEWER MODAL -->
+  <div id="proofModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-card rounded-2xl p-4 w-full max-w-lg space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="proofModalTitle" class="text-sm font-black text-cyan-300">Payment Proof</h3>
+        <button type="button" onclick="closeProofModal()" class="text-slate-300 text-lg font-bold">×</button>
+      </div>
+      <div id="proofModalBody" class="bg-appbg rounded-xl p-2 max-h-[65vh] overflow-auto text-center text-xs text-slate-300"></div>
+      <a id="proofDownloadLink" download="payment-proof" class="block text-center py-2.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">⬇ Download File</a>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -385,6 +397,39 @@
       }
     }
 
+    window.openProofModal = function(docId) {
+      const d = allDeposits.find(x => x.docId === docId);
+      if (!d || !d.proofDataUrl) return showToast('No proof file attached', true);
+      document.getElementById('proofModalTitle').textContent = d.proofFile || 'Payment Proof';
+      const dl = document.getElementById('proofDownloadLink');
+      dl.href = d.proofDataUrl;
+      dl.download = d.proofFile || (d.proofIsPdf ? 'statement.pdf' : 'payment-proof.jpg');
+      const body = document.getElementById('proofModalBody');
+      if (d.proofIsPdf || String(d.proofDataUrl).startsWith('data:application/pdf')) {
+        body.innerHTML = `<iframe src="${d.proofDataUrl}" class="w-full h-96 rounded-lg border border-slate-700"></iframe>`;
+      } else {
+        body.innerHTML = `<img src="${d.proofDataUrl}" alt="Payment Proof" class="max-w-full h-auto mx-auto rounded-lg" />`;
+      }
+      const m = document.getElementById('proofModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    window.closeProofModal = function() {
+      const m = document.getElementById('proofModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+
+    async function pushUserNotif(uid, title, body, tag) {
+      if (!uid) return;
+      try {
+        await addDoc(collection(db, 'users', uid, 'notifications'), {
+          title, body, tag, unread: true, time: 'Just now', createdAtMs: Date.now(), createdAt: serverTimestamp()
+        });
+      } catch (e) { console.warn('Notif error:', e); }
+    }
+
     function renderDeposits() {
       const pendCount = allDeposits.filter(d => d.status === 'Pending').length;
       document.getElementById('statPendDep').textContent = pendCount;
@@ -406,7 +451,7 @@
           <div class="grid grid-cols-3 gap-2 bg-appbg/80 rounded-xl p-2 text-center text-[11px]">
             <div><span class="text-slate-400 block text-[10px]">INR Paid</span><strong class="text-white">₹${Number(d.amountInr || 0).toLocaleString('en-IN')}</strong></div>
             <div><span class="text-slate-400 block text-[10px]">Credit USDT</span><strong class="text-emerald-300">+$${Number(d.expectedUsdt || 0).toFixed(2)}</strong></div>
-            <div><span class="text-slate-400 block text-[10px]">Proof</span><strong class="text-amber-300 truncate block">${d.proofFile || 'None'}</strong></div>
+            <div><span class="text-slate-400 block text-[10px]">Proof</span>${d.proofDataUrl ? `<button type="button" onclick="openProofModal('${d.docId}')" class="text-cyan-300 underline font-bold text-[10.5px] truncate block mx-auto">👁️ ${d.proofFile || 'View'}</button>` : `<strong class="text-amber-300 truncate block">${d.proofFile || 'None'}</strong>`}</div>
           </div>
           ${d.status === 'Pending' ? `
             <div class="grid grid-cols-2 gap-2 pt-1">
@@ -448,6 +493,7 @@
               createdAtMs: Date.now(), createdAt: serverTimestamp()
             }
           );
+          await pushUserNotif(item.uid, 'Deposit Approved ✓', `+$${usdt.toFixed(2)} USDT credited for ₹${item.amountInr || 0}.`, 'Deposit');
           showToast(`Approved! +$${usdt.toFixed(2)} USDT credited.`);
         } else {
           await syncUserTxStatus(
@@ -465,6 +511,7 @@
               createdAtMs: Date.now(), createdAt: serverTimestamp()
             }
           );
+          await pushUserNotif(item.uid, 'Deposit Rejected ✕', `Reason: ${rejectReason || 'Rejected by Admin'}`, 'Deposit');
           showToast('Deposit rejected with reason.');
         }
       } catch (e) {
@@ -534,6 +581,7 @@
               date: new Date().toLocaleString(), createdAtMs: Date.now(), createdAt: serverTimestamp()
             }
           );
+          await pushUserNotif(item.uid, 'Withdrawal Rejected ✕', `$${amt.toFixed(2)} refunded. Reason: ${rejectReason || 'Rejected by Admin'}`, 'Withdraw');
           showToast(`Rejected & refunded $${amt.toFixed(2)} USDT.`);
         } else {
           await syncUserTxStatus(
@@ -550,6 +598,7 @@
               date: new Date().toLocaleString(), createdAtMs: Date.now(), createdAt: serverTimestamp()
             }
           );
+          await pushUserNotif(item.uid, 'Withdrawal Paid ✓', `$${amt.toFixed(2)} USDT marked as Completed.`, 'Withdraw');
           showToast('Withdrawal marked as Completed / Paid!');
         }
       } catch (e) {
@@ -598,6 +647,7 @@
           kycStatus: action,
           kycRejectReason: rejectReason || ''
         });
+        await pushUserNotif(item.uid, `KYC ${action}`, rejectReason ? `Reason: ${rejectReason}` : 'Your KYC status has been updated.', 'KYC');
         showToast(`KYC ${action}!`);
       } catch (e) {
         showToast('KYC update failed: ' + (e.message || 'Error'), true);
@@ -656,6 +706,7 @@
           availableUsdt: increment(amt)
         });
         closeBalModal();
+        await pushUserNotif(targetBalUid, 'Bonus / Balance Update', `${amt > 0 ? '+' : ''}$${amt.toFixed(2)} USDT adjusted by Admin.`, 'Bonus');
         showToast(`Balance updated by ${amt > 0 ? '+' : ''}$${amt.toFixed(2)} USDT`);
       } catch (e) {
         showToast('Update failed: ' + (e.message || 'Error'), true);
