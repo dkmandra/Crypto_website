@@ -233,13 +233,7 @@
         <button type="button" onclick="closeRejectModal()" class="text-slate-400 text-lg font-bold">×</button>
       </div>
       <div id="rejectModalInfo" class="text-xs text-slate-300 font-semibold"></div>
-      <div class="flex flex-wrap gap-1.5">
-        <button type="button" onclick="pickRejectReason('Invalid / Fake UTR')" class="px-2.5 py-1 rounded-full bg-rose-950/80 border border-rose-500/40 text-[10.5px] font-bold text-rose-200">Invalid UTR</button>
-        <button type="button" onclick="pickRejectReason('Payment Not Received')" class="px-2.5 py-1 rounded-full bg-rose-950/80 border border-rose-500/40 text-[10.5px] font-bold text-rose-200">Payment Not Received</button>
-        <button type="button" onclick="pickRejectReason('Screenshot Mismatch')" class="px-2.5 py-1 rounded-full bg-rose-950/80 border border-rose-500/40 text-[10.5px] font-bold text-rose-200">Screenshot Mismatch</button>
-        <button type="button" onclick="pickRejectReason('Wrong Wallet / UPI Details')" class="px-2.5 py-1 rounded-full bg-rose-950/80 border border-rose-500/40 text-[10.5px] font-bold text-rose-200">Wrong Details</button>
-        <button type="button" onclick="pickRejectReason('Blur / Unclear KYC Document')" class="px-2.5 py-1 rounded-full bg-rose-950/80 border border-rose-500/40 text-[10.5px] font-bold text-rose-200">Blur KYC Doc</button>
-      </div>
+      <div id="rejectPresetsBox" class="flex flex-wrap gap-1.5"></div>
       <div>
         <label class="block text-[11px] font-bold text-slate-300 mb-1">Rejection Reason (Visible to User) *</label>
         <textarea id="rejectReasonInput" rows="2" placeholder="Enter exact reason for rejection..." class="w-full bg-appbg border border-rose-500/50 rounded-xl px-3 py-2 text-xs text-white focus:border-rose-400 focus:outline-none"></textarea>
@@ -353,11 +347,39 @@
       document.getElementById('rejectReasonInput').value = txt;
     };
 
+    const REJECT_PRESETS_BY_KIND = {
+      deposit: [
+        'Invalid / Fake UTR',
+        'Payment Not Received',
+        'Screenshot Mismatch',
+        'Amount Mismatch'
+      ],
+      withdraw: [
+        'Wrong Wallet / UPI Details',
+        'Network Mismatch (TRC20/BEP20)',
+        'Daily Limit Exceeded',
+        'PIN / Security Verification Failed'
+      ],
+      kyc: [
+        'Blur / Unclear KYC Document',
+        'Name / ID Mismatch',
+        'Expired / Unsupported ID',
+        'Selfie Verification Failed'
+      ]
+    };
+
     window.openRejectModal = function(kind, docId, infoText) {
       pendingRejectCtx = { kind, docId };
       document.getElementById('rejectModalTitle').textContent = `✕ Reject ${kind.toUpperCase()}`;
       document.getElementById('rejectModalInfo').textContent = infoText || '';
       document.getElementById('rejectReasonInput').value = '';
+      const presets = REJECT_PRESETS_BY_KIND[kind] || REJECT_PRESETS_BY_KIND.deposit;
+      const box = document.getElementById('rejectPresetsBox');
+      if (box) {
+        box.innerHTML = presets.map(txt =>
+          `<button type="button" onclick="pickRejectReason('${txt.replace(/'/g, "\'")}')" class="px-2.5 py-1 rounded-full bg-rose-950/80 border border-rose-500/40 text-[10.5px] font-bold text-rose-200">${txt}</button>`
+        ).join('');
+      }
       const m = document.getElementById('rejectModal');
       m.classList.remove('hidden');
       m.classList.add('flex');
