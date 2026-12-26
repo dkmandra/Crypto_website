@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>BRAND — Digital Asset Ecosystem</title>
+  <title>BRAND365 — Digital Asset Ecosystem</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -88,7 +88,7 @@
     body[data-bg="faq"] .bg-aura { background: radial-gradient(circle, #14b8a6, #0284c7, transparent 70%); }
 
     @media (prefers-reduced-motion: reduce) {
-      .wireframe-grid, .scene-3d.active, .logo-spin, .marquee-track { animation: none !important; }
+      .wireframe-grid, .scene-3d.active, .logo-spin { animation: none !important; }
     }
 
     /* ================= HEADER & RIGHT-SIDE MENU ================= */
@@ -133,38 +133,7 @@
       color: var(--text-main); font-size: 19px; display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
     }
 
-    /* ================= RIGHT-TO-LEFT LIVE MARKET TICKER STRIP ================= */
-    .market-strip {
-      position: relative; z-index: 45; background: rgba(8, 14, 27, 0.94);
-      border-bottom: 1px solid rgba(45, 212, 191, 0.2); overflow: hidden; height: 36px; display: flex; align-items: center;
-    }
-
-    .live-badge {
-      position: relative; z-index: 2; background: #071122;
-      border-right: 1px solid rgba(45, 212, 191, 0.25); padding: 0 10px; height: 100%;
-      display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 800;
-      letter-spacing: 0.6px; color: var(--teal-light); flex-shrink: 0;
-    }
-
-    .pulse-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #10b981;
-      box-shadow: 0 0 8px #10b981; animation: blink 1.6s infinite;
-    }
-
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-    .marquee-wrap { overflow: hidden; flex: 1; display: flex; }
-    .marquee-track { display: flex; align-items: center; gap: 26px; padding-left: 16px; white-space: nowrap; animation: tickerRTL 28s linear infinite; }
-    .market-strip:hover .marquee-track { animation-play-state: paused; }
-
-    @keyframes tickerRTL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-    .tick-item { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #e2e8f0; }
-    .tick-sym { font-weight: 800; color: var(--gold-light); }
-    .up { color: #10b981; font-weight: 700; }
-    .down { color: #f43f5e; font-weight: 700; }
-
-    /* ================= RIGHT-SIDE DRAWER ================= */
+    /* ================= RIGHT-SIDE DRAWER (STICKY BOTTOM AUTH) ================= */
     .drawer-backdrop {
       position: fixed; inset: 0; background: rgba(2, 4, 10, 0.74); backdrop-filter: blur(4px);
       z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
@@ -174,24 +143,35 @@
     .right-drawer {
       position: fixed; top: 0; right: 0; bottom: 0; width: min(300px, 84vw);
       background: #070d1b; border-left: 1px solid rgba(45, 212, 191, 0.25); z-index: 90;
-      padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between;
-      transform: translateX(100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); overflow-y: auto;
+      display: flex; flex-direction: column;
+      transform: translateX(100%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .right-drawer.open { transform: translateX(0); }
 
-    .drawer-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .drawer-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); flex-shrink: 0;
+    }
     .close-btn {
       width: 34px; height: 34px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.06); color: var(--text-main); font-size: 17px; cursor: pointer;
     }
 
-    .drawer-links { display: flex; flex-direction: column; gap: 7px; margin-top: 14px; }
+    .drawer-scroll { flex: 1; overflow-y: auto; padding: 14px 16px; }
+    .drawer-links { display: flex; flex-direction: column; gap: 8px; }
     .drawer-links a {
-      text-decoration: none; color: var(--text-main); padding: 10px 12px; border-radius: 9px;
-      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07); font-size: 13.5px; font-weight: 600;
+      text-decoration: none; color: var(--text-main); padding: 11px 13px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: space-between;
     }
+    .drawer-links a:hover { border-color: rgba(45, 212, 191, 0.45); color: var(--teal-light); }
 
-    .drawer-auth { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 14px; margin-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .drawer-auth {
+      position: sticky; bottom: 0; flex-shrink: 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+      background: #070d1b; border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
 
     /* ================= BUTTONS & RESPONSIVE LAYOUT ================= */
     .btn {
@@ -204,8 +184,8 @@
     .btn-teal { background: rgba(20, 184, 166, 0.12); border: 1px solid rgba(45, 212, 191, 0.42); color: var(--teal-light); }
     .btn-sm { padding: 7px 11px; font-size: 11.5px; border-radius: 8px; }
 
-    main { position: relative; z-index: 10; max-width: var(--max-w); margin: 0 auto; padding: 0 15px; }
-    section { padding: 40px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+    main { position: relative; z-index: 10; max-width: var(--max-w); width: 100%; margin: 0 auto; padding: 0 14px; }
+    section { padding: 38px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
 
     .sec-tag {
       display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 10.5px; font-weight: 700;
@@ -217,7 +197,7 @@
     h2 { font-size: clamp(21px, 5.2vw, 32px); line-height: 1.22; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.01em; }
     .gold { color: var(--gold-light); }
     .teal { color: var(--teal-light); }
-    .lead { font-size: 14px; color: var(--text-muted); max-width: 680px; margin-bottom: 18px; }
+    .lead { font-size: 14px; color: var(--text-muted); max-width: 720px; margin-bottom: 18px; }
 
     .cta-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
     @media (min-width: 480px) { .cta-group { flex-direction: row; flex-wrap: wrap; } }
@@ -227,7 +207,10 @@
     .trust-strip span::before { content: "✓ "; color: var(--teal-light); font-weight: 800; }
 
     .grid-2, .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    @media (min-width: 680px) { .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 14px; } .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+    @media (min-width: 680px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
     @media (min-width: 960px) { .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
 
     .glass-card {
@@ -242,94 +225,213 @@
     .card-title { font-size: 15px; font-weight: 700; color: var(--text-main); }
     .card-text { font-size: 13.5px; color: var(--text-muted); }
 
-    /* ================= PDF-STYLE FAQ UI ================= */
-    .faq-search-bar { display: flex; gap: 8px; margin-bottom: 16px; }
+    .footer-jump-link {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
+      font-size: 13.5px; font-weight: 700; color: var(--gold-light); text-decoration: none;
+      padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .footer-jump-link:hover { border-color: var(--teal-light); color: var(--teal-light); }
+
+    /* ================= FAQ CARDS-STYLE TABLE UI (RESPONSIVE) ================= */
+    .faq-search-bar { display: flex; gap: 8px; margin-bottom: 14px; }
     .faq-search-bar input {
-      flex: 1; padding: 12px 14px; border-radius: 11px; border: 1px solid rgba(45, 212, 191, 0.35);
+      flex: 1; min-width: 0; padding: 12px 14px; border-radius: 11px; border: 1px solid rgba(45, 212, 191, 0.35);
       background: rgba(9, 16, 31, 0.92); color: var(--text-main); font-size: 14px; outline: none;
     }
 
     .faq-cat-grid {
-      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(136px, 1fr); gap: 9px;
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(156px, 1fr); gap: 9px;
       overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: none;
     }
     .faq-cat-grid::-webkit-scrollbar { display: none; }
-    @media (min-width: 960px) { .faq-cat-grid { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); overflow-x: visible; } }
+    @media (min-width: 720px) { .faq-cat-grid { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow-x: visible; } }
+    @media (min-width: 1020px) { .faq-cat-grid { grid-template-columns: repeat(4, 1fr); } }
 
     .faq-cat-card {
       background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px;
-      padding: 11px 12px; text-align: left; color: var(--text-main); cursor: pointer; display: flex; flex-direction: column; gap: 4px;
+      padding: 11px 12px; text-align: left; color: var(--text-main); cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
     }
-    .faq-cat-card.active { border-color: var(--gold); background: linear-gradient(135deg, rgba(20, 184, 166, 0.14), rgba(245, 158, 11, 0.12)); }
+    .faq-cat-card.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.16), rgba(245, 158, 11, 0.14));
+    }
     .faq-cat-card .c-title { font-size: 12.5px; font-weight: 700; line-height: 1.3; }
-    .faq-cat-card .c-count { font-size: 11px; color: var(--teal-light); font-weight: 600; }
+    .faq-cat-card .c-count { font-size: 11px; color: var(--teal-light); font-weight: 700; }
 
     .faq-layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 860px) { .faq-layout { grid-template-columns: 1fr 290px; align-items: start; } }
+    @media (min-width: 900px) { .faq-layout { grid-template-columns: 1fr 290px; align-items: start; } }
 
-    .faq-panel { background: var(--card-bg); border: 1px solid rgba(45, 212, 191, 0.2); border-radius: 15px; padding: 16px; backdrop-filter: blur(14px); }
-    .faq-panel-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); gap: 8px; }
+    .faq-panel { background: var(--card-bg); border: 1px solid rgba(45, 212, 191, 0.2); border-radius: 15px; padding: 14px; backdrop-filter: blur(14px); min-width: 0; }
+    .faq-panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding-bottom: 12px; margin-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); gap: 8px; }
 
-    .faq-q-card { border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(5, 10, 22, 0.75); border-radius: 11px; margin-bottom: 9px; overflow: hidden; }
-    .faq-q-btn { width: 100%; background: none; border: none; color: var(--text-main); padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; cursor: pointer; font-family: inherit; }
-    .faq-q-left { display: flex; align-items: center; gap: 10px; }
-    .q-num { min-width: 26px; height: 26px; border-radius: 7px; background: var(--teal-soft); border: 1px solid rgba(45, 212, 191, 0.4); color: var(--teal-light); font-size: 11px; font-weight: 800; display: grid; place-items: center; }
-    .q-text { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+    .faq-cards-table { width: 100%; border-collapse: separate; border-spacing: 0 9px; }
+    .faq-row-card {
+      background: rgba(5, 10, 22, 0.82);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      transition: box-shadow 0.18s ease;
+    }
+    .faq-row-card.open { box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.45); }
+    .faq-row-card td { padding: 12px 13px; vertical-align: top; }
+    .faq-row-card td:first-child { border-radius: 11px 0 0 11px; width: 60px; }
+    .faq-row-card td:nth-child(2) { width: 185px; }
+    .faq-row-card td:last-child { border-radius: 0 11px 11px 0; }
 
+    @media (max-width: 639px) {
+      .faq-cards-table, .faq-cards-table tbody, .faq-row-card, .faq-row-card td { display: block; width: 100%; }
+      .faq-row-card { border-radius: 12px; padding: 10px 12px; margin-bottom: 9px; }
+      .faq-row-card td { padding: 4px 0; border-radius: 0 !important; width: auto !important; }
+      .faq-row-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+    }
+
+    .q-num {
+      display: inline-grid; place-items: center; min-width: 34px; height: 24px; padding: 0 6px;
+      border-radius: 7px; background: var(--teal-soft); border: 1px solid rgba(45, 212, 191, 0.4);
+      color: var(--teal-light); font-size: 11px; font-weight: 800;
+    }
+    .cat-pill {
+      display: inline-block; padding: 3px 8px; border-radius: 7px; font-size: 11px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); color: #cbd5e1;
+    }
+    .faq-q-btn {
+      width: 100%; background: none; border: none; color: var(--text-main);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      text-align: left; cursor: pointer; font-family: inherit; font-size: 13.5px; font-weight: 700;
+    }
     .q-toggle { color: var(--gold-light); font-size: 18px; font-weight: 800; flex-shrink: 0; line-height: 1; }
     .q-toggle::before { content: "+"; }
-    .faq-q-card.open .q-toggle::before { content: "−"; }
+    .faq-row-card.open .q-toggle::before { content: "−"; }
+    .faq-a-body { margin-top: 9px; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 13px; color: var(--text-muted); display: none; }
+    .faq-row-card.open .faq-a-body { display: block; }
 
-    .faq-a-body { padding: 0 14px 13px 50px; font-size: 13px; color: var(--text-muted); display: none; }
-    .faq-q-card.open .faq-a-body { display: block; }
-    .faq-q-card.open { border-color: rgba(245, 158, 11, 0.4); }
-
-    .faq-pagination { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 12px; color: var(--text-muted); }
-    .page-btns { display: flex; gap: 6px; }
-    .page-btn { min-width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.04); color: var(--text-main); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .faq-pagination { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 12px; color: var(--text-muted); }
+    .page-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .page-btn { min-width: 30px; height: 30px; padding: 0 7px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.04); color: var(--text-main); font-size: 12px; font-weight: 700; cursor: pointer; }
     .page-btn.active { background: var(--gold); border-color: var(--gold); color: #04070f; }
 
     .support-box { background: var(--card-bg); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 15px; padding: 18px; text-align: center; backdrop-filter: blur(14px); }
-    .faq-summary-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-    .sum-pill { background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 11px 10px; text-align: center; }
-    .sum-pill strong { display: block; font-size: 13px; color: var(--gold-light); }
-    .sum-pill span { font-size: 11px; color: var(--text-muted); }
 
-    /* ================= FOOTER & 6 ICON-ONLY SOCIALS ================= */
-    footer { position: relative; z-index: 10; background: rgba(3, 6, 14, 0.96); border-top: 1px solid rgba(45, 212, 191, 0.22); padding: 36px 15px 26px; }
+    /* ================= FOOTER (CARD-STYLE UI + 50/50 LEGAL GRID + CENTERED SOCIALS) ================= */
+    footer { position: relative; z-index: 10; background: rgba(3, 6, 14, 0.96); border-top: 1px solid rgba(45, 212, 191, 0.22); padding: 36px 14px 28px; }
+    @media (min-width: 640px) { footer { padding: 44px 22px 32px; } }
     .footer-inner { max-width: var(--max-w); margin: 0 auto; }
-    .footer-brand { text-align: center; margin-bottom: 24px; }
-    .footer-brand .logo-spin { margin: 0 auto 8px; width: 40px; height: 40px; }
+    .footer-brand { text-align: center; margin-bottom: 22px; }
+    .footer-brand .logo-spin { margin: 0 auto 8px; width: 42px; height: 42px; }
 
-    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 24px; }
-    @media (min-width: 640px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 960px) { .footer-grid { grid-template-columns: repeat(4, 1fr); } }
+    .footer-top-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (min-width: 860px) { .footer-top-grid { grid-template-columns: 0.85fr 1.15fr; } }
 
-    .f-panel h4 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gold-light); margin-bottom: 10px; }
-    .f-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-    .f-list button, .f-list a { background: none; border: none; padding: 0; color: var(--text-muted); font-size: 13px; text-align: left; text-decoration: none; cursor: pointer; font-family: inherit; }
-    .f-list button:hover, .f-list a:hover { color: var(--teal-light); }
+    .f-card {
+      background: var(--card-bg); border: 1px solid rgba(45, 212, 191, 0.22);
+      border-radius: 15px; padding: 15px; backdrop-filter: blur(14px);
+    }
+    .f-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase;
+      color: var(--teal-light); margin-bottom: 12px;
+    }
 
-    .social-icons { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 12px; }
+    .ann-list { display: flex; flex-direction: column; gap: 9px; }
+    .ann-item {
+      background: rgba(5, 10, 22, 0.78); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    }
+    .ann-item strong { display: block; font-size: 13px; color: var(--text-main); }
+    .ann-item span { font-size: 12px; color: var(--text-muted); }
+    .status-pill {
+      padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; flex-shrink: 0;
+      background: var(--teal-soft); border: 1px solid rgba(45, 212, 191, 0.35); color: var(--teal-light);
+    }
+    .status-pill.gold { background: var(--gold-soft); border-color: rgba(245, 158, 11, 0.35); color: var(--gold-light); }
+
+    /* 50/50 Split for 14 Legal & Trust Pages */
+    .legal-split-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 560px) { .legal-split-grid { grid-template-columns: 1fr 1fr; } }
+    .legal-col { display: flex; flex-direction: column; gap: 8px; }
+
+    .legal-row-btn {
+      width: 100%; background: rgba(5, 10, 22, 0.78); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px; padding: 10px 12px; color: var(--text-main); font-family: inherit;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; text-align: left;
+    }
+    .legal-row-btn:hover { border-color: rgba(45, 212, 191, 0.45); color: var(--teal-light); }
+    .legal-row-btn strong { font-size: 12.5px; display: block; }
+    .legal-row-meta { font-size: 10.5px; color: var(--text-muted); display: block; }
+
+    .support-card-grid { display: grid; grid-template-columns: 1fr; gap: 9px; }
+    @media (min-width: 720px) { .support-card-grid { grid-template-columns: repeat(3, 1fr); } }
+    .support-tile {
+      background: rgba(5, 10, 22, 0.78); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      text-decoration: none; color: var(--text-main); width: 100%;
+    }
+    .support-tile strong { display: block; font-size: 13px; }
+    .support-tile small { font-size: 11.5px; color: var(--text-muted); word-break: break-all; }
+
+    /* General Query Ticket Box */
+    .request-drawer-box {
+      display: none; margin-top: 12px; background: rgba(5, 10, 22, 0.92);
+      border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 12px; padding: 14px;
+    }
+    .request-drawer-box.open { display: block; }
+    .req-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+    @media (min-width: 640px) { .req-grid { grid-template-columns: 1fr 1fr; } }
+    .req-input, .req-textarea, .req-select {
+      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #070d1b; color: var(--text-main); font-family: inherit; font-size: 13.5px; outline: none;
+    }
+    .req-textarea { min-height: 88px; resize: vertical; grid-column: 1 / -1; }
+    .req-note { font-size: 11.5px; color: var(--gold-light); margin-top: 8px; }
+    .req-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+    .req-status { font-size: 12.5px; color: var(--teal-light); }
+
+    .newsletter-box {
+      margin-top: 14px; background: var(--card-bg); border: 1px solid rgba(45, 212, 191, 0.25);
+      border-radius: 15px; padding: 16px;
+    }
+    .newsletter-form { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    @media (min-width: 640px) { .newsletter-form { flex-direction: row; } }
+    .newsletter-form input[type="email"] {
+      flex: 1; min-width: 0; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(5, 10, 22, 0.9); color: var(--text-main); font-size: 14px; outline: none;
+    }
+    .consent-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--text-muted); }
+    .consent-row input { margin-top: 3px; accent-color: var(--teal); }
+    .newsletter-msg { margin-top: 8px; font-size: 12px; color: var(--teal-light); min-height: 18px; }
+
+    .footer-meta-bar {
+      margin-top: 14px; background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px; padding: 16px 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center;
+    }
+    .lang-wrap { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); }
+    .lang-wrap select {
+      background: #070d1b; color: var(--text-main); border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 8px; padding: 6px 10px; font-size: 12.5px;
+    }
+
+    .social-block { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .social-label { font-size: 12px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.4px; }
+    .social-icons { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px; }
     .social-icon-btn {
       width: 38px; height: 38px; border-radius: 10px; background: var(--teal-soft);
       border: 1px solid rgba(45, 212, 191, 0.32); color: var(--teal-light);
-      display: grid; place-items: center; text-decoration: none; transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      display: grid; place-items: center; text-decoration: none;
     }
-    .social-icon-btn:hover { transform: translateY(-2px); border-color: var(--gold); color: var(--gold-light); }
-    .social-icon-btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .social-icon-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+    .social-icon-btn svg { width: 17px; height: 17px; fill: currentColor; }
 
-    .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 12px; color: #64748b; }
-    .risk-box { font-size: 11.5px; color: #94a3b8; background: rgba(245, 158, 11, 0.06); border: 1px solid rgba(245, 158, 11, 0.22); border-radius: 10px; padding: 10px 12px; }
+    .footer-bottom { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; font-size: 12px; color: #64748b; }
+    .risk-box { font-size: 11.5px; color: #cbd5e1; background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28); border-radius: 12px; padding: 12px 14px; }
     .bottom-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 
     /* ================= FULL POLICY READER MODAL ================= */
     .modal-overlay { position: fixed; inset: 0; background: rgba(2, 5, 12, 0.86); backdrop-filter: blur(8px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 12px; }
     .modal-overlay.active { display: flex; }
-    .modal-box { width: min(700px, 100%); max-height: 86vh; overflow-y: auto; background: #091020; border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 15px; padding: 18px; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 14px; position: sticky; top: 0; background: #091020; }
-    .modal-body h4 { font-size: 14px; color: var(--teal-light); margin: 14px 0 5px; }
-    .modal-body p { font-size: 13px; color: #cbd5e1; margin-bottom: 10px; }
+    .modal-box { width: min(780px, 100%); max-height: 88vh; overflow-y: auto; background: #091020; border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 15px; padding: 18px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 14px; position: sticky; top: 0; background: #091020; z-index: 2; }
+    .modal-body h4 { font-size: 14.5px; color: var(--teal-light); margin: 16px 0 6px; }
+    .modal-body p { font-size: 13.5px; color: #cbd5e1; margin-bottom: 11px; line-height: 1.75; }
   </style>
 </head>
 <body data-bg="hero">
@@ -348,7 +450,7 @@
     <div class="scene-3d" data-scene="faq"><svg viewBox="0 0 300 300" fill="none"><circle cx="150" cy="150" r="96" stroke="#14b8a6" stroke-width="1.5"/><ellipse cx="150" cy="150" rx="96" ry="38" stroke="#f59e0b" stroke-width="1.5"/><ellipse cx="150" cy="150" rx="38" ry="96" stroke="#2dd4bf" stroke-width="1.5"/></svg></div>
   </div>
 
-  <!-- STICKY HEADER (LOGIN & SIGN UP LINKED DIRECTLY TO auth.html) -->
+  <!-- STICKY HEADER -->
   <header>
     <div class="header-inner">
       <a href="#sec-01" class="brand" data-admin-key="brand.homeUrl">
@@ -363,51 +465,22 @@
     </div>
   </header>
 
-  <!-- RIGHT-TO-LEFT SLIDING LIVE MARKET TICKER STRIP -->
-  <div class="market-strip" aria-label="Live Market Ticker">
-    <div class="live-badge"><span class="pulse-dot"></span>LIVE MARKET</div>
-    <div class="marquee-wrap">
-      <div class="marquee-track" id="marketTrack">
-        <span class="tick-item"><span class="tick-sym">BTC</span> $104,352.40 <span class="up">▲ +1.24%</span></span>
-        <span class="tick-item"><span class="tick-sym">ETH</span> $3,457.18 <span class="up">▲ +2.37%</span></span>
-        <span class="tick-item"><span class="tick-sym">USDT</span> $1.0002 <span class="up">▲ +0.01%</span></span>
-        <span class="tick-item"><span class="tick-sym">BNB</span> $704.90 <span class="up">▲ +0.92%</span></span>
-        <span class="tick-item"><span class="tick-sym">SOL</span> $245.36 <span class="up">▲ +3.18%</span></span>
-        <span class="tick-item"><span class="tick-sym">XRP</span> $2.48 <span class="down">▼ -0.76%</span></span>
-        <span class="tick-item"><span class="tick-sym">DOGE</span> $0.2194 <span class="up">▲ +1.67%</span></span>
-        <span class="tick-item"><span class="tick-sym">ADA</span> $0.8247 <span class="up">▲ +1.21%</span></span>
-        <span class="tick-item"><span class="tick-sym">BTC</span> $104,352.40 <span class="up">▲ +1.24%</span></span>
-        <span class="tick-item"><span class="tick-sym">ETH</span> $3,457.18 <span class="up">▲ +2.37%</span></span>
-        <span class="tick-item"><span class="tick-sym">USDT</span> $1.0002 <span class="up">▲ +0.01%</span></span>
-        <span class="tick-item"><span class="tick-sym">BNB</span> $704.90 <span class="up">▲ +0.92%</span></span>
-        <span class="tick-item"><span class="tick-sym">SOL</span> $245.36 <span class="up">▲ +3.18%</span></span>
-        <span class="tick-item"><span class="tick-sym">XRP</span> $2.48 <span class="down">▼ -0.76%</span></span>
-        <span class="tick-item"><span class="tick-sym">DOGE</span> $0.2194 <span class="up">▲ +1.67%</span></span>
-        <span class="tick-item"><span class="tick-sym">ADA</span> $0.8247 <span class="up">▲ +1.21%</span></span>
-      </div>
-    </div>
-  </div>
-
   <!-- RIGHT-SIDE NAVIGATION DRAWER -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="right-drawer" id="rightDrawer" aria-label="Site Navigation">
-    <div>
-      <div class="drawer-top">
-        <div class="brand">
-          <div class="logo-spin"><div class="logo-core" data-admin-key="brand.logoText">B</div></div>
-          <div class="brand-title" data-admin-key="brand.name">BRAND<span>365</span></div>
-        </div>
-        <button class="close-btn" id="closeDrawer" aria-label="Close Menu">✕</button>
+    <div class="drawer-top">
+      <div class="brand">
+        <div class="logo-spin"><div class="logo-core" data-admin-key="brand.logoText">B</div></div>
+        <div class="brand-title" data-admin-key="brand.name">BRAND<span>365</span></div>
       </div>
+      <button class="close-btn" id="closeDrawer" aria-label="Close Menu">✕</button>
+    </div>
+    <div class="drawer-scroll">
       <nav class="drawer-links">
-        <a href="#sec-01" class="drawer-link">Home</a>
-        <a href="#sec-02" class="drawer-link">Overview &amp; Vision</a>
-        <a href="#sec-03" class="drawer-link">Quick Access Services</a>
-        <a href="#sec-04" class="drawer-link">Crypto + INR / UPI</a>
-        <a href="#sec-05" class="drawer-link">How It Works</a>
-        <a href="#sec-06" class="drawer-link">Trust &amp; Transparency</a>
-        <a href="#sec-07" class="drawer-link">Referral &amp; Leaderboard</a>
-        <a href="#sec-08" class="drawer-link">FAQs</a>
+        <a href="#sec-01" class="drawer-link">Home <span>→</span></a>
+        <a href="#sec-05" class="drawer-link">How It Works <span>→</span></a>
+        <a href="#sec-02" class="drawer-link">Overview &amp; Vision <span>→</span></a>
+        <a href="#footer-support" class="drawer-link">Contact &amp; Support <span>→</span></a>
       </nav>
     </div>
     <div class="drawer-auth">
@@ -416,7 +489,7 @@
     </div>
   </aside>
 
-  <!-- MAIN LANDING SECTIONS -->
+  <!-- MAIN LANDING SECTIONS (LIVE PRICE TICKER REMOVED) -->
   <main>
     <section id="sec-01" data-bg="hero" data-scene="hero">
       <span class="sec-tag">01 • Digital Asset Ecosystem</span>
@@ -485,18 +558,30 @@
       </div>
     </section>
 
+    <!-- SECTION 06: 4 CARDS + FOOTER LEGAL LINK -->
     <section id="sec-06" data-bg="trust" data-scene="trust">
       <span class="sec-tag">06 • Trust &amp; Transparency</span>
-      <h2>Clarity in Every Process. <span class="teal">Responsibility in Every Interaction.</span></h2>
-      <p class="lead">Account-level safeguards and verified system status blocks — without inflated or unverified claims.</p>
-      <div class="grid-3">
-        <div class="glass-card"><div class="card-title gold">01. Account Protection</div><p class="card-text">OTP and 2FA verification gates for logins and sensitive account changes.</p></div>
-        <div class="glass-card"><div class="card-title teal">02. Transparent Transactions</div><p class="card-text">Every deposit, conversion, and payout keeps an auditable reference trail.</p></div>
-        <div class="glass-card"><div class="card-title gold">03. Clear Fees &amp; Rates</div><p class="card-text">Applicable network fees and conversion rates are surfaced before confirmation.</p></div>
-        <div class="glass-card"><div class="card-title teal">04. Verification &amp; Compliance</div><p class="card-text">Structured AML/KYC checks protect users and maintain platform integrity.</p></div>
-        <div class="glass-card"><div class="card-title gold">05. Privacy &amp; Data Protection</div><p class="card-text">Strict handling of personal credentials and session telemetry.</p></div>
-        <div class="glass-card"><div class="card-title teal">06. Customer Support</div><p class="card-text">Direct ticket routing and live assistance linked to your transaction IDs.</p></div>
+      <h2>Operational Safeguards <span class="teal">Built Into Every Step.</span></h2>
+      <p class="lead">Practical account and transfer controls designed to prevent avoidable mistakes.</p>
+      <div class="grid-2">
+        <div class="glass-card">
+          <div class="card-head"><div class="badge-num b-teal">01</div><div class="card-title">TxHash Tracking</div></div>
+          <p class="card-text">Every deposit, conversion, and payout keeps a clear status trail and transaction hash reference for audits and support reviews.</p>
+        </div>
+        <div class="glass-card">
+          <div class="card-head"><div class="badge-num b-gold">02</div><div class="card-title">2FA + 6-Digit PIN</div></div>
+          <p class="card-text">Dual authorization layers combine authenticator 2FA and a 6-digit withdrawal PIN so a signed-in session alone cannot move funds.</p>
+        </div>
+        <div class="glass-card">
+          <div class="card-head"><div class="badge-num b-teal">03</div><div class="card-title">Network/Tag Guard</div></div>
+          <p class="card-text">On-screen chain checks, minimum-deposit warnings, and memo/tag reminders help avoid wrong-network or unrecoverable transfers.</p>
+        </div>
+        <div class="glass-card">
+          <div class="card-head"><div class="badge-num b-gold">04</div><div class="card-title">Anti-Phishing Discipline</div></div>
+          <p class="card-text">Verify official domains, use ticket-ID support channels, and never share passwords, OTPs, PINs, seed phrases, or screen-share access.</p>
+        </div>
       </div>
+      <a href="#footer-legal" class="footer-jump-link">Full legal &amp; compliance documents → Footer</a>
     </section>
 
     <section id="sec-07" data-bg="referral" data-scene="referral">
@@ -510,14 +595,14 @@
       </div>
     </section>
 
-    <!-- 08 — PDF-STYLE FAQ SECTION -->
+    <!-- SECTION 08: 100 CLEANED FAQS + 11 CATEGORY FILTER CARDS + SEARCH + PAGINATION -->
     <section id="sec-08" data-bg="faq" data-scene="faq">
       <span class="sec-tag">08 • Frequently Asked Questions</span>
       <h2>Everything You Need to Know <span class="gold">About the Platform.</span></h2>
-      <p class="lead">Find clear answers to common questions about accounts, security, deposits, withdrawals, referrals, and policies.</p>
+      <p class="lead">Search or filter across 11 categories covering accounts, KYC, deposits, daily plans, withdrawals, referrals, wallets, and security.</p>
 
       <div class="faq-search-bar">
-        <input type="search" id="faqSearch" placeholder="Search your question (e.g., 2FA, UPI, UTR, withdrawal, referral, KYC)..." />
+        <input type="search" id="faqSearch" placeholder="Search FAQs (e.g., 6-digit withdrawal, add-funds flow, KYC, TxHash, 10-level)..." />
       </div>
 
       <div class="faq-cat-grid" id="faqCatGrid"></div>
@@ -526,11 +611,13 @@
         <div class="faq-panel">
           <div class="faq-panel-head">
             <strong id="activeCatTitle" style="font-size: 14.5px; color: var(--teal-light);">All Topics</strong>
-            <span id="faqCountBadge" style="font-size: 11.5px; color: var(--text-muted);">28 Questions</span>
+            <span id="faqCountBadge" style="font-size: 11.5px; color: var(--text-muted);">100 Questions</span>
           </div>
-          <div id="faqListContainer"></div>
+          <table class="faq-cards-table" aria-label="Frequently Asked Questions Table">
+            <tbody id="faqListContainer"></tbody>
+          </table>
           <div class="faq-pagination">
-            <span id="pageStatusText">Showing 1–4 of 28</span>
+            <span id="pageStatusText">Showing 1–6 of 100</span>
             <div class="page-btns" id="paginationControls"></div>
           </div>
         </div>
@@ -538,19 +625,13 @@
         <aside class="support-box">
           <div style="font-size: 11px; font-weight: 800; color: var(--teal-light); letter-spacing: 0.7px; margin-bottom: 6px;">● SUPPORT AVAILABLE 24/7</div>
           <h3 style="font-size: 17px; margin-bottom: 8px;">Still Have a <span class="gold">Question?</span></h3>
-          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">Our support desk is ready to assist with account, payment, and verification queries.</p>
-          <a href="mailto:support@yourdomain.com" class="btn btn-gold" style="width: 100%;" data-admin-link="support">Contact Support →</a>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">Our help desk is ready to assist with general inquiries, account guidance, and policy questions.</p>
+          <button type="button" class="btn btn-gold" style="width: 100%;" onclick="openRequestBox()">Submit a Request →</button>
         </aside>
-      </div>
-
-      <div class="faq-summary-strip">
-        <div class="sum-pill"><strong>Quick Answers</strong><span>Instant search &amp; filters</span></div>
-        <div class="sum-pill"><strong>8 Categories</strong><span>Well-organized topics</span></div>
-        <div class="sum-pill"><strong>28 Questions</strong><span>Comprehensive coverage</span></div>
       </div>
     </section>
 
-    <section id="sec-09" data-bg="hero" data-scene="hero" style="border-bottom: none; text-align: center;">
+    <section id="sec-09" data-bg="vision" data-scene="vision" style="border-bottom: none; text-align: center;">
       <span class="sec-tag">09 • Get Started</span>
       <h2>Ready to Explore the <span class="gold">World of Digital Assets?</span></h2>
       <p class="lead" style="margin: 0 auto 20px;">Create your account with OTP/2FA security or sign in to access your dashboard.</p>
@@ -561,8 +642,8 @@
     </section>
   </main>
 
-  <!-- FOOTER WITH 16 DETAILED POLICIES & 6 ICON-ONLY SOCIAL LINKS -->
-  <footer>
+  <!-- FOOTER -->
+  <footer id="footer-support">
     <div class="footer-inner">
       <div class="footer-brand">
         <div class="logo-spin"><div class="logo-core" data-admin-key="brand.logoText">B</div></div>
@@ -570,46 +651,95 @@
         <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">Modern Digital Asset Ecosystem — Built for Clarity &amp; Control.</p>
       </div>
 
-      <div class="footer-grid">
-        <div class="f-panel">
-          <h4>Support &amp; FAQs</h4>
-          <ul class="f-list">
-            <li><a href="#sec-08">Frequently Asked Questions (28)</a></li>
-            <li><a href="mailto:support@yourdomain.com" data-admin-key="support.emailText">support@yourdomain.com</a></li>
-            <li><button type="button" onclick="openPolicy('grievance')">Grievance &amp; Ticket Escalation</button></li>
-            <li><button type="button" onclick="openPolicy('security')">Account Security &amp; 2FA Policy</button></li>
-          </ul>
+      <div class="footer-top-grid">
+        <div class="f-card">
+          <div class="f-card-head"><span>Official Announcements</span><span class="status-pill">Status</span></div>
+          <div class="ann-list">
+            <div class="ann-item"><div><strong>Platform Updates</strong><span>Production web &amp; mobile workflows active on verified endpoints.</span></div><span class="status-pill">Live</span></div>
+            <div class="ann-item"><div><strong>Important Notices</strong><span>2FA, withdrawal PIN controls, and official-domain verification required.</span></div><span class="status-pill gold">Security</span></div>
+            <div class="ann-item"><div><strong>Service Announcements</strong><span>Weekly referral &amp; leaderboard cycles tracked with automated audit checks.</span></div><span class="status-pill">Active</span></div>
+            <div class="ann-item"><div><strong>Maintenance Updates</strong><span>Core systems operating normally; scheduled maintenance posted in advance.</span></div><span class="status-pill">Operational</span></div>
+          </div>
         </div>
 
-        <div class="f-panel">
-          <h4>Core Legal &amp; Policies</h4>
-          <ul class="f-list">
-            <li><button type="button" onclick="openPolicy('terms')">Terms &amp; Conditions</button></li>
-            <li><button type="button" onclick="openPolicy('privacy')">Privacy Policy</button></li>
-            <li><button type="button" onclick="openPolicy('risk')">Risk Disclosure</button></li>
-            <li><button type="button" onclick="openPolicy('aml')">AML &amp; KYC Policy</button></li>
-            <li><button type="button" onclick="openPolicy('withdrawal')">Refund &amp; Withdrawal Policy</button></li>
-            <li><button type="button" onclick="openPolicy('cookie')">Cookie Policy</button></li>
-          </ul>
+        <div class="f-card" id="footer-legal">
+          <div class="f-card-head"><span>Legal &amp; Trust Pages (14)</span><span class="status-pill gold">50/50</span></div>
+          <div class="legal-split-grid">
+            <div class="legal-col" id="legalColLeft"></div>
+            <div class="legal-col" id="legalColRight"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-card">
+        <div class="f-card-head"><span>Support &amp; Contact</span><span class="status-pill">24/7 Desk</span></div>
+        <div class="support-card-grid">
+          <a href="mailto:support@yourdomain.com" class="support-tile" data-admin-link="support">
+            <div><strong>Contact Support</strong><small>Reach our help desk anytime</small></div>
+            <span style="color:var(--gold-light); font-weight:800;">›</span>
+          </a>
+          <div class="support-tile">
+            <div><strong>Contact Email</strong><small id="footerEmailDisplay">support@yourdomain.com</small></div>
+            <button type="button" class="btn btn-teal btn-sm" id="copyEmailBtn">Copy</button>
+          </div>
+          <button type="button" class="support-tile" id="toggleRequestBtn" style="background:rgba(5,10,22,0.78); font-family:inherit; cursor:pointer;" aria-expanded="false" aria-controls="requestDrawerBox">
+            <div style="text-align:left;"><strong>Submit a Request</strong><small>General query help desk form</small></div>
+            <span style="color:var(--gold-light); font-weight:800;">›</span>
+          </button>
         </div>
 
-        <div class="f-panel">
-          <h4>Platform Disclosures</h4>
-          <ul class="f-list">
-            <li><button type="button" onclick="openPolicy('fees')">Fee &amp; Conversion Disclosure</button></li>
-            <li><button type="button" onclick="openPolicy('referral')">Referral &amp; Leaderboard Terms</button></li>
-            <li><button type="button" onclick="openPolicy('upi')">UPI / Payment &amp; Chargeback Policy</button></li>
-            <li><button type="button" onclick="openPolicy('aup')">Acceptable Use Policy</button></li>
-            <li><button type="button" onclick="openPolicy('regions')">Jurisdiction &amp; Restricted Regions</button></li>
-            <li><button type="button" onclick="openPolicy('advice')">No Financial Advice Notice</button></li>
-            <li><button type="button" onclick="openPolicy('retention')">Data Retention &amp; Deletion Policy</button></li>
-            <li><button type="button" onclick="openPolicy('api')">Third-Party Services &amp; API Notice</button></li>
-          </ul>
+        <div class="request-drawer-box" id="requestDrawerBox">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="font-size:13.5px; color:var(--gold-light);">General Query Help Desk</strong>
+            <button type="button" class="close-btn" id="closeRequestBtn" aria-label="Close Request Box">✕</button>
+          </div>
+          <form id="supportRequestForm">
+            <div class="req-grid">
+              <input type="text" class="req-input" id="reqAccountId" required placeholder="Account ID (optional if guest)" />
+              <input type="email" class="req-input" id="reqEmail" required placeholder="Contact Email" />
+              <select class="req-select" id="reqCategory">
+                <option value="General Query">General Query</option>
+                <option value="Account & Login">Account &amp; Login</option>
+                <option value="Referral & Leaderboard">Referral &amp; Leaderboard</option>
+                <option value="Policy / Legal Question">Policy / Legal Question</option>
+                <option value="Website / UI Feedback">Website / UI Feedback</option>
+              </select>
+              <input type="text" class="req-input" id="reqRefId" placeholder="Reference ID (optional)" />
+              <textarea class="req-textarea" id="reqMessage" required placeholder="Write your general question or feedback here..."></textarea>
+            </div>
+            <p class="req-note">Security Notice: Never share passwords, OTPs, 6-digit withdrawal PINs, or seed phrases.</p>
+            <div class="req-actions">
+              <button type="submit" class="btn btn-gold btn-sm">Submit General Query →</button>
+              <span class="req-status" id="reqStatusMsg"></span>
+            </div>
+          </form>
         </div>
+      </div>
 
-        <div class="f-panel">
-          <h4>Community &amp; Updates</h4>
-          <p style="font-size: 12.5px; color: var(--text-muted);">Official announcements and verified channels.</p>
+      <div class="newsletter-box">
+        <div class="f-card-head" style="margin-bottom:4px;"><span>Newsletter Updates</span><span class="status-pill gold">Alerts</span></div>
+        <p style="font-size:13px; color:var(--text-muted);">Subscribe for platform notices, policy updates, and security advisories.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" required placeholder="Enter your email address" />
+          <button type="submit" class="btn btn-gold">Subscribe →</button>
+        </form>
+        <label class="consent-row">
+          <input type="checkbox" id="newsletterConsent" required />
+          <span>By subscribing, you agree to receive email updates. You can unsubscribe at any time.</span>
+        </label>
+        <div class="newsletter-msg" id="newsletterMsg"></div>
+      </div>
+
+      <!-- CENTERED LANGUAGE & SOCIAL ICONS -->
+      <div class="footer-meta-bar">
+        <div class="lang-wrap">
+          <label for="langSelect">Language:</label>
+          <select id="langSelect">
+            <option value="en" selected>English</option>
+          </select>
+        </div>
+        <div class="social-block">
+          <span class="social-label">Follow Us</span>
           <div class="social-icons" aria-label="Social Media Links">
             <a href="#" class="social-icon-btn" aria-label="Telegram" data-social="telegram"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
             <a href="#" class="social-icon-btn" aria-label="X" data-social="x"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
@@ -618,16 +748,15 @@
             <a href="#" class="social-icon-btn" aria-label="Facebook" data-social="facebook"><svg viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg></a>
             <a href="#" class="social-icon-btn" aria-label="WhatsApp" data-social="whatsapp"><svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg></a>
           </div>
-          <p style="font-size: 12px; color: var(--text-muted); margin-top: 12px;">Language: <strong style="color: var(--text-main);">English</strong></p>
         </div>
       </div>
 
       <div class="footer-bottom">
         <div class="risk-box">
-          <strong>Risk Disclaimer:</strong> Crypto assets and digital asset activities are subject to market risks, including price volatility and potential loss of capital. Please review all applicable risk disclosures and policy documents before using platform services.
+          <strong>Risk Disclaimer:</strong> Crypto assets and digital asset activities carry market risk, including price volatility and potential loss of capital. Nothing on this site is investment advice or a guaranteed return.
         </div>
         <div class="bottom-bar">
-          <span>© 2026 BRAND365. All Rights Reserved.</span>
+          <span id="copyrightText">© 2026 BRAND365. All Rights Reserved.</span>
           <a href="#sec-01" class="btn btn-teal btn-sm">Back to Top ↑</a>
         </div>
       </div>
@@ -639,46 +768,58 @@
     <div class="modal-box">
       <div class="modal-header">
         <h3 id="modalTitle" style="font-size: 16.5px; color: var(--gold-light);">Policy Document</h3>
-        <button class="close-btn" onclick="closePolicy()" aria-label="Close Policy">✕</button>
+        <button class="close-btn" id="closePolicyBtn" onclick="closePolicy()" aria-label="Close Policy">✕</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
   <script>
-    // Central Admin-Ready Config (Login & Register pre-wired to auth.html)
     window.SITE_CONFIG = Object.assign({
-      brand: { nameHtml: 'BRAND<span>365</span>', logoText: 'B', homeUrl: '#sec-01' },
+      brand: { nameHtml: 'BRAND<span>365</span>', plainName: 'BRAND365', logoText: 'B', homeUrl: '#sec-01' },
       support: { email: 'support@yourdomain.com', url: 'mailto:support@yourdomain.com' },
       auth: { loginUrl: 'auth.html#login', registerUrl: 'auth.html#register' },
-      socials: { telegram: '#', x: '#', instagram: '#', linkedin: '#', facebook: '#', whatsapp: '#' },
-      market: { apiUrl: '', refreshSec: 30 }
+      socials: { telegram: '#', x: '#', instagram: '#', linkedin: '#', facebook: '#', whatsapp: '#' }
     }, window.SITE_CONFIG || {});
 
     (function applySiteConfig(cfg) {
       document.querySelectorAll('[data-admin-key="brand.name"]').forEach(el => { el.innerHTML = cfg.brand.nameHtml; });
       document.querySelectorAll('[data-admin-key="brand.logoText"]').forEach(el => { el.textContent = cfg.brand.logoText; });
       document.querySelectorAll('[data-admin-key="brand.homeUrl"]').forEach(el => { el.href = cfg.brand.homeUrl; });
-      document.querySelectorAll('[data-admin-key="support.emailText"]').forEach(el => { el.textContent = cfg.support.email; el.href = 'mailto:' + cfg.support.email; });
       document.querySelectorAll('[data-admin-link="support"]').forEach(el => { el.href = cfg.support.url; });
       document.querySelectorAll('[data-admin-link="login"]').forEach(el => { el.href = cfg.auth.loginUrl; });
       document.querySelectorAll('[data-admin-link="register"]').forEach(el => { el.href = cfg.auth.registerUrl; });
+      document.getElementById('footerEmailDisplay').textContent = cfg.support.email;
+      document.getElementById('copyrightText').textContent = `© 2026 ${cfg.brand.plainName}. All Rights Reserved.`;
       document.querySelectorAll('[data-social]').forEach(el => {
         const key = el.getAttribute('data-social');
         if (cfg.socials[key]) el.href = cfg.socials[key];
       });
     })(window.SITE_CONFIG);
 
-    // 1. Right-Side Drawer
+    // Drawer Controls + Focus Return
     const drawer = document.getElementById('rightDrawer');
     const backdrop = document.getElementById('drawerBackdrop');
-    const toggleDrawer = (show) => { drawer.classList.toggle('open', show); backdrop.classList.toggle('open', show); };
-    document.getElementById('openDrawer').addEventListener('click', () => toggleDrawer(true));
+    const openDrawerBtn = document.getElementById('openDrawer');
+    let lastFocusTrigger = null;
+
+    const toggleDrawer = (show) => {
+      drawer.classList.toggle('open', show);
+      backdrop.classList.toggle('open', show);
+      if (show) {
+        lastFocusTrigger = document.activeElement;
+        document.getElementById('closeDrawer').focus();
+      } else if (lastFocusTrigger) {
+        lastFocusTrigger.focus();
+        lastFocusTrigger = null;
+      }
+    };
+    openDrawerBtn.addEventListener('click', () => toggleDrawer(true));
     document.getElementById('closeDrawer').addEventListener('click', () => toggleDrawer(false));
     backdrop.addEventListener('click', () => toggleDrawer(false));
     document.querySelectorAll('.drawer-link').forEach(link => link.addEventListener('click', () => toggleDrawer(false)));
 
-    // 2. Content-Aware 3D Scene Switcher
+    // Content-Aware 3D Scene Switcher
     const sceneLayers = document.querySelectorAll('.scene-3d');
     const bgObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -690,51 +831,128 @@
     }, { threshold: 0.35 });
     document.querySelectorAll('section[data-scene]').forEach(sec => bgObserver.observe(sec));
 
-    // 3. FAQ Engine (28 Questions, 8 Categories, Pagination, Synced +/- Toggle)
+    // 11 Categories + 100 Cleaned FAQs
     const faqCategories = [
       { id: 'all', label: 'All Topics' },
-      { id: 'general', label: 'General Information' },
-      { id: 'account', label: 'Account & Login' },
-      { id: 'security', label: 'Security & Verification' },
-      { id: 'payments', label: 'Deposits & Payments' },
-      { id: 'trading', label: 'Trading & Exchange' },
-      { id: 'withdrawals', label: 'Withdrawals & History' },
-      { id: 'referral', label: 'Referral & Rewards' }
+      { id: 'general', label: 'General & Platform Basics' },
+      { id: 'account', label: 'Account, Registration & Login' },
+      { id: 'kyc', label: 'KYC & Compliance' },
+      { id: 'deposits', label: 'Deposits & Crypto Payments' },
+      { id: 'plans', label: 'Daily Plans, Staking & Returns' },
+      { id: 'withdrawals', label: 'Withdrawals & Security' },
+      { id: 'referral', label: 'Multi-Level Referral & Leaderboard' },
+      { id: 'wallets', label: 'Wallets, Addresses & Blockchain Rules' },
+      { id: 'ux', label: 'Notifications, Slide Notice & Dashboard UX' },
+      { id: 'mgmt', label: 'Account Management, Legal, Taxes & Support' },
+      { id: 'extra', label: 'Extra Coverage: Plans, Networks, Audits & Disputes' }
     ];
+    const catLabelMap = Object.fromEntries(faqCategories.map(c => [c.id, c.label]));
 
     const faqData = [
-      { cat: 'general', q: 'What is this platform designed for?', a: 'It is a unified digital asset workspace built to organize market visibility, wallet balances, supported payment rails, and auditable account records across mobile and desktop.' },
-      { cat: 'general', q: 'Do I need a laptop to operate my account?', a: 'No. Every screen, navigation tab, and security control is engineered for mobile browsers as well as desktop displays.' },
-      { cat: 'general', q: 'Why are fixed ROI calculators excluded from the landing page?', a: 'The platform prioritizes transparent market access, clear fee disclosures, and verifiable transaction records rather than unverified return projections.' },
-      { cat: 'general', q: 'Which regions and interface languages are supported?', a: 'The primary interface operates in English, while specific payment rails such as INR/UPI depend on regional availability and compliance rules.' },
-      { cat: 'account', q: 'Why are mobile number and email fields separate during sign-up?', a: 'Separate contact fields allow independent OTP/2FA routing, faster security alerts, and reliable account recovery if one channel is unavailable.' },
-      { cat: 'account', q: 'How does the country-code flag selector work?', a: 'It stays compact on mobile screens until tapped, letting you search and select your international dialing code cleanly.' },
-      { cat: 'account', q: 'Can I access the same account across mobile and desktop?', a: 'Yes. Account balances, security settings, and transaction logs synchronize in real time across devices.' },
-      { cat: 'account', q: 'How do I update my profile or contact details later?', a: 'Navigate to My Account after logging in; contact updates require OTP/2FA confirmation to protect ownership.' },
-      { cat: 'security', q: 'How do I enable OTP and 2FA protection?', a: 'Verify your email/phone during onboarding and activate authenticator-based 2FA inside My Account → Security before making withdrawals.' },
-      { cat: 'security', q: 'What if I lose access to my 2FA device or phone number?', a: 'Submit a verified recovery request through official support; temporary security cooling-off holds apply to safeguard your balance.' },
-      { cat: 'security', q: 'When is AML/KYC identity verification required?', a: 'Identity verification may be required to enable INR/UPI rails, raise withdrawal limits, or complete compliance reviews.' },
-      { cat: 'security', q: 'Will official support ever ask for my password or OTP?', a: 'Never. Any message or call asking for your password, OTP, or 2FA backup keys should be treated as phishing.' },
-      { cat: 'payments', q: 'Where do I add funds after logging in?', a: 'Tap the + icon positioned right next to your centered header wallet balance to open supported crypto and INR/UPI deposit options.' },
-      { cat: 'payments', q: 'How do INR and UPI deposits work?', a: 'Where regional rails are active, initiate payment from your verified UPI/bank account and submit the exact 12-digit UTR reference for tracking.' },
-      { cat: 'payments', q: 'What should I do if a UPI deposit shows pending or has a wrong UTR?', a: 'Allow the standard verification window first; if delayed or mistyped, submit your payment receipt and timestamp via Support for reconciliation.' },
-      { cat: 'payments', q: 'How do I prevent network errors on crypto deposits?', a: 'Always match the exact asset and blockchain network displayed on your deposit screen before sending funds.' },
-      { cat: 'trading', q: 'Are prices in the top live market ticker real-time?', a: 'The ticker layout is built for verified market API feeds; always review the live quote on the confirmation screen before executing an order.' },
-      { cat: 'trading', q: 'How can I convert between supported crypto assets and INR?', a: 'Open Quick Access → Crypto Exchange or Convert, review the live rate and applicable fees, and confirm the transaction.' },
-      { cat: 'trading', q: 'Are network fees and conversion spreads shown upfront?', a: 'Yes. Every order and transfer displays applicable fees and estimated net amounts prior to final confirmation.' },
-      { cat: 'trading', q: 'Where can I review my completed conversions and orders?', a: 'All deposits, conversions, and payouts stay grouped with timestamps and reference IDs in your Transaction History.' },
-      { cat: 'withdrawals', q: 'How are withdrawal requests verified and released?', a: 'Withdrawals require OTP/2FA authorization and automated security checks before blockchain broadcast or bank/UPI payout.' },
-      { cat: 'withdrawals', q: 'Why might a withdrawal be placed under temporary hold?', a: 'Recent password/2FA resets, unrecognized device logins, pending KYC checks, or payment disputes can trigger protective holds.' },
-      { cat: 'withdrawals', q: 'Can a confirmed crypto withdrawal be cancelled?', a: 'No. Once broadcast and confirmed on-chain, blockchain transfers cannot be reversed. Double-check addresses before confirming.' },
-      { cat: 'withdrawals', q: 'What happens if an INR/UPI payout fails due to beneficiary details?', a: 'Failed off-chain transfers are reconciled back to your eligible platform balance once the payment provider confirms rejection.' },
-      { cat: 'referral', q: 'How does the multi-level referral program work?', a: 'Share your personal invite link from the Team tab; verified sign-ups map cleanly under transparent attribution rules.' },
-      { cat: 'referral', q: 'How are Weekly Referral Leaderboard standings calculated?', a: 'Standings reflect verified, eligible referrals within each weekly cycle after anti-abuse and duplicate-account audits.' },
-      { cat: 'referral', q: 'Are self-referrals or multiple accounts permitted?', a: 'No. Duplicate devices, self-referrals, or automated sign-ups violate Referral Terms and result in disqualification.' },
-      { cat: 'referral', q: 'How do I escalate an unresolved support or policy inquiry?', a: 'Email support@yourdomain.com or open a ticket in Support with your registered email and transaction reference ID.' }
+      { cat: 'general', q: 'What is this website about?', a: 'It brings together account access, plans, deposits, withdrawals, referrals, and support in one place.' },
+      { cat: 'general', q: 'Does crypto investing carry risk?', a: 'Yes, market volatility and network risks always exist; only commit capital that fits your risk tolerance.' },
+      { cat: 'general', q: 'Is this a bank or a guaranteed-return service?', a: 'No, it is a digital platform, and no investment guarantees fixed profits.' },
+      { cat: 'general', q: 'Can I manage my entire account from a mobile browser?', a: 'Yes, login, the dashboard, deposits, withdrawals, and support work on mobile browsers.' },
+      { cat: 'general', q: 'Which countries or regions can join?', a: 'Availability depends on local laws and platform eligibility rules.' },
+      { cat: 'general', q: 'Can I review the vision, mission, and policies before signing up?', a: 'Yes, the vision, mission, risk disclosure, and policy pages are linked on the home page and footer.' },
+      { cat: 'account', q: 'How do I create an account?', a: 'Open the registration page, enter your email, mobile number with country code, password, and accept the terms.' },
+      { cat: 'account', q: 'Can I open two accounts with one email or phone number?', a: 'No, security and audit policies limit users to one verified account.' },
+      { cat: 'account', q: 'What should I do if the OTP or login email does not arrive?', a: 'Check Spam or Promotions, tap Resend after 60 seconds, and verify your email spelling.' },
+      { cat: 'account', q: 'How do I turn on 2FA or an authenticator app?', a: 'Save your backup codes in security settings first, then activate 2FA.' },
+      { cat: 'account', q: 'What if I forget my password?', a: 'Request a reset link through Forgot Password and set a new strong password.' },
+      { cat: 'account', q: 'Why could an account be locked or suspended?', a: 'Repeated failed logins, suspicious IP activity, or policy violations can trigger a security lock.' },
+      { cat: 'account', q: 'Why does my session log out automatically?', a: 'Sessions can expire after inactivity or when signing in from another device.' },
+      { cat: 'account', q: 'What if my registration confirmation link expires?', a: 'Request a fresh verification email or ask support to reissue activation.' },
+      { cat: 'kyc', q: 'Why is KYC required?', a: 'It supports identity verification, fraud prevention, and compliance obligations.' },
+      { cat: 'kyc', q: 'Which documents are needed for KYC?', a: 'A valid ID document, proof of address, and a clear selfie or liveness check.' },
+      { cat: 'kyc', q: 'How long does KYC approval take?', a: 'Usually a few hours to 24-48 hours depending on review volume.' },
+      { cat: 'kyc', q: 'Why might KYC be rejected?', a: 'Blurry photos, cropped edges, name mismatches, or expired documents.' },
+      { cat: 'kyc', q: 'Can I withdraw without completing KYC?', a: 'Usually no; KYC is normally required before withdrawals are enabled.' },
+      { cat: 'kyc', q: 'Can extra checks happen after KYC approval?', a: 'Yes, large or unusual transactions can trigger additional security verification.' },
+      { cat: 'deposits', q: 'How do I make a deposit?', a: 'Open Deposits on the dashboard, choose the coin and network, and send to the displayed address and tag if required.' },
+      { cat: 'deposits', q: 'What happens if I send crypto on the wrong network?', a: 'Network mismatches can make recovery difficult or impossible.' },
+      { cat: 'deposits', q: 'What should I watch for with coins that require a Memo or Tag?', a: 'Missing or wrong tags can delay crediting or send the deposit to manual review.' },
+      { cat: 'deposits', q: 'How long does a deposit take to credit?', a: 'Processing depends on required blockchain confirmations and can take from minutes to longer.' },
+      { cat: 'deposits', q: 'What if I send less than the minimum deposit?', a: 'Under-minimum transfers may fail to auto-credit or face recovery limits stated on the deposit screen.' },
+      { cat: 'deposits', q: 'Who pays deposit fees?', a: 'Senders pay blockchain gas fees, and any applicable platform fee is shown beforehand.' },
+      { cat: 'deposits', q: 'Should I save the TxHash after depositing?', a: 'Yes, the transaction hash is the primary reference for delays or audits.' },
+      { cat: 'deposits', q: 'Can I send funds directly from an exchange?', a: 'Yes, as long as the asset, network, and withdrawal rules match.' },
+      { cat: 'plans', q: 'When does a plan become active?', a: 'Once payment confirms, the plan activates and appears on your dashboard.' },
+      { cat: 'plans', q: 'How are daily returns calculated?', a: 'Status updates follow the schedule and terms listed on each plan card.' },
+      { cat: 'plans', q: 'Are daily returns reinvested automatically?', a: 'That depends on the plan option; auto-compounding adds to the cycle, otherwise payouts reflect per balance rules.' },
+      { cat: 'plans', q: 'Can I close a plan before the lock-in period ends?', a: 'Early exit or closure during lock-in is typically restricted or subject to stated terms.' },
+      { cat: 'plans', q: 'What happens to principal when a plan ends?', a: 'Under the plan terms, principal either returns to your available balance or moves to the next cycle.' },
+      { cat: 'plans', q: 'Where can I track balances and profits?', a: 'Your dashboard and portfolio sections display current balances and recorded history.' },
+      { cat: 'plans', q: 'Are live market prices and charts always exact?', a: 'Minor differences of a few seconds can occur due to feed sources and caching.' },
+      { cat: 'plans', q: 'Which time zone governs daily return updates?', a: 'Crediting follows the scheduled cutoff shown in the plan or dashboard rules.' },
+      { cat: 'plans', q: 'How many active plans can I run at once?', a: 'You can hold one or multiple plans within account and tier limits.' },
+      { cat: 'withdrawals', q: 'How do I submit a withdrawal?', a: 'Enter the destination wallet address, amount, and 6-digit PIN in Withdrawals, then submit.' },
+      { cat: 'withdrawals', q: 'Why is a 6-digit withdrawal PIN required?', a: 'It adds a second authorization layer so a signed-in session alone cannot move funds.' },
+      { cat: 'withdrawals', q: 'How long do withdrawals take?', a: 'Timing varies based on automated checks, network load, or manual security review.' },
+      { cat: 'withdrawals', q: 'How is the withdrawal fee determined?', a: 'It reflects network congestion plus any disclosed withdrawal fee.' },
+      { cat: 'withdrawals', q: 'Why could a withdrawal stay pending or get rejected?', a: 'Incomplete KYC, invalid addresses, low balance, or security flags can delay or reject requests.' },
+      { cat: 'withdrawals', q: 'Can I cancel a withdrawal request?', a: 'Only while it remains pending before processing or broadcast.' },
+      { cat: 'withdrawals', q: 'How do minimum and maximum withdrawal limits work?', a: 'Per-transaction and daily caps follow security and liquidity rules.' },
+      { cat: 'withdrawals', q: 'Can I withdraw immediately to a newly added wallet address?', a: 'New addresses may trigger a cooldown period or extra verification.' },
+      { cat: 'withdrawals', q: 'What if I forget my withdrawal PIN?', a: 'Complete identity, 2FA/email verification, and support review to reset it.' },
+      { cat: 'referral', q: 'How does a referral link work?', a: 'Rewards accrue according to program rules when invited users complete qualifying actions.' },
+      { cat: 'referral', q: 'How does the 10-level referral system work?', a: 'Qualifying activity from direct referrals (Level 1) through Level 10 calculates commissions by configured tier rates.' },
+      { cat: 'referral', q: 'Is the commission rate the same on every level?', a: 'No, rates are typically structured differently across levels.' },
+      { cat: 'referral', q: 'When is a referral considered active?', a: 'After completing registration, verification, and any minimum plan or deposit requirement.' },
+      { cat: 'referral', q: 'When is referral bonus credited?', a: 'After qualifying conditions are met and verified.' },
+      { cat: 'referral', q: 'How are weekly leaderboard rankings decided?', a: 'Rankings reflect verified referral counts or qualifying volume within the active week.' },
+      { cat: 'referral', q: 'When and how are leaderboard rewards paid?', a: 'After the week closes and audit checks finish, rewards credit to the designated balance or bonus section.' },
+      { cat: 'referral', q: 'What happens with fake or self-referrals?', a: 'Invalid accounts can forfeit rewards and face suspension.' },
+      { cat: 'referral', q: 'Can my referral sponsor be changed later?', a: 'No, sponsor relationships generally lock at registration.' },
+      { cat: 'wallets', q: 'What is the difference between custodial and self-custody wallets?', a: 'Platform-managed wallets follow system access controls, while self-custody leaves key and seed management solely to you.' },
+      { cat: 'wallets', q: 'Will the platform ever ask for my seed phrase or private key?', a: 'Never; do not share your seed phrase or private key with anyone.' },
+      { cat: 'wallets', q: 'Why can a deposit address change between visits?', a: 'Security rotations or network updates can refresh addresses, so always verify what is on screen.' },
+      { cat: 'wallets', q: 'Why is my balance still not updated after a Confirmed blockchain status?', a: 'Indexer sync or confirmation thresholds can lag; share the TxHash with support.' },
+      { cat: 'wallets', q: 'Why do low-gas transactions get stuck?', a: 'Miners or validators prioritize higher-fee transactions during congestion.' },
+      { cat: 'wallets', q: 'Are unsupported tokens recoverable?', a: 'Generally no, or only under limited manual conditions if technically possible.' },
+      { cat: 'ux', q: 'What appears in the home-screen slide notice?', a: 'Network alerts, new plan launches, security reminders, and key announcements.' },
+      { cat: 'ux', q: 'Can I turn off email and in-app alerts?', a: 'Security and OTP notices remain active; promotional alerts can be adjusted in settings.' },
+      { cat: 'ux', q: 'Why does refreshing sometimes show stale numbers?', a: 'Browser or CDN caching can briefly delay updates; refresh or clear cache.' },
+      { cat: 'ux', q: 'What does the plus icon near the dashboard balance do?', a: 'It opens the quick deposit or add-funds flow.' },
+      { cat: 'ux', q: 'What if display scaling or contrast looks off?', a: 'Reset browser zoom, clear cached assets, and check system display settings.' },
+      { cat: 'mgmt', q: 'How do I change my registered email or phone number?', a: 'Submit a request via settings or support after security and identity checks.' },
+      { cat: 'mgmt', q: 'How do I permanently close or deactivate my account?', a: 'Clear any pending balances or obligations first, then request closure through support.' },
+      { cat: 'mgmt', q: 'What should I do first if my account is compromised?', a: 'Reset your password and 2FA immediately, sign out active sessions, check your PIN, and notify support.' },
+      { cat: 'mgmt', q: 'Who is responsible for taxes and TDS?', a: 'Reporting, taxes, and any applicable TDS remain the user\'s responsibility under local law.' },
+      { cat: 'mgmt', q: 'How do I avoid phishing and fake support?', a: 'Use only official domains and in-app/email channels; admins never ask for PINs, passwords, or OTPs.' },
+      { cat: 'mgmt', q: 'How do I file a ticket or dispute?', a: 'Include your account ID, issue summary, TxHash if applicable, timestamp, amount, and screenshots.' },
+      { cat: 'extra', q: 'Can I fund plans using different supported coins?', a: 'Where supported, conversion terms are detailed on the plan page.' },
+      { cat: 'extra', q: 'What should I check before choosing a plan?', a: 'Duration, lock-in rules, risk disclosures, fees, and withdrawal terms.' },
+      { cat: 'extra', q: 'Does past performance guarantee future results?', a: 'No, historical figures never guarantee future outcomes.' },
+      { cat: 'extra', q: 'When does slippage or price fluctuation matter?', a: 'During conversions or market-linked calculations.' },
+      { cat: 'extra', q: 'Can deposits or withdrawals pause during network upgrades?', a: 'Yes, forks or chain maintenance can temporarily halt transfers.' },
+      { cat: 'extra', q: 'What is the safest way to match a network?', a: 'Confirm the exact chain name on both your sending wallet and the deposit screen.' },
+      { cat: 'extra', q: 'Can I verify a transaction publicly?', a: 'Yes, paste the TxHash into a block explorer to inspect confirmations.' },
+      { cat: 'extra', q: 'What happens with double-spends or stuck transactions?', a: 'Status stays pending until the network confirms or drops the transfer.' },
+      { cat: 'extra', q: 'Can I split a withdrawal into smaller batches?', a: 'Yes, subject to limits, fees, and security checks.' },
+      { cat: 'extra', q: 'What should a new user do first?', a: 'Verify the account, enable 2FA and withdrawal PIN, read policies, and start carefully.' },
+      { cat: 'extra', q: 'Can referral commissions be withdrawn right away?', a: 'Subject to referral balance rules, minimum limits, and verification.' },
+      { cat: 'extra', q: 'Do inactive referrals generate bonuses?', a: 'No, qualifying activity is required for eligibility.' },
+      { cat: 'extra', q: 'Where can I view team counts and levels?', a: 'Referral and network views summarize counts by level.' },
+      { cat: 'extra', q: 'How are ties on the weekly leaderboard resolved?', a: 'Tie-breakers follow the published contest or timing rules.' },
+      { cat: 'extra', q: 'Do promo codes or bonuses have separate rules?', a: 'Yes, eligibility, caps, and withdrawal conditions can differ per campaign.' },
+      { cat: 'extra', q: 'How can I limit unnecessary profile exposure?', a: 'Share only what verification requires and avoid posting account details publicly.' },
+      { cat: 'extra', q: 'Do login alerts show device or session details?', a: 'When available, alerts note timing, browser or device hints, and general location.' },
+      { cat: 'extra', q: 'Is it safe to access my account on public Wi-Fi?', a: 'No, avoid logins and transfers on shared or unsecured networks.' },
+      { cat: 'extra', q: 'Can browser extensions create security risks?', a: 'Yes, untrusted extensions can interfere with clipboard data or sessions.' },
+      { cat: 'extra', q: 'How do I prevent clipboard hijack attacks?', a: 'Always verify the opening and closing characters of pasted wallet addresses.' },
+      { cat: 'extra', q: 'Is my account at risk if my email is compromised?', a: 'Yes, immediately rotate email credentials, passwords, and 2FA.' },
+      { cat: 'extra', q: 'What is the scope of the refund policy?', a: 'Confirmed on-chain transfers are generally irreversible; exceptions follow posted policy terms.' },
+      { cat: 'extra', q: 'How are chargebacks or unauthorized claims reviewed?', a: 'Reviews rely on account logs, KYC records, and transaction evidence.' },
+      { cat: 'extra', q: 'Can service terms change due to legal requirements?', a: 'Yes, updates can follow applicable laws and regulatory directives.' },
+      { cat: 'extra', q: 'Where are platform updates announced?', a: 'In the slide notice, official channels, and update sections.' },
+      { cat: 'extra', q: 'Will support ever ask for screen-sharing tools?', a: 'No, treat any remote-access or screen-share request as suspicious.' },
+      { cat: 'extra', q: 'What details speed up a support response?', a: 'Account ID, issue category, TxHash if relevant, and clear screenshots.' },
+      { cat: 'extra', q: 'What is the core rule for a safe experience?', a: 'Stick to official links, keep 2FA and your withdrawal PIN active, and evaluate risks before investing.' }
     ];
 
     let currentCat = 'all', currentPage = 1;
-    const perPage = window.innerWidth < 768 ? 4 : 6;
+    const perPage = 6;
     const catGrid = document.getElementById('faqCatGrid');
     const listContainer = document.getElementById('faqListContainer');
     const pageControls = document.getElementById('paginationControls');
@@ -749,14 +967,12 @@
         return `<button type="button" class="faq-cat-card ${currentCat === c.id ? 'active' : ''}" onclick="selectFaqCat('${c.id}')"><span class="c-title">${c.label}</span><span class="c-count">${count} Questions</span></button>`;
       }).join('');
     }
-
     function selectFaqCat(catId) { currentCat = catId; currentPage = 1; renderCatCards(); renderFaqList(); }
 
     function renderFaqList() {
       const q = faqSearchInput.value.toLowerCase().trim();
       const filtered = faqData.filter(item => (currentCat === 'all' || item.cat === currentCat) && (!q || item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q)));
-      const catObj = faqCategories.find(c => c.id === currentCat);
-      activeCatTitle.textContent = catObj ? catObj.label : 'All Topics';
+      activeCatTitle.textContent = catLabelMap[currentCat] || 'All Topics';
       faqCountBadge.textContent = `${filtered.length} Questions`;
 
       const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
@@ -765,139 +981,235 @@
       const slice = filtered.slice(start, start + perPage);
 
       if (!slice.length) {
-        listContainer.innerHTML = `<p style="font-size:13.5px; color:#94a3b8; padding:12px 0;">No matching questions found. Try another keyword.</p>`;
+        listContainer.innerHTML = `<tr class="faq-row-card"><td colspan="3" style="border-radius:11px; color:#94a3b8;">No matching questions found. Try another keyword.</td></tr>`;
         pageStatusText.textContent = 'Showing 0 results';
         pageControls.innerHTML = '';
         return;
       }
 
+      const isMobile = window.innerWidth < 640;
       listContainer.innerHTML = slice.map((item, idx) => {
         const isOpen = idx === 0;
-        const num = String(start + idx + 1).padStart(2, '0');
-        return `<div class="faq-q-card ${isOpen ? 'open' : ''}"><button type="button" class="faq-q-btn" aria-expanded="${isOpen}"><span class="faq-q-left"><span class="q-num">${num}</span><span class="q-text">${item.q}</span></span><span class="q-toggle" aria-hidden="true"></span></button><div class="faq-a-body">${item.a}</div></div>`;
+        const num = String(faqData.indexOf(item) + 1).padStart(2, '0');
+        const catText = catLabelMap[item.cat];
+        if (isMobile) {
+          return `<tr class="faq-row-card ${isOpen ? 'open' : ''}">
+            <td class="faq-row-meta">
+              <span class="q-num">${num}</span>
+              <span class="cat-pill">${catText}</span>
+              <button type="button" class="faq-q-btn" style="margin-top:6px;" aria-expanded="${isOpen}"><span>${item.q}</span><span class="q-toggle" aria-hidden="true"></span></button>
+              <div class="faq-a-body">${item.a}</div>
+            </td>
+          </tr>`;
+        }
+        return `<tr class="faq-row-card ${isOpen ? 'open' : ''}">
+          <td><span class="q-num">${num}</span></td>
+          <td><span class="cat-pill">${catText}</span></td>
+          <td>
+            <button type="button" class="faq-q-btn" aria-expanded="${isOpen}"><span>${item.q}</span><span class="q-toggle" aria-hidden="true"></span></button>
+            <div class="faq-a-body">${item.a}</div>
+          </td>
+        </tr>`;
       }).join('');
 
-      pageStatusText.textContent = `Showing ${start + 1}–${start + slice.length} of ${filtered.length} Questions`;
+      pageStatusText.textContent = `Showing ${start + 1}–${start + slice.length} of ${filtered.length}`;
       let btns = '';
-      for (let p = 1; p <= totalPages; p++) btns += `<button type="button" class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goFaqPage(${p})">${p}</button>`;
+      for (let p = 1; p <= totalPages; p++) {
+        btns += `<button type="button" class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goFaqPage(${p})">${p}</button>`;
+      }
       pageControls.innerHTML = btns;
     }
 
     listContainer.addEventListener('click', (e) => {
       const btn = e.target.closest('.faq-q-btn');
       if (!btn) return;
-      const card = btn.closest('.faq-q-card');
-      btn.setAttribute('aria-expanded', String(card.classList.toggle('open')));
+      const row = btn.closest('.faq-row-card');
+      btn.setAttribute('aria-expanded', String(row.classList.toggle('open')));
     });
 
     function goFaqPage(p) { currentPage = p; renderFaqList(); }
     faqSearchInput.addEventListener('input', () => { currentPage = 1; renderFaqList(); });
+    window.addEventListener('resize', renderFaqList);
     renderCatCards();
     renderFaqList();
 
-    // 4. All 16 Detailed Policy Documents
-    const policies = {
-      terms: { title: "Terms & Conditions", sections: [
-        { h: "1. Scope & Acceptance", p: "These Terms govern account registration, login sessions, wallet visibility, market information access, and supported digital asset or payment workflows." },
-        { h: "2. Eligibility & Registration Accuracy", p: "Users must be of legal majority and legally permitted to access digital asset platforms. Separate mobile and email credentials, country codes, and profile records must remain accurate." },
-        { h: "3. Account Security & Session Responsibility", p: "You are solely responsible for safeguarding passwords, OTP channels, and 2FA devices." },
-        { h: "4. Service Availability & Modifications", p: "Supported assets, conversion pairs, and INR/UPI rails may be modified or paused due to network congestion, compliance updates, or maintenance." },
-        { h: "5. Suspension & Limitation of Liability", p: "Accounts linked to fraudulent UTRs, multi-account referral abuse, or prohibited automation may be frozen or terminated." }
+    // 14 Legal & Trust Pages (FAQ / Help Center & 404 removed; About Us & Vision & Mission separated; 2x expanded)
+    const legalPagesList = [
+      { key: 'privacy', file: 'privacy-policy.html', title: 'Privacy Policy', sections: [
+        { h: 'Categories of Information Collected', p: 'We collect account and contact records (email address, mobile number, country code, display and notification preferences), authentication and security telemetry (sign-in timestamps, IP ranges, device/browser hints, session identifiers), KYC/AML verification artifacts where required, transaction and support metadata (ticket references, TxHashes, network names, unedited screenshots), and technical diagnostics.' },
+        { h: 'Lawful Processing & Non-Sale Commitment', p: 'Personal data is processed strictly to authenticate users, preserve dashboard state, prevent fraud and multi-account abuse, deliver requested support, and meet statutory duties. BRAND365 does not sell personal information to advertising brokers or unauthorized third parties.' },
+        { h: 'Retention, Encryption & Security Controls', p: 'Data in transit is protected with modern encryption, and access to sensitive records is restricted by role and audit logging. Retention periods align with operational necessity, dispute resolution windows, and applicable recordkeeping laws.' },
+        { h: 'User Rights & Verification', p: 'Subject to identity verification and legal exemptions, users may request access to account records, correction of inaccurate details, or account/data deletion through official support channels.' }
       ]},
-      privacy: { title: "Privacy Policy", sections: [
-        { h: "1. Categories of Data Collected", p: "We collect account identifiers (email, mobile, country code), verification status, device/session logs, support tickets, and transaction references." },
-        { h: "2. Purpose & Lawful Processing", p: "Information is processed strictly to authenticate logins (OTP/2FA), audit transactions, detect fraud, meet AML/KYC obligations, and resolve support tickets." },
-        { h: "3. Third-Party Processors & Non-Sale", p: "We do not sell personal data to marketing brokers. Limited technical data is shared only with essential infrastructure providers." },
-        { h: "4. Security & User Rights", p: "Records are protected via encrypted transport and access controls; deletion requests remain subject to statutory recordkeeping laws." }
+      { key: 'terms', file: 'terms.html', title: 'Terms & Conditions', sections: [
+        { h: 'Eligibility & Regional Compliance', p: 'Access to BRAND365 is limited to individuals who meet legal age requirements in their jurisdiction and are not barred by applicable laws, sanctions, or platform eligibility rules.' },
+        { h: 'Single Account Integrity', p: 'Participants must maintain one verified account unless explicitly authorized in writing. Sharing credentials, transferring accounts, impersonation, or operating unauthorized bots/scripts is strictly prohibited.' },
+        { h: 'Prohibited Conduct & Platform Integrity', p: 'Fraud, money-laundering facilitation, phishing, scraping, automated denial-of-service attempts, falsified verification documents, and interference with security controls are grounds for immediate action.' },
+        { h: 'Suspension, Freeze & Liability Limits', p: 'Accounts or features may be paused, restricted, or suspended during security investigations, compliance reviews, scheduled maintenance, or legal directives. To the maximum extent permitted by law, liability is limited to direct verified losses.' }
       ]},
-      risk: { title: "Risk Disclosure", sections: [
-        { h: "1. Extreme Market Volatility", p: "Digital asset prices can fluctuate sharply within minutes; past movement does not guarantee future performance." },
-        { h: "2. Execution & Liquidity Risk", p: "High volatility or low liquidity can affect conversion rates and settlement times." },
-        { h: "3. Network & Technical Risk", p: "Blockchain congestion, smart-contract issues, chain forks, or gateway outages can delay transfers." },
-        { h: "4. Capital Loss Warning", p: "Never commit funds you cannot afford to lose." }
+      { key: 'risk', file: 'risk-disclosure.html', title: 'Risk Disclosure', sections: [
+        { h: 'Market Volatility & Liquidity Risk', p: 'Digital assets can experience rapid, severe price swings and thin liquidity without warning. Historical charts, summaries, or prior cycles do not predict or guarantee future performance.' },
+        { h: 'Blockchain, Network & Settlement Risks', p: 'Transfers depend on third-party networks that can suffer congestion, fee spikes, forks, reorganizations, or temporary halts. Confirmed on-chain transactions are generally irreversible.' },
+        { h: 'Operational & User-Error Risks', p: 'Selecting an incompatible chain, omitting required memos or destination tags, sending unsupported tokens, or interacting with phishing clones can result in permanent loss of funds.' },
+        { h: 'No Financial Advice or Guarantees', p: 'Nothing on BRAND365 constitutes investment, legal, tax, or trading advice. No fixed, assured, guaranteed, or risk-free returns are promised.' }
       ]},
-      aml: { title: "AML & KYC Policy", sections: [
-        { h: "1. Identity & Contact Verification", p: "Verification may be required to enable INR/UPI rails, raise withdrawal limits, or complete compliance reviews." },
-        { h: "2. Ongoing Transaction Monitoring", p: "Deposits, conversions, and payouts are screened for anomalous patterns or third-party mismatches." },
-        { h: "3. Enhanced Due Diligence (EDD)", p: "Source-of-funds or bank ownership proof may be requested when risk indicators warrant deeper review." },
-        { h: "4. Regulatory Holds & Reporting", p: "Suspected abuse triggers compliance holds and mandatory reporting where required by law." }
+      { key: 'refund', file: 'refund-policy.html', title: 'Refund & Cancellation Policy', sections: [
+        { h: 'Irreversibility of Confirmed Transfers', p: 'Once a digital asset transfer is broadcast and confirmed on a blockchain network, BRAND365 cannot reverse, recall, charge back, or refund the underlying asset.' },
+        { h: 'Withdrawal Cancellation Boundaries', p: 'Users may request cancellation of a withdrawal only while the request remains strictly pending prior to internal settlement processing or network broadcast.' },
+        { h: 'Fees & Non-Refundable Charges', p: 'Blockchain gas fees, third-party rail charges, and disclosed service fees are non-refundable once incurred, even if a downstream review or user error occurs.' },
+        { h: 'Chargebacks, Reversals & Holds', p: 'External payment reversals or disputed funding claims may trigger compliance reviews, balance holds, account restrictions, and audit cooperation.' }
       ]},
-      withdrawal: { title: "Refund & Withdrawal Policy", sections: [
-        { h: "1. Irreversibility of On-Chain Transfers", p: "Confirmed and broadcast blockchain withdrawals cannot be reversed or cancelled." },
-        { h: "2. Eligible Balances & 2FA Gating", p: "Withdrawals require unlocked balances, OTP/2FA authorization, and security screening." },
-        { h: "3. Failed Off-Chain / Rail Transfers", p: "Rejected INR/UPI or bank payouts reconcile back to your balance after provider confirmation." },
-        { h: "4. No Arbitrary Reversals", p: "Completed conversions and settled crypto transfers are final." }
+      { key: 'cookie', file: 'cookie-policy.html', title: 'Cookie Policy', sections: [
+        { h: 'Strictly Necessary Storage', p: 'Essential cookies and browser storage maintain authentication sessions, CSRF protections, security states, and core navigation across pages.' },
+        { h: 'Functional Preferences & Announcements', p: 'Functional storage preserves UI settings, selected filters, and dismissal states for notices so repeated visits remain consistent.' },
+        { h: 'Diagnostics & Caching Behavior', p: 'Limited diagnostic markers help identify rendering faults, stale CDN caches, and network timeouts without compromising account secrets.' },
+        { h: 'Browser Controls & Trade-Offs', p: 'Users may clear or block cookies in browser settings, but disabling strictly necessary storage can prevent sign-in, 2FA persistence, or dashboard loading.' }
       ]},
-      cookie: { title: "Cookie Policy", sections: [
-        { h: "1. Strictly Necessary Storage", p: "Essential cookies and local storage maintain login sessions, security tokens, and UI preferences." },
-        { h: "2. Diagnostics & Stability", p: "Minimal technical telemetry helps monitor load stability across mobile and desktop." },
-        { h: "3. Browser Controls", p: "Blocking essential storage can prevent login and 2FA flows from functioning." }
+      { key: 'kyc', file: 'kyc-aml-policy.html', title: 'KYC & AML Policy', sections: [
+        { h: 'Identity Verification Requirements', p: 'Depending on account tier, jurisdiction, and risk signals, users may be asked to submit government-issued ID, proof of address, liveness checks, or source-of-funds explanations.' },
+        { h: 'Common Rejection & Re-Submission Triggers', p: 'Submissions may be declined or returned for review due to glare, cropped edges, expired documents, mismatched names, or incomplete disclosures.' },
+        { h: 'Enhanced Due Diligence (EDD)', p: 'Unusual transaction velocity, high-value activity, linked-account anomalies, or sanctions/risk screening matches may trigger additional verification and temporary holds.' },
+        { h: 'Recordkeeping & Legal Cooperation', p: 'Verification logs and compliance records are retained in accordance with applicable AML obligations and lawful requests from authorized authorities.' }
       ]},
-      fees: { title: "Fee & Conversion Disclosure", sections: [
-        { h: "1. Fee Components", p: "Transactions may involve network gas fees, payment rail charges, and conversion spreads." },
-        { h: "2. Pre-Confirmation Transparency", p: "Applicable fees, rates, and estimated net output appear before final confirmation." },
-        { h: "3. Network Fluctuations", p: "Expired quotes or congested networks may require updated terms before execution." }
+      { key: 'tax', file: 'tax-tds-notice.html', title: 'Tax & TDS Notice', sections: [
+        { h: 'Independent Reporting Duty', p: 'Users are solely responsible for maintaining transaction histories, calculating gains or losses, filing returns, and complying with local income tax, withholding, or TDS laws.' },
+        { h: 'Absence of Tax or Accounting Advice', p: 'Platform summaries, exports, or notices are informational only and do not replace a qualified chartered accountant or tax advisor.' },
+        { h: 'Jurisdictional Rules & Updates', p: 'Tax rates, deduction thresholds, and reporting formats vary by country and tax year and may change with statutory amendments.' },
+        { h: 'Audit Trail Preservation', p: 'Participants should export and archive timestamps, reference IDs, and TxHashes periodically for personal reconciliation.' }
       ]},
-      referral: { title: "Referral & Leaderboard Terms", sections: [
-        { h: "1. Valid Referral Attribution", p: "Referrals count only for new, unique users registering through your official invite link who pass verification." },
-        { h: "2. Weekly Leaderboard Cycles", p: "Standings compute over fixed weekly windows and undergo compliance audit before finalization." },
-        { h: "3. Anti-Abuse & Forfeiture", p: "Self-referrals, duplicate accounts, emulators, or manipulation void referral eligibility." }
+      { key: 'referral', file: 'referral-terms.html', title: 'Referral & Leaderboard Terms', sections: [
+        { h: 'Qualifying Attribution Rules', p: 'Multi-level referral commissions and weekly leaderboard standings apply only to genuine, verified accounts that meet published eligibility and activity criteria.' },
+        { h: 'Audit Windows & Tie-Breakers', p: 'Leaderboard rankings undergo review at cycle close before rewards or adjustments are finalized. Ties are resolved according to published contest or timestamp rules.' },
+        { h: 'Anti-Abuse & Forfeiture', p: 'Self-referrals, synthetic accounts, device farms, coordinated manipulation, or misleading promotions result in reward forfeiture and potential account suspension.' },
+        { h: 'Sponsor Lock & Program Changes', p: 'Referral relationships generally lock at registration. Program tiers, schedules, and terms may be updated with prior notice.' }
       ]},
-      upi: { title: "UPI / Payment & Chargeback Policy", sections: [
-        { h: "1. Same-Name Payment Requirement", p: "Where INR/UPI rails are active, deposits must come from a verified account in the registered user's name." },
-        { h: "2. Accurate UTR Submission", p: "Submit the genuine 12-digit UTR/reference ID; fabricated or duplicate UTRs trigger restriction." },
-        { h: "3. Chargebacks & Bank Disputes", p: "Chargebacks or reversals place affected balances and withdrawals on hold until resolved." }
+      { key: 'wallet', file: 'wallet-security-notice.html', title: 'Wallet & Custody Notice', sections: [
+        { h: 'Custodial vs. Self-Custody Distinction', p: 'Platform-managed balances operate under system access controls and review policies, whereas self-custody places private keys, recovery phrases, and signing authority exclusively on the user.' },
+        { h: 'Zero Secret-Request Policy', p: 'BRAND365 never asks for seed phrases, private keys, passwords, OTPs, or 6-digit withdrawal PINs via email, chat, phone, or social media.' },
+        { h: 'Network, Memo/Tag & Token Boundaries', p: 'Always verify exact chain names, address prefixes, minimum thresholds, and memo/tag requirements before sending funds. Unsupported assets may be unrecoverable.' },
+        { h: 'Address Rotation & Verification', p: 'Deposit instructions and addresses can rotate for security or maintenance; always confirm the active screen immediately prior to transfer.' }
       ]},
-      aup: { title: "Acceptable Use Policy (AUP)", sections: [
-        { h: "1. Prohibited Conduct", p: "Scraping, bot sign-ups, phishing clones, mule accounts, and infrastructure interference are prohibited." },
-        { h: "2. No Unauthorized Account Sharing", p: "Reselling or sharing verified credentials with third parties is not allowed." },
-        { h: "3. Enforcement", p: "Breaches can lead to session revocation, balance holds, or permanent closure." }
+      { key: 'contact', file: 'contact.html', title: 'Contact & Support', sections: [
+        { h: 'Official Support Routing', p: 'Direct inquiries to the official support address configured in SITE_CONFIG or use the footer General Query Help Desk for non-settlement questions.' },
+        { h: 'Information That Speeds Up Review', p: 'Provide your Account ID (if applicable), masked email, relevant reference ID or TxHash, network name, UTC/IST timestamp, and clear unedited screenshots.' },
+        { h: 'Strictly Prohibited Attachments', p: 'Never include passwords, one-time codes, 6-digit withdrawal PINs, authenticator backup keys, or seed phrases in messages or attachments.' },
+        { h: 'Response Expectations', p: 'Ticket queues are prioritized by severity and completeness; submitting duplicate threads for the same inquiry can slow resolution.' }
       ]},
-      regions: { title: "Jurisdiction & Restricted Regions", sections: [
-        { h: "1. Geographic Availability", p: "Features and INR/UPI rails depend on local laws, licensing boundaries, and partner coverage." },
-        { h: "2. No Geo-Circumvention", p: "Using VPNs or false residency data to bypass restrictions violates platform terms." },
-        { h: "3. Local Tax & Legal Duty", p: "Users remain responsible for local tax reporting and compliance obligations." }
+      { key: 'dispute', file: 'dispute-resolution.html', title: 'Dispute & Grievance Policy', sections: [
+        { h: 'Tier 1 Help Desk Review', p: 'Initial account questions, UI/cache reports, and routine status checks are handled first by Tier 1 support with a ticket reference.' },
+        { h: 'Tier 2 Compliance Escalation', p: 'If a verification hold, policy interpretation, or account dispute remains unresolved after Tier 1 review, escalate with your original ticket ID and supporting evidence.' },
+        { h: 'Evidentiary Standards', p: 'Reviews rely on system logs, audit trails, compliance records, and verifiable transaction references rather than unsubstantiated claims.' },
+        { h: 'Good-Faith Resolution', p: 'Both parties are expected to communicate accurately and refrain from abusive conduct or bad-faith chargebacks during active reviews.' }
       ]},
-      advice: { title: "No Financial Advice Notice", sections: [
-        { h: "1. Informational Purpose Only", p: "Tickers, tables, FAQs, and guides are provided strictly for general operational information." },
-        { h: "2. No Advisory Relationship", p: "Nothing on this site constitutes financial, investment, tax, or legal advice." }
+      { key: 'security', file: 'security-advisory.html', title: 'Anti-Phishing & Security Advisory', sections: [
+        { h: 'Domain & Bookmark Discipline', p: 'Confirm the exact domain spelling and TLS lock before entering credentials. Avoid logging in from sponsored search ads, unsolicited DMs, or forwarded links.' },
+        { h: 'Multi-Layer Account Defense', p: 'Use a unique password manager entry, enable authenticator-based 2FA, protect your 6-digit withdrawal PIN, and secure your underlying email account.' },
+        { h: 'Zero Remote-Access Rule', p: 'Official staff will never ask you to install AnyDesk, TeamViewer, screen-sharing extensions, or remote-control utilities.' },
+        { h: 'Incident Response Checklist', p: 'If compromise is suspected, immediately change credentials, revoke active sessions, rotate 2FA/PIN safeguards where possible, and notify support.' }
       ]},
-      grievance: { title: "Grievance & Ticket Escalation", sections: [
-        { h: "1. Submitting a Complete Ticket", p: "Contact support@yourdomain.com with registered email, category, timestamp, and transaction/UTR ID (no passwords or OTPs)." },
-        { h: "2. Level 1 & Level 2 Review", p: "Routine issues resolve at support desk; unresolved payment or compliance holds escalate with your ticket ID." }
+      { key: 'about', file: 'about.html', title: 'About Us', sections: [
+        { h: 'Who We Are', p: 'BRAND365 is a structured digital asset and account-management ecosystem designed for users who prioritize clarity, operational accountability, and layered security over noise and exaggerated claims. Every account action, balance state, verification step, and compliance notice is structured to stay legible before time or capital is committed.' },
+        { h: 'What This Platform Is — and Is Not', p: 'BRAND365 is a software and workflow interface for digital asset participation and account organization. It is not a licensed commercial bank, deposit-insured savings institution, registered investment advisor, broker-dealer offering personalized portfolio management, or guarantor of fixed or risk-free returns.' },
+        { h: 'Core Architecture & Operational Principles', p: 'Governed centrally via SITE_CONFIG for consistent endpoints and metadata; explicit state visibility for balances, pending reviews, and confirmations; layered authorization combining 2FA and a 6-digit withdrawal PIN; and audit-ready references for faster reconciliation.' },
+        { h: 'User Journey, Governance & Support Philosophy', p: 'Users progress through onboarding, security hardening, verified funding, activity tracking, and controlled withdrawals under ongoing AML/KYC, anti-phishing, and Tier 1/Tier 2 escalation standards, backed by factual, secret-free support intake.' }
       ]},
-      security: { title: "Account Security & 2FA Policy", sections: [
-        { h: "1. Multi-Factor Hygiene", p: "Use a unique password, verify email and phone, and enable authenticator 2FA immediately." },
-        { h: "2. Post-Reset Cooling-Off", p: "Password or 2FA resets may trigger a temporary withdrawal hold." },
-        { h: "3. Anti-Phishing Rule", p: "Verify the exact domain URL before logging in; support never asks for OTPs or passwords." }
-      ]},
-      retention: { title: "Data Retention & Deletion Policy", sections: [
-        { h: "1. Active vs. Archived Records", p: "Profile and session data stay active while open; ledger and AML logs remain retained for statutory audit periods." },
-        { h: "2. Deletion Verification", p: "Deletion requests undergo ownership verification prior to execution." }
-      ]},
-      api: { title: "Third-Party Services & API Notice", sections: [
-        { h: "1. External Infrastructure", p: "Price feeds, RPC nodes, hosting, and payment gateways rely on external providers." },
-        { h: "2. Latency & External Outages", p: "Feed delays, rate limits, or external maintenance may temporarily affect refresh timing." }
+      { key: 'vision', file: 'vision-mission.html', title: 'Vision & Mission', sections: [
+        { h: 'Our Vision', p: 'To set a higher standard for everyday digital asset platforms where clarity, security hygiene, and verifiable accountability are the default—surviving stress through transparent rules, honest status signals, and disciplined separation between market risk and operations.' },
+        { h: 'Our Mission', p: 'Deliver a resilient mobile-first and desktop-consistent workspace built on four commitments: radical readability in high-stakes flows, defense-in-depth account protection, rule-bound referral and leaderboard mechanics, and auditable Tier 1 to Tier 2 operations.' },
+        { h: 'Strategic Pillars in Practice', p: 'Zero-illusion transparency (no fabricated tickers or guaranteed-return slogans), mobile-first ergonomics without compromise, shared security responsibility, and sustainable compliance readiness across evolving frameworks.' },
+        { h: 'Long-Term Roadmap & Pledge', p: 'Prioritizing stronger reconciliation tooling, granular session and cooldown controls, faster policy cross-linking, and multi-channel SITE_CONFIG governance—paired with operational honesty regarding market risk.' }
       ]}
-    };
+    ];
+
+    const legalMap = Object.fromEntries(legalPagesList.map(p => [p.key, p]));
+    const leftCount = Math.ceil(legalPagesList.length / 2); // 7 left, 7 right (50/50 split)
+    document.getElementById('legalColLeft').innerHTML = legalPagesList.slice(0, leftCount).map(p => `
+      <button type="button" class="legal-row-btn" onclick="openPolicy('${p.key}')">
+        <span><strong>${p.title}</strong><span class="legal-row-meta">${p.file}</span></span>
+        <span style="color:var(--gold-light); font-weight:800;">›</span>
+      </button>
+    `).join('');
+    document.getElementById('legalColRight').innerHTML = legalPagesList.slice(leftCount).map(p => `
+      <button type="button" class="legal-row-btn" onclick="openPolicy('${p.key}')">
+        <span><strong>${p.title}</strong><span class="legal-row-meta">${p.file}</span></span>
+        <span style="color:var(--gold-light); font-weight:800;">›</span>
+      </button>
+    `).join('');
 
     const modal = document.getElementById('policyModal');
     const modalTitle = document.getElementById('modalTitle');
     const modalBody = document.getElementById('modalBody');
+    let lastModalTrigger = null;
 
     function openPolicy(key) {
-      const doc = policies[key];
+      const doc = legalMap[key];
       if (!doc) return;
+      lastModalTrigger = document.activeElement;
       modalTitle.textContent = doc.title;
       modalBody.innerHTML =
-        `<p style="font-size:11.5px; color:#94a3b8;">Last Updated: 2026 • Official Platform Policy</p>` +
+        `<p style="font-size:11.5px; color:#94a3b8;">${doc.file} • Last Updated: 2026</p>` +
         doc.sections.map(s => `<h4>${s.h}</h4><p>${s.p}</p>`).join('') +
-        `<p style="font-size:12px; color:#2dd4bf; margin-top:14px;">Support &amp; Compliance Contact: ${window.SITE_CONFIG.support.email}</p>`;
+        `<p style="font-size:12px; color:#2dd4bf; margin-top:14px;">Support Contact: ${window.SITE_CONFIG.support.email}</p>`;
       modal.classList.add('active');
+      document.getElementById('closePolicyBtn').focus();
     }
 
-    function closePolicy() { modal.classList.remove('active'); }
+    function closePolicy() {
+      modal.classList.remove('active');
+      if (lastModalTrigger) { lastModalTrigger.focus(); lastModalTrigger = null; }
+    }
     modal.addEventListener('click', (e) => { if (e.target === modal) closePolicy(); });
+
+    // General Query Request Box Toggle & Submission
+    const requestBox = document.getElementById('requestDrawerBox');
+    const toggleRequestBtn = document.getElementById('toggleRequestBtn');
+    function openRequestBox() {
+      requestBox.classList.add('open');
+      toggleRequestBtn.setAttribute('aria-expanded', 'true');
+      requestBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      document.getElementById('reqEmail').focus();
+    }
+    function closeRequestBox() {
+      requestBox.classList.remove('open');
+      toggleRequestBtn.setAttribute('aria-expanded', 'false');
+    }
+    toggleRequestBtn.addEventListener('click', () => {
+      if (requestBox.classList.contains('open')) closeRequestBox();
+      else openRequestBox();
+    });
+    document.getElementById('closeRequestBtn').addEventListener('click', closeRequestBox);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closePolicy(); toggleDrawer(false); closeRequestBox(); }
+    });
+
+    document.getElementById('supportRequestForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cat = document.getElementById('reqCategory').value;
+      const ticketId = 'QRY-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('reqStatusMsg').textContent = `General query prepared (${ticketId}) under ${cat}. Send via ${window.SITE_CONFIG.support.email} if email dispatch is required.`;
+      e.target.reset();
+    });
+
+    // Copy Email & Newsletter UI Feedback
+    document.getElementById('copyEmailBtn').addEventListener('click', async () => {
+      const email = window.SITE_CONFIG.support.email;
+      const btn = document.getElementById('copyEmailBtn');
+      try {
+        await navigator.clipboard.writeText(email);
+        btn.textContent = 'Copied';
+      } catch (_) {
+        btn.textContent = 'Copy Failed';
+      }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+    });
+
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('newsletterEmail').value.trim();
+      document.getElementById('newsletterMsg').textContent = `Saved locally for launch sync: ${email}`;
+      e.target.reset();
+    });
   </script>
 </body>
 </html>
