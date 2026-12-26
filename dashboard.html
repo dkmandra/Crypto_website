@@ -3222,7 +3222,7 @@
       <label class="upload-drop" style="border-style:dashed;border-color:rgba(0,229,255,0.45);background:#060b16;padding:13px;border-radius:13px;display:block;margin-bottom:11px;">
         <div id="kycFrontPreview" style="font-size:12.5px;font-weight:800;color:var(--accent);">📤 Tap to Upload Front Side</div>
         <div style="font-size:10.5px;color:var(--text-muted);">JPG, PNG (Max 5 MB)</div>
-        <input type="file" id="kycFrontInput" accept="image/*" style="display:none;" onchange="previewKycFile(this,'kycFrontPreview','Front')" />
+        <input type="file" id="kycFrontInput" accept="image/*,.pdf,application/pdf" style="display:none;" onchange="previewKycFile(this,'kycFrontPreview','Front','front')" />
       </label>
 
       <!-- 2. Document Back -->
@@ -3230,7 +3230,7 @@
       <label class="upload-drop" style="border-style:dashed;border-color:rgba(245,185,66,0.45);background:#060b16;padding:13px;border-radius:13px;display:block;margin-bottom:11px;">
         <div id="kycBackPreview" style="font-size:12.5px;font-weight:800;color:var(--gold-light);">📤 Tap to Upload Back Side</div>
         <div style="font-size:10.5px;color:var(--text-muted);">JPG, PNG (Max 5 MB)</div>
-        <input type="file" id="kycBackInput" accept="image/*" style="display:none;" onchange="previewKycFile(this,'kycBackPreview','Back')" />
+        <input type="file" id="kycBackInput" accept="image/*,.pdf,application/pdf" style="display:none;" onchange="previewKycFile(this,'kycBackPreview','Back','back')" />
       </label>
 
       <!-- 3. Live Selfie -->
@@ -3238,7 +3238,7 @@
       <label class="upload-drop" style="border-style:dashed;border-color:rgba(16,185,129,0.5);background:#060b16;padding:13px;border-radius:13px;display:block;margin-bottom:13px;">
         <div id="kycSelfiePreview" style="font-size:12.5px;font-weight:800;color:#34d399;">📷 Tap to Capture / Upload Live Selfie</div>
         <div style="font-size:10.5px;color:var(--text-muted);">Ensure face is clearly visible with good lighting</div>
-        <input type="file" id="kycSelfieInput" accept="image/*" capture="user" style="display:none;" onchange="previewKycFile(this,'kycSelfiePreview','Live Selfie')" />
+        <input type="file" id="kycSelfieInput" accept="image/*,.pdf,application/pdf" capture="user" style="display:none;" onchange="previewKycFile(this,'kycSelfiePreview','Live Selfie','selfie')" />
       </label>
 
       <button class="btn-gold-primary btn-ico" onclick="submitKyc()">🪪 Submit KYC Verification</button>
@@ -4681,14 +4681,87 @@ setInterval(() => {
 }, 1000);
 
 /* KYC & Security */
-function previewKycFile(input, targetId, label) {
-  const file = input.files?.[0];
-  if (!file) return;
-  document.getElementById(targetId).textContent = `✓ ${label}: ${file.name}`;
-  showToast(`${label} uploaded!`);
+
+const KYC_DOCS = {
+  front: { fileName: '', fileType: '', dataUrl: '', isPdf: false, chunks: [] },
+  back:  { fileName: '', fileType: '', dataUrl: '', isPdf: false, chunks: [] },
+  selfie:{ fileName: '', fileType: '', dataUrl: '', isPdf: false, chunks: [] }
+};
+
+function splitBase64Chunks(dataUrl, chunkSize = 350000) {
+  const parts = [];
+  for (let i = 0; i < dataUrl.length; i += chunkSize) {
+    parts.push(dataUrl.slice(i, i + chunkSize));
+  }
+  return parts;
 }
 
+function previewKycFile(input, targetId, label, side) {
+  const file = input.files?.[0];
+  if (!file) return;
+  const key = side || (label.toLowerCase().includes('back') ? 'back' : label.toLowerCase().includes('selfie') ? 'selfie' : 'front');
+  const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+
+  if (isPdf) {
+    if (file.size > 3.5 * 1024 * 1024) {
+      input.value = '';
+      return showToast('PDF 3.5 MB se bada hai. Kripya zaroori page export karein.');
+    }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const rawUrl = String(ev.target.result || '');
+      const chunks = splitBase64Chunks(rawUrl, 350000);
+      KYC_DOCS[key] = {
+        fileName: file.name,
+        fileType: 'application/pdf',
+        dataUrl: chunks.length === 1 ? rawUrl : '',
+        isPdf: true,
+        chunks
+      };
+      document.getElementById(targetId).textContent = `✓ ${label} (PDF): ${file.name}`;
+      showToast(`${label} PDF ready!`);
+    };
+    reader.readAsDataURL(file);
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 860;
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const compressed = canvas.toDataURL('image/jpeg', 0.68);
+      KYC_DOCS[key] = {
+        fileName: file.name,
+        fileType: 'image/jpeg',
+        dataUrl: compressed,
+        isPdf: false,
+        chunks: []
+      };
+      document.getElementById(targetId).textContent = `✓ ${label}: ${file.name}`;
+      showToast(`${label} uploaded!`);
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+
+let kycSubmitting = false;
+
 async function submitKyc() {
+  if (kycSubmitting) return showToast('KYC submission already in progress...');
+  const curStatus = String(USER_ACC.kycStatus || '').toLowerCase();
+  if (curStatus === 'pending review' || curStatus === 'verified') {
+    return showToast(curStatus === 'verified' ? 'KYC is already Verified ✓' : 'KYC is already Pending Review!');
+  }
+
   const fullName = document.getElementById('kycFullName').value.trim();
   const docType = document.getElementById('kycDocType').value;
   const docNum = document.getElementById('kycDocNum').value.trim();
@@ -4698,23 +4771,72 @@ async function submitKyc() {
   if (!docNum) return showToast('Enter Document Number');
   if (!frontFile || !backFile || !selfieFile) return showToast('Upload Front, Back & Live Selfie');
 
-  if (window.cg365SubmitKyc) {
-    const ok = await window.cg365SubmitKyc({
-      fullName, docType, docNum, frontFile, backFile, selfieFile, status: 'Pending Review'
-    });
-    if (!ok) return;
-  }
+  kycSubmitting = true;
+  const submitBtn = document.querySelector('#spKyc .btn-gold-primary');
+  if (submitBtn) { submitBtn.disabled = true; submitBtn.style.opacity = '0.6'; }
 
-  document.getElementById('kycHeaderStatus').textContent = 'Pending Review';
-  document.getElementById('kycHeaderStatus').style.color = 'var(--gold-light)';
-  const kycBadge = document.getElementById('kycMenuBadge');
-  if (kycBadge) {
-    kycBadge.textContent = 'Pending Review';
-    kycBadge.style.background = 'rgba(245,185,66,0.18)';
-    kycBadge.style.color = 'var(--gold-light)';
+  try {
+    if (window.cg365SubmitKyc) {
+      const ok = await window.cg365SubmitKyc({
+        fullName, docType, docNum, frontFile, backFile, selfieFile,
+        kycDocs: KYC_DOCS,
+        status: 'Pending Review'
+      });
+      if (!ok) return;
+    }
+
+    USER_ACC.kycStatus = 'Pending Review';
+    syncKycUiState('Pending Review');
+    showToast('KYC submitted successfully! Verification pending.');
+    closeSubpage('spKyc');
+  } finally {
+    kycSubmitting = false;
+    if (submitBtn) {
+      const st = String(USER_ACC.kycStatus || '').toLowerCase();
+      const locked = (st === 'pending review' || st === 'verified');
+      submitBtn.disabled = locked;
+      submitBtn.style.opacity = locked ? '0.65' : '1';
+      if (locked) submitBtn.textContent = st === 'verified' ? '✓ KYC Verified' : '⏳ KYC Pending Review';
+    }
   }
-  showToast('KYC submitted! Waiting for Admin approval.');
-  closeSubpage('spKyc');
+}
+
+function syncKycUiState(statusStr) {
+  const raw = String(statusStr || 'Unverified');
+  const low = raw.toLowerCase();
+  const isVerified = low === 'verified';
+  const isPending = low === 'pending review' || low === 'pending';
+
+  USER_ACC.kycVerified = isVerified;
+  USER_ACC.kycStatus = raw;
+
+  const hdr = document.getElementById('kycHeaderStatus');
+  if (hdr) {
+    hdr.textContent = isVerified ? '✓ Verified' : raw;
+    hdr.style.color = isVerified ? '#34d399' : 'var(--gold-light)';
+  }
+  const badge = document.getElementById('kycMenuBadge');
+  if (badge) {
+    badge.textContent = isVerified ? '✓ Verified' : raw;
+    badge.style.background = isVerified ? 'rgba(16,185,129,0.16)' : 'rgba(245,185,66,0.18)';
+    badge.style.color = isVerified ? '#34d399' : 'var(--gold-light)';
+  }
+  const submitBtn = document.querySelector('#spKyc .btn-gold-primary');
+  if (submitBtn) {
+    if (isVerified) {
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.7';
+      submitBtn.textContent = '✓ KYC Verified';
+    } else if (isPending) {
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.7';
+      submitBtn.textContent = '⏳ KYC Pending Review';
+    } else {
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = '1';
+      submitBtn.textContent = '🪪 Submit KYC Verification';
+    }
+  }
 }
 
 function renderSecurityCenter() {
@@ -5410,7 +5532,9 @@ renderAllDashboard();
     USER_ACC.activeInvested = activeInv;
     USER_ACC.vipLevel = vipNum;
     USER_ACC.kycVerified = isKyc;
+    USER_ACC.kycStatus = kycRaw;
     USER_ACC.twoFa = Boolean(data.twoFaEnabled);
+    if (typeof syncKycUiState === 'function') syncKycUiState(kycRaw);
     if (Array.isArray(data.savedWallets)) {
       USER_ACC.wallets = data.savedWallets;
     }
@@ -5553,16 +5677,74 @@ renderAllDashboard();
   window.cg365SubmitKyc = async function(payload) {
     if (!currentUid) return false;
     try {
-      await addDoc(collection(db, 'kyc_requests'), {
+      const nowMs = Date.now();
+      const docs = payload.kycDocs || {};
+      const compactDocs = {};
+      const chunkUploads = [];
+
+      for (const side of ['front', 'back', 'selfie']) {
+        const d = docs[side] || {};
+        const chunks = Array.isArray(d.chunks) ? d.chunks : [];
+        if (chunks.length > 1) {
+          compactDocs[side] = {
+            fileName: d.fileName || '',
+            fileType: d.fileType || 'application/pdf',
+            isPdf: true,
+            chunkCount: chunks.length,
+            dataUrl: ''
+          };
+          chunks.forEach((part, idx) => {
+            chunkUploads.push(
+              setDoc(doc(db, 'kyc_requests', currentUid, `${side}_chunks`, String(idx).padStart(3, '0')), {
+                index: idx,
+                data: part
+              })
+            );
+          });
+        } else {
+          compactDocs[side] = {
+            fileName: d.fileName || '',
+            fileType: d.fileType || 'image/jpeg',
+            isPdf: Boolean(d.isPdf),
+            chunkCount: 0,
+            dataUrl: d.dataUrl || ''
+          };
+        }
+      }
+
+      if (chunkUploads.length) {
+        await Promise.all(chunkUploads);
+      }
+
+      await setDoc(doc(db, 'kyc_requests', currentUid), {
         uid: currentUid,
         userId: USER_ACC.userId,
         email: USER_ACC.email,
-        ...payload,
-        createdAtMs: Date.now(),
+        fullName: payload.fullName,
+        docType: payload.docType,
+        docNum: payload.docNum,
+        frontFile: payload.frontFile,
+        backFile: payload.backFile,
+        selfieFile: payload.selfieFile,
+        kycDocs: compactDocs,
+        status: 'Pending Review',
+        createdAtMs: nowMs,
         createdAt: serverTimestamp()
-      });
+      }, { merge: true });
+
       await updateDoc(doc(db, 'users', currentUid), {
-        kycStatus: 'Pending Review'
+        kycStatus: 'Pending Review',
+        kycRejectReason: ''
+      });
+
+      await addDoc(collection(db, 'users', currentUid, 'notifications'), {
+        title: 'KYC Submitted Successfully',
+        body: `Your ${payload.docType} KYC is under Verification Pending review.`,
+        tag: 'KYC',
+        unread: true,
+        time: 'Just now',
+        createdAtMs: nowMs,
+        createdAt: serverTimestamp()
       });
       return true;
     } catch (e) {
