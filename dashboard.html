@@ -2639,7 +2639,7 @@
           <div style="font-size:20px;margin-bottom:3px;">☁️</div>
           <div style="font-size:12.5px;font-weight:800;color:#fff;" id="upiProofLabel">Tap to Upload Screenshot</div>
           <div style="font-size:10.5px;color:var(--text-muted);margin-top:2px;">JPG, PNG or PDF (Max 5 MB)</div>
-          <input type="file" id="upiProofFile" accept=".jpg,.jpeg,.png,.pdf,image/*" style="display:none;" onchange="document.getElementById('upiProofLabel').textContent = this.files[0] ? '✓ ' + this.files[0].name : 'Tap to Upload Screenshot'" />
+          <input type="file" id="upiProofFile" accept=".jpg,.jpeg,.png,.pdf,image/*" style="display:none;" onchange="handleUpiProofSelect(this)" />
         </label>
 
         <label class="field-lbl">UTR / Transaction Reference Number <span style="color:#f87171;">*</span></label>
@@ -3904,6 +3904,53 @@ function downloadUpiQrPng(filename) {
   showToast('QR Code downloaded!');
 }
 
+
+let upiProofPayload = { fileName: '', fileType: '', dataUrl: '', isPdf: false };
+
+async function handleUpiProofSelect(input) {
+  const file = input.files?.[0];
+  const lbl = document.getElementById('upiProofLabel');
+  if (!file) {
+    upiProofPayload = { fileName: '', fileType: '', dataUrl: '', isPdf: false };
+    if (lbl) lbl.textContent = 'Tap to Upload Screenshot or PDF';
+    return;
+  }
+  const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+  if (isPdf) {
+    if (file.size > 750 * 1024) {
+      showToast('PDF must be under 750 KB for direct preview');
+      input.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      upiProofPayload = { fileName: file.name, fileType: 'application/pdf', dataUrl: ev.target.result, isPdf: true };
+      if (lbl) lbl.textContent = `✓ PDF: ${file.name}`;
+    };
+    reader.readAsDataURL(file);
+    return;
+  }
+  // Compress image to fit safely inside Firestore 1MB document limit
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 900;
+      const scale = img.width > maxW ? maxW / img.width : 1;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const compressed = canvas.toDataURL('image/jpeg', 0.72);
+      upiProofPayload = { fileName: file.name, fileType: 'image/jpeg', dataUrl: compressed, isPdf: false };
+      if (lbl) lbl.textContent = `✓ Image: ${file.name}`;
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
 async function submitUpiDeposit() {
   const utr = document.getElementById('upiUtrInput').value.trim();
   const amtInr = parseFloat(document.getElementById('upiAmtInput').value) || 0;
@@ -3918,13 +3965,18 @@ async function submitUpiDeposit() {
 
   if (window.cg365SubmitDeposit) {
     const ok = await window.cg365SubmitDeposit({
-      txId, method: 'UPI', amountInr: amtInr, expectedUsdt, utr, proofFile, status: 'Pending'
+      txId, method: 'UPI', amountInr: amtInr, expectedUsdt, utr,
+      proofFile: upiProofPayload.fileName || proofFile,
+      proofType: upiProofPayload.fileType || '',
+      proofDataUrl: upiProofPayload.dataUrl || '',
+      proofIsPdf: Boolean(upiProofPayload.isPdf),
+      status: 'Pending'
     });
     if (!ok) return;
   }
 
   document.getElementById('upiUtrInput').value = '';
-  document.getElementById('upiProofLabel').textContent = 'Tap to Upload Screenshot';
+  upiProofPayload = { fileName: '', fileType: '', dataUrl: '', isPdf: false }; document.getElementById('upiProofLabel').textContent = 'Tap to Upload Screenshot or PDF';
   showToast('Deposit request saved! Pending admin verification.');
   resetDepositFlow();
   closeSubpage('spDeposit');
@@ -4165,6 +4217,9 @@ function claimDailyBonus() {
   USER_ACC.availableUsdt += 1.50;
   renderBalance();
   renderDailyBonus();
+  if (window.cg365PushNotification) {
+    window.cg365PushNotification('Daily Check-In Bonus', '+$1.50 USDT credited for Day 4 streak.', 'Bonus');
+  }
   triggerCelebration('+$1.50 USDT', 'Day 4 Daily Check-In Bonus credited to your Main Wallet!');
 }
 
@@ -5174,6 +5229,9 @@ function claimMilestone8() {
   const b = document.getElementById('ms10Btn');
   if (b) { b.textContent = '✓ Claimed'; b.disabled = true; b.style.opacity = '0.6'; }
   renderBalance();
+  if (window.cg365PushNotification) {
+    window.cg365PushNotification('Referral Milestone Bonus', '+$8.00 USDT unlocked for 10 active referrals.', 'Referral');
+  }
   triggerCelebration('+$8.00 USDT', '10 Active Referrals Milestone Bonus credited instantly!');
 }
 
@@ -5418,6 +5476,9 @@ renderAllDashboard();
         createdAtMs: nowMs,
         createdAt: serverTimestamp()
       });
+      await addDoc(collection(db, 'users', currentUid, 'notifications'), {
+        title: 'Deposit Request Submitted', body: `₹${payload.amountInr} UPI deposit (UTR: ${payload.utr}) is Pending verification.`, tag: 'Deposit', unread: true, time: 'Just now', createdAtMs: nowMs, createdAt: serverTimestamp()
+      });
       await setDoc(doc(db, 'users', currentUid, 'transactions', payload.txId), {
         id: payload.txId,
         category: 'Deposit',
@@ -5463,6 +5524,9 @@ renderAllDashboard();
       await updateDoc(doc(db, 'users', currentUid), {
         availableUsdt: payload.newAvail,
         balanceUSDT: payload.newBal
+      });
+      await addDoc(collection(db, 'users', currentUid, 'notifications'), {
+        title: 'Withdrawal Request Submitted', body: `$${payload.amountUsdt.toFixed(2)} USDT withdrawal to ${payload.destination} is Pending.`, tag: 'Withdraw', unread: true, time: 'Just now', createdAtMs: nowMs, createdAt: serverTimestamp()
       });
       await setDoc(doc(db, 'users', currentUid, 'transactions', payload.txId), {
         id: payload.txId,
@@ -5522,6 +5586,9 @@ renderAllDashboard();
         availableUsdt: newAvail,
         activeInvested: newActiveInv
       });
+      await addDoc(collection(db, 'users', currentUid, 'notifications'), {
+        title: 'Plan Activated', body: `${planObj.name} activated with $${planObj.invested.toFixed(2)} USDT (+$${planObj.daily.toFixed(2)}/day).`, tag: 'Investment', unread: true, time: 'Just now', createdAtMs: nowMs, createdAt: serverTimestamp()
+      });
       await setDoc(doc(db, 'users', currentUid, 'transactions', txId), {
         id: txId,
         category: 'Bill',
@@ -5542,6 +5609,16 @@ renderAllDashboard();
       showToast('Failed to activate plan: ' + (e.message || 'Error'));
       return false;
     }
+  };
+
+  window.cg365PushNotification = async function(title, body, tag = 'Alert') {
+    if (!currentUid) return;
+    try {
+      const nowMs = Date.now();
+      await addDoc(collection(db, 'users', currentUid, 'notifications'), {
+        title, body, tag, unread: true, time: 'Just now', createdAtMs: nowMs, createdAt: serverTimestamp()
+      });
+    } catch (e) { console.warn('Notif push failed:', e); }
   };
 
   window.cg365Logout = async function() {
@@ -5594,6 +5671,18 @@ renderAllDashboard();
       USER_ACC.transactions = items;
       renderTransactions();
     }, (err) => console.warn('Transactions listener error:', err));
+
+    let unsubNotifs = null;
+    if (unsubNotifs) unsubNotifs();
+    unsubNotifs = onSnapshot(collection(db, 'users', user.uid, 'notifications'), (snap) => {
+      const items = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+      if (items.length) {
+        USER_NOTIFICATIONS.length = 0;
+        items.forEach(n => USER_NOTIFICATIONS.push(n));
+        renderNotificationsCenter();
+      }
+    }, () => {});
 
     if (unsubConfig) unsubConfig();
     unsubConfig = onSnapshot(doc(db, 'site_config', 'global'), (snap) => {
